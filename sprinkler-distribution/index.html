@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sprinkler Distribution · Revit add-in · Ahmed Abozaid</title>
+  <meta name="description" content="A Revit add-in that places sprinklers in rectangular Spaces or Rooms using the smallest centered grid that meets area, spacing and wall-distance limits. C#, Revit API, WPF/MVVM.">
+  <link rel="canonical" href="https://ahmed20abozaid24-sudo.github.io/sprinkler-distribution/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Sprinkler Distribution · Revit add-in">
+  <meta property="og:description" content="Smallest centered sprinkler grid that meets area, spacing and wall-distance limits. 46 sprinklers in 8 spaces in one click.">
+  <meta property="og:url" content="https://ahmed20abozaid24-sudo.github.io/sprinkler-distribution/">
+  <meta property="og:image" content="https://ahmed20abozaid24-sudo.github.io/assets/og-sprinkler.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Ahmed Abozaid <span>· BIM Developer</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#work">Work</a>
+      <a class="hide-sm" href="/#background">Background</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" style="padding-bottom:40px">
+    <div class="wrap">
+      <p class="crumbs"><a href="/#work">Projects</a> / Sprinkler Distribution</p>
+      <p class="kicker">Revit add-in · Case study</p>
+      <h1>Sprinkler Distribution</h1>
+      <p class="lead">Places sprinklers in rectangular Spaces or Rooms using the smallest centered grid that meets the area, spacing and wall-distance limits of the selected hazard class.</p>
+      <div class="facts">
+        <span><b>Role:</b> individual project</span>
+        <span><b>Context:</b> KAITECH BIM Application Development, graduation project</span>
+        <span><b>Stack:</b> C#, Revit API, WPF / MVVM</span>
+        <span><b>Revit:</b> built for 2018–2027, tested in 2024–2027</span>
+      </div>
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/dlzocJSIecM?rel=0" title="Sprinkler Distribution demo video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <p class="small" style="margin-top:10px">2-minute silent walkthrough with on-screen notes. <a href="https://youtu.be/dlzocJSIecM" rel="noopener">Open on YouTube</a>.</p>
+      <ul class="toc" aria-label="On this page">
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#what">What it does</a></li>
+        <li><a href="#result">Result</a></li>
+        <li><a href="#hazards">Hazard profiles</a></li>
+        <li><a href="#example">Worked example</a></li>
+        <li><a href="#guards">Spaces it will not guess about</a></li>
+        <li><a href="#installer">Installer</a></li>
+        <li><a href="#built">How it is built and tested</a></li>
+        <li><a href="#limits">Limits</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="problem">
+    <div class="wrap narrow">
+      <h2>The problem</h2>
+      <p>Placing sprinklers by hand, room by room, is slow, and every room has to be checked for coverage area per sprinkler, spacing between sprinklers and distance to walls. A small change in a room size means doing it again.</p>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2>What it does</h2>
+          <ul class="points">
+            <li>Reads the Spaces of the active plan, with local and linked Rooms as a fallback.</li>
+            <li>Checks that each boundary is a true rectangle, including rotated ones.</li>
+            <li>Lets you choose the spaces, any loaded sprinkler type, a light, ordinary or extra hazard profile, and automatic ceiling detection or a manual elevation.</li>
+            <li>Finds the grid with the fewest sprinklers that meets every limit, and centers it in the space.</li>
+            <li>Flags a space with no ceiling above it for review instead of guessing an elevation.</li>
+            <li>Refuses a point that already has a sprinkler, so a repeated run does not stack duplicates.</li>
+            <li>Reports planned and created counts for each space.</li>
+          </ul>
+          <figure style="max-width:260px">
+            <img src="img/ribbon.png" width="250" height="100" alt="Ribbon buttons, with Sprinkler Distribution in the MEP panel">
+            <figcaption>One button in the MEP panel of the ribbon.</figcaption>
+          </figure>
+        </div>
+        <figure style="margin-top:0">
+          <img src="img/window.png" width="1066" height="953" alt="Sprinkler Distribution window listing the Spaces of the active plan with their size, area and ceiling elevation">
+          <figcaption>The window lists every Space of the active plan with its size, area and the ceiling elevation it found. Spaces that are not rectangles are listed but locked.</figcaption>
+        </figure>
+      </div>
+      <figure style="max-width:760px">
+        <img src="img/options.png" width="1100" height="1061" loading="lazy" alt="Three options: the hazard profile list, the loaded sprinkler types, and the manual elevation box">
+        <figcaption>The options: hazard profile, any loaded sprinkler family and type, and a manual elevation when there is no ceiling to host on.</figcaption>
+      </figure>
+
+      <h3 style="margin-top:40px">How it works</h3>
+      <ol class="steps">
+        <li><b>Read</b>Spaces and their boundaries, local or linked.</li>
+        <li><b>Validate</b>Only true rectangles, rotated ones included.</li>
+        <li><b>Calculate</b>Hazard limits and the smallest centered grid.</li>
+        <li><b>Resolve height</b>A ceiling above every point, or a manual elevation.</li>
+        <li><b>Place</b>Skip occupied points, then place and verify.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="result">
+    <div class="wrap">
+      <h2>Result</h2>
+      <p class="muted narrow">One run placed 46 ceiling-hosted sprinklers in 8 spaces. Hall 109 has no ceiling above it, so it was flagged instead of guessed, then filled with 8 level-based sprinklers at a manual elevation. That makes 54 sprinklers in 9 spaces.</p>
+      <figure>
+        <img src="img/before-after.png" width="1800" height="611" loading="lazy" alt="Ceiling plan before and after: 54 sprinklers in 9 spaces">
+        <figcaption>Before and after, with every space filled.</figcaption>
+      </figure>
+      <div class="split">
+        <figure>
+          <img src="img/after-first-run.png" width="1800" height="834" loading="lazy" alt="Plan after the first run, with Hall 109 still empty and the status listing it for review">
+          <figcaption>After the first run: 8 spaces filled, Hall 109 left empty on purpose.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/first-run-status.png" width="1002" height="163" loading="lazy" alt="Status: created 46 sprinklers in 8 spaces, 1 space needs review">
+          <figcaption>The status says exactly what happened and why one space needs review.</figcaption>
+        </figure>
+      </div>
+      <div class="split">
+        <figure>
+          <img src="img/result-detail.png" width="1800" height="834" loading="lazy" alt="Close-up of the rotated Server Room with a grid along its own axes">
+          <figcaption>The rotated Server Room gets a grid along its own axes. The curved Reception is not a rectangle, so it is not filled.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/model-3d.jpg" width="1800" height="1024" loading="lazy" alt="3D view of the demo floor with its rooms">
+          <figcaption>The demo floor in 3D: offices, a hall, risers, a rotated room and a curved reception.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="hazards">
+    <div class="wrap">
+      <h2>Hazard profiles</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Profile</th><th>Max area per sprinkler</th><th>Spacing</th><th>Distance to wall</th></tr></thead>
+          <tbody>
+            <tr><td>Light</td><td>18.6 m²</td><td>1.8 – 4.6 m</td><td>0.10 – 2.3 m</td></tr>
+            <tr><td>Ordinary</td><td>12.1 m²</td><td>1.8 – 4.6 m</td><td>0.10 – 2.3 m</td></tr>
+            <tr><td>Extra</td><td>8.4 m²</td><td>1.8 – 3.7 m</td><td>0.10 – 1.85 m</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">The same hall (17.30 × 6.00 m) with each profile: 8, 10 and 14 sprinklers.</p>
+      <figure style="max-width:960px">
+        <img src="img/hazards.png" width="1648" height="2094" loading="lazy" alt="Hall 109 with light, ordinary and extra hazard: 8, 10 and 14 sprinklers">
+      </figure>
+    </div>
+  </section>
+
+  <section id="example">
+    <div class="wrap">
+      <h2>Worked example: Office 101</h2>
+      <p class="muted narrow">Office 101 is 9.80 × 5.59 m. With the light hazard profile the add-in places a 3 × 2 grid, 6 sprinklers.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th></th><th>Along 9.80 m</th><th>Along 5.59 m</th><th>Limit</th></tr></thead>
+          <tbody>
+            <tr><td>Spacing</td><td>9.80 / 3 = 3.267 m</td><td>5.59 / 2 = 2.795 m</td><td>1.8 – 4.6 m</td></tr>
+            <tr><td>Distance to wall</td><td>1.633 m</td><td>1.398 m</td><td>0.10 – 2.3 m</td></tr>
+            <tr><td>Area per sprinkler</td><td colspan="2">3.267 × 2.795 = 9.13 m²</td><td>18.6 m²</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="callout">Every smaller grid breaks a limit: two columns put 4.90 m between sprinklers, and one row leaves 2.795 m to the wall.</p>
+      <figure>
+        <img src="img/worked-example.png" width="1800" height="834" loading="lazy" alt="Office 101 with the 3 by 2 grid and its dimensions">
+      </figure>
+      <figure>
+        <img src="img/office-101-3d.jpg" width="1800" height="751" loading="lazy" alt="Office 101 in 3D with the six sprinklers at ceiling height, realistic and hidden-line views">
+        <figcaption>The same office in 3D: six sprinklers at ceiling height.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="guards">
+    <div class="wrap">
+      <h2>Spaces it will not guess about</h2>
+      <h3 style="margin-top:28px">Not a rectangle</h3>
+      <p class="muted narrow">Curved or irregular spaces stay in the list for reference, but they cannot be selected. The row tooltip gives the reason.</p>
+      <figure style="max-width:760px">
+        <img src="img/rejected-spaces.png" width="1055" height="946" loading="lazy" alt="Locked rows with the reason shown in a tooltip">
+      </figure>
+
+      <h3 style="margin-top:40px">No ceiling above the space</h3>
+      <p class="muted narrow">Automatic placement needs a horizontal ceiling above every calculated point. When there is none, the space is flagged and nothing is placed. A manual elevation works only with a level-based family, so a ceiling-hosted family is blocked with a clear message.</p>
+      <figure>
+        <img src="img/ceiling-fallback.png" width="1800" height="1664" loading="lazy" alt="Four steps: flagged, blocked, switch family, placed at 3.5 m">
+      </figure>
+
+      <h3 style="margin-top:40px">A second run</h3>
+      <p class="muted narrow">Running the same spaces again creates nothing, and the status says why for each space.</p>
+      <figure>
+        <img src="img/second-run.png" width="1800" height="834" loading="lazy" alt="Second run on the same spaces: 0 sprinklers created and a reason for each space">
+      </figure>
+    </div>
+  </section>
+
+  <section id="installer">
+    <div class="wrap">
+      <h2>Installer and themes</h2>
+      <p class="muted narrow">One setup for Revit 2024 to 2027. It installs for the current Windows account without administrator rights, uses each Revit version's own .NET runtime, and refuses to run while Revit is open.</p>
+      <figure>
+        <img src="img/installer.png" width="1800" height="476" loading="lazy" alt="Setup window: ready, refused while Revit is open, and installed">
+      </figure>
+      <p class="muted narrow" style="margin-top:30px">The window follows the Windows app theme, or can be set to Light or Dark.</p>
+      <figure>
+        <img src="img/themes.png" width="1800" height="857" loading="lazy" alt="The window in light and dark themes">
+      </figure>
+    </div>
+  </section>
+
+  <section id="built">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2>How it is built</h2>
+          <ul class="points">
+            <li>The WPF window talks to Revit only through an <code>IDistributionBackend</code> interface.</li>
+            <li>The grid calculation has no Revit API types, so it can be tested outside Revit.</li>
+            <li>Every space is resolved before the model changes. Each space then runs in its own transaction inside one transaction group, so a failed space rolls back alone.</li>
+            <li>After placement, the actual position of each instance is compared with the planned point.</li>
+            <li>One project builds three separate outputs: the add-in, the test runner and the installer, so test and setup code never ship inside the add-in.</li>
+          </ul>
+          <h3 style="margin-top:28px">Revit API used</h3>
+          <p class="muted">Spaces and Rooms, <code>RevitLinkInstance</code> and link transforms, ceilings and phases, <code>FamilyPlacementType</code>, hosted and level-based family placement, <code>TransactionGroup</code>, <code>IFailuresPreprocessor</code>, a ribbon button.</p>
+        </div>
+        <div>
+          <h2>How it is tested</h2>
+          <p class="muted">The grid calculation and the rectangle validators have their own console test runner: 16 test groups and 42,922 assertions. One group compares the result with an independent brute-force search for 12,288 room sizes across the three hazard profiles.</p>
+          <figure>
+            <img src="img/tests.png" width="1700" height="878" loading="lazy" alt="Console test run with 16 of 16 groups passing">
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap narrow">
+      <h2>Limits</h2>
+      <ul class="points">
+        <li>Rectangular spaces only, with compatible loaded families.</li>
+        <li>Hazard values are the course profiles. There is no hydraulic calculation, pipe network or code certification.</li>
+        <li>It does not check general obstructions.</li>
+      </ul>
+      <div class="btns" style="margin-top:28px">
+        <a class="btn primary" href="https://github.com/ahmed20abozaid24-sudo/revit-sprinkler-distribution" rel="noopener">Project page on GitHub</a>
+        <a class="btn" href="https://youtu.be/dlzocJSIecM" rel="noopener">Demo on YouTube</a>
+        <a class="btn" href="/#work">All projects</a>
+      </div>
+      <p class="small" style="margin-top:14px">The GitHub page holds the documentation and screenshots. Source code is not published.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot-site">
+  <div class="wrap">
+    <span>© 2026 Ahmed Abozaid · <a href="mailto:ahmed20abozaid24@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/ahmed-abozaid-aec/" rel="noopener">LinkedIn</a></span>
+    <span>Project documentation only. Source code is not published.</span>
+  </div>
+</footer>
+</body>
+</html>
