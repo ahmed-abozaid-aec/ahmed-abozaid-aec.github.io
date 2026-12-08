@@ -6,4 +6,5 @@ Static HTML and CSS only, served by GitHub Pages. No build step and no source co
 
 - `index.html`: home page with all Revit add-ins
 - `sprinkler-distribution/`: Sprinkler Distribution case study
+- `bim-version-control/`: BIM Version Control case study
 - `assets/`: stylesheet, card images and link-preview images
