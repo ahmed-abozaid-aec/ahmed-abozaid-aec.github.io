@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Columns Report · Revit add-in · Ahmed Abozaid</title>
+  <meta name="description" content="A Revit add-in that exports every structural column to a formatted Excel report in one click: 11 columns, metric units, frozen header and filter. C#, Revit API, WinForms, Open XML.">
+  <link rel="canonical" href="https://ahmed20abozaid24-sudo.github.io/columns-report/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Columns Report · Revit add-in">
+  <meta property="og:description" content="Every structural column to a formatted Excel report in one click. 86 columns from 2 families in the demo model.">
+  <meta property="og:url" content="https://ahmed20abozaid24-sudo.github.io/columns-report/">
+  <meta property="og:image" content="https://ahmed20abozaid24-sudo.github.io/assets/og-columns.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Ahmed Abozaid <span>· BIM Developer</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#work">Work</a>
+      <a class="hide-sm" href="/#background">Background</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" style="padding-bottom:40px">
+    <div class="wrap">
+      <p class="crumbs"><a href="/#work">Projects</a> / Columns Report</p>
+      <p class="kicker">Revit add-in · Case study</p>
+      <h1>Columns Report</h1>
+      <p class="lead">Exports every structural column in the model to a formatted Excel report in one click, with positions, levels, offsets, height and volume in metric units.</p>
+      <div class="facts">
+        <span><b>Role:</b> individual project</span>
+        <span><b>Context:</b> KAITECH BIM Application Development, assignment A10</span>
+        <span><b>Stack:</b> C#, Revit API, WinForms, Open XML</span>
+        <span><b>Revit:</b> shown in 2024</span>
+      </div>
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/WMfJdvUZ5S4?rel=0" title="Columns Report demo video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <p class="small" style="margin-top:10px">42-second silent walkthrough with on-screen notes. <a href="https://youtu.be/WMfJdvUZ5S4" rel="noopener">Open on YouTube</a>.</p>
+      <ul class="toc" aria-label="On this page">
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#what">What it does</a></li>
+        <li><a href="#result">Result</a></li>
+        <li><a href="#report">The report</a></li>
+        <li><a href="#guards">Cases it handles</a></li>
+        <li><a href="#built">How it is built</a></li>
+        <li><a href="#limits">Limits</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="problem">
+    <div class="wrap narrow">
+      <h2>The problem</h2>
+      <p>A structural column schedule has to leave Revit for quantities, coordination or checking, and every value needs converting from feet to metres. Exporting and cleaning it by hand is slow and easy to get wrong, and it has to be repeated after every model change.</p>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2>What it does</h2>
+          <ul class="points">
+            <li>Collects every structural column in the active project, sorted by element ID.</li>
+            <li>Writes one row per column with 11 values: family, type, ID, Easting, Northing, base and top level, base and top offset, height and volume.</li>
+            <li>Converts feet to metres (× 0.3048) and cubic feet to cubic metres (× 0.028316846592), shown with 3 decimals.</li>
+            <li>Formats the sheet: bold header with a grey fill, frozen header row, filter on every column, landscape page.</li>
+            <li>Writes the <code>.xlsx</code> file directly, so Excel is not needed to create it, then opens it.</li>
+            <li>Never overwrites a file: the name carries the model name and a time stamp, and a number is added if it already exists.</li>
+            <li>Reads the model only. It starts no transaction and changes nothing.</li>
+          </ul>
+        </div>
+        <figure style="margin-top:0">
+          <img src="img/columns-window.png" width="1300" height="980" alt="Columns Report window with the saving path, Browse, Export and the status line">
+          <figcaption>One window: choose the folder, press Export. The status line says what happened.</figcaption>
+        </figure>
+      </div>
+
+      <h3 style="margin-top:40px">How it works</h3>
+      <ol class="steps">
+        <li><b>Collect</b>All structural column instances in the project.</li>
+        <li><b>Read</b>Location, levels, offsets, height and volume.</li>
+        <li><b>Convert</b>Feet and cubic feet to metric.</li>
+        <li><b>Write</b>A formatted <code>.xlsx</code> package, no Excel needed.</li>
+        <li><b>Open</b>The report, with a clear message if it cannot.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="result">
+    <div class="wrap">
+      <h2>Result</h2>
+      <p class="muted narrow">In the demo model one click exported 86 structural columns from 2 families: 43 steel UC356x368x129 columns and 43 concrete 900×900 mm columns.</p>
+      <figure>
+        <img src="img/columns-model.png" width="1400" height="1000" loading="lazy" alt="3D view of the structural demo model with steel and concrete columns">
+        <figcaption>The demo model in Revit 2024.</figcaption>
+      </figure>
+      <div class="split">
+        <figure>
+          <img src="img/columns-excel.png" width="1310" height="1052" loading="lazy" alt="The Excel report with the 11 headers and the first rows">
+          <figcaption>The report opens with the header frozen and a filter on every column.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/columns-excel-end.png" width="1310" height="1352" loading="lazy" alt="The end of the report at row 87, the 86th column">
+          <figcaption>Row 87 is the 86th column. The header stays in place while scrolling.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="report">
+    <div class="wrap">
+      <h2>The report</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>#</th><th>Header</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>A</td><td>Family</td><td>Family name</td></tr>
+            <tr><td>B</td><td>Type</td><td>Type name</td></tr>
+            <tr><td>C</td><td>ID</td><td>Element ID</td></tr>
+            <tr><td>D</td><td>Easting (m)</td><td>Project position East-West</td></tr>
+            <tr><td>E</td><td>Northing (m)</td><td>Project position North-South</td></tr>
+            <tr><td>F</td><td>Base Level</td><td>Base level name</td></tr>
+            <tr><td>G</td><td>Base Offset (m)</td><td>Base offset</td></tr>
+            <tr><td>H</td><td>Top Level</td><td>Top level name</td></tr>
+            <tr><td>I</td><td>Top Offset (m)</td><td>Top offset</td></tr>
+            <tr><td>J</td><td>Height (m)</td><td>Column height</td></tr>
+            <tr><td>K</td><td>Volume (m³)</td><td>Computed volume</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="callout">The file is named <code>&lt;model&gt;-Columns Report [yyyy-MM-dd_hh-mm-ss tt].xlsx</code>, for example <code>Structural 04-Columns Report [2026-08-29_09-33-51 PM].xlsx</code>, on a sheet called <code>Columns</code>.</p>
+    </div>
+  </section>
+
+  <section id="guards">
+    <div class="wrap narrow">
+      <h2>Cases it handles</h2>
+      <ul class="points">
+        <li><b>No project open, or a family document:</b> it stops with a message instead of failing.</li>
+        <li><b>Empty or missing folder:</b> "Choose a valid report saving path before exporting."</li>
+        <li><b>No columns in the model:</b> an empty report is still created with the expected headers, and the user is told.</li>
+        <li><b>Slanted columns:</b> the location is the midpoint of the column's curve.</li>
+        <li><b>Missing height:</b> it falls back to Unconnected Height, then to the levels and offsets, then to the bounding box.</li>
+        <li><b>Saved but not opened:</b> the message gives the saved path. On an export error the window stays open.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="built">
+    <div class="wrap narrow">
+      <h2>How it is built</h2>
+      <ul class="points">
+        <li>Small services with one job each: collector, parameter reader, unit conversion, exporter and the <code>.xlsx</code> writer.</li>
+        <li>The <code>.xlsx</code> file is written as an Open XML package (ZIP and XML parts) with no Excel or Office library.</li>
+        <li>The window is a WinForms dialog owned by the Revit main window, opened from a ribbon button.</li>
+      </ul>
+      <h3 style="margin-top:28px">Revit API used</h3>
+      <p class="muted"><code>FilteredElementCollector</code> with <code>OST_StructuralColumns</code>, <code>FamilyInstance</code>, <code>LocationPoint</code> and <code>LocationCurve</code>, <code>ProjectLocation</code> and <code>ProjectPosition</code>, built-in parameters, a ribbon button.</p>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap narrow">
+      <h2>Limits</h2>
+      <ul class="points">
+        <li>Host model only: columns in linked models are not included.</li>
+        <li>The whole model is exported. There is no selection or view filter.</li>
+        <li>A missing parameter is written as empty text or zero, so the report should be reviewed.</li>
+        <li>The column widths are fixed, so a few long headers are cut until the column is widened in Excel.</li>
+      </ul>
+      <div class="btns" style="margin-top:28px">
+        <a class="btn primary" href="https://github.com/ahmed20abozaid24-sudo/revit-columns-report" rel="noopener">Project page on GitHub</a>
+        <a class="btn" href="https://youtu.be/WMfJdvUZ5S4" rel="noopener">Demo on YouTube</a>
+        <a class="btn" href="/#work">All projects</a>
+      </div>
+      <p class="small" style="margin-top:14px">The GitHub page holds the documentation and screenshots. Source code is not published.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot-site">
+  <div class="wrap">
+    <span>© 2026 Ahmed Abozaid · <a href="mailto:ahmed20abozaid24@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/ahmed-abozaid-aec/" rel="noopener">LinkedIn</a></span>
+    <span>Project documentation only. Source code is not published.</span>
+  </div>
+</footer>
+</body>
+</html>
