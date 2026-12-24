@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building Inspection Tracker · WPF desktop app · Ahmed Abozaid</title>
+  <meta name="description" content="A WPF desktop app for building inspections: Pass, Fail and N/A checklists with a live pass rate, ready-made checklists and a searchable history.">
+  <link rel="canonical" href="https://ahmed-abozaid-aec.github.io/building-inspection-tracker/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Building Inspection Tracker">
+  <meta property="og:description" content="WPF desktop app for building inspections: Pass/Fail/N/A checklists with a live pass rate">
+  <meta property="og:url" content="https://ahmed-abozaid-aec.github.io/building-inspection-tracker/">
+  <meta property="og:image" content="https://ahmed-abozaid-aec.github.io/assets/og-building-inspection-tracker.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Building Inspection Tracker, History tab: four inspections with pass rates, Tower B selected and its items in the details panel">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg?v=7668f9b1" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css?v=5c2f7b16">
+  <link rel="stylesheet" href="/assets/layout.css?v=7527f60f">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Ahmed Abozaid <span>· BIM Developer</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#revit">Revit</a><a href="/#wpf">WPF</a><a href="/#csharp">C#</a><a href="/#apis">Dynamo and AI</a><a href="/#python">Python</a><a href="/#bim">BIM</a><a href="/#mep">MEP</a><a href="/#background">Background</a><a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" style="padding-bottom:40px">
+    <div class="wrap">
+      <p class="crumbs"><a href="/#wpf">Projects</a> / Building Inspection Tracker</p>
+      <p class="kicker">WPF desktop app · Case study</p>
+      <h1>Building Inspection Tracker</h1>
+      <p class="lead">A desktop app for building inspections: build a checklist of Pass, Fail and N/A items with a live pass rate, submit it, then search, filter and export the inspection history. Built as the final project of a WPF course.</p>
+      <div class="facts">
+        <span><b>Role:</b> individual project</span>
+        <span><b>Context:</b> ITI BIM Automation Developer program, WPF final project, March 2026</span>
+        <span><b>Stack:</b> C#, .NET 10, WPF/MVVM, no NuGet packages</span>
+      </div>
+      <figure style="margin:0">
+        <img src="img/bit-demo.gif?v=1726466c" width="960" height="617" alt="Demo: choosing Structural fills a ready-made checklist, a failed item is added and the rate drops to 75%, the inspection is submitted, then the history is opened, Tower B is selected, the list is filtered to Failed, searched for villa, and one inspection is deleted">
+        <figcaption>30-second demo with sample data: ready-made checklist, a failed item, submit, history, filter, search and delete.</figcaption>
+      </figure>
+      <ul class="toc" aria-label="On this page">
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#what">What it does</a></li>
+        <li><a href="#rate">Pass rate</a></li>
+        <li><a href="#checklists">Ready-made checklists</a></li>
+        <li><a href="#history">History</a></li>
+        <li><a href="#walkthrough">Walkthrough</a></li>
+        <li><a href="#diagram">How it fits together</a></li>
+        <li><a href="#built">How it is built</a></li>
+        <li><a href="#checked">How it is checked</a></li>
+        <li><a href="#limits">Limits</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="problem">
+    <div class="wrap narrow">
+      <h2>The problem</h2>
+      <p>The assignment: a small inspection tool for site engineers. An inspector records a project, an inspection type and a checklist of items, each marked Pass, Fail or N/A. The app works out the result, and a second screen lists every inspection for review. The real goal was the structure: two screens that share one list of inspections through MVVM, with no click handlers in the window's code.</p>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2>What it does</h2>
+          <ul class="points">
+            <li>Records the project, inspector, one of five inspection types and a date.</li>
+            <li>Adds checklist items with a status and notes, and removes them. Pass shows green, Fail red, N/A grey.</li>
+            <li>Shows live counts under the list: items, Pass, Fail, N/A and the pass rate.</li>
+            <li>Keeps Add Item disabled until the item has a name, and Submit disabled until the header is filled in and there is at least one item.</li>
+            <li>Submit adds the inspection to the history and clears the form.</li>
+          </ul>
+        </div>
+        <figure style="margin-top:0">
+          <picture><source media="(max-width: 560px)" srcset="img/bit-new-inspection-mobile.png?v=a1bcf4e6"><img src="img/bit-new-inspection.webp?v=29b49a8e" width="1600" height="1029" alt="The New Inspection tab with five items: three Pass, one Fail with the note 5 mm low, one N/A. The counts show Rate 75.0% and Submit Inspection is enabled"></picture>
+          <figcaption>An inspection ready to submit: 3 Pass, 1 Fail, 1 N/A, rate 75.0%.</figcaption>
+        </figure>
+      </div>
+
+      <h3 style="margin-top:40px">One inspection, start to finish</h3>
+      <ol class="steps">
+        <li><b>Header</b>Project, inspector, type and date.</li>
+        <li><b>Checklist</b>Ready-made items for the type, plus your own.</li>
+        <li><b>Mark</b>Pass, Fail or N/A, with notes.</li>
+        <li><b>Submit</b>Added to the shared history.</li>
+        <li><b>Review</b>Search, filter, read the details, export.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="rate">
+    <div class="wrap narrow">
+      <h2>The pass rate</h2>
+      <p class="callout"><b>pass rate = Pass ÷ (Pass + Fail) × 100</b>. N/A items are left out. The result is <b>Passed</b> at 80 % or more, otherwise <b>Failed</b>.</p>
+      <p>The 80 % line is an application rule from the assignment, not an engineering acceptance standard. With no Pass or Fail item the rate is 0 % and the result is Failed.</p>
+      <h3>Worked example: Tower B (Structural)</h3>
+      <div class="table-scroll">
+        <table class="stack">
+          <thead><tr><th>Item</th><th>Status</th><th>Counts as</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Item">Foundation depth</td><td data-label="Status">Pass</td><td data-label="Counts as">1 of 3</td></tr>
+            <tr><td data-label="Item">Column alignment</td><td data-label="Status">Fail</td><td data-label="Counts as">1 of 3</td></tr>
+            <tr><td data-label="Item">Rebar spacing</td><td data-label="Status">Pass</td><td data-label="Counts as">1 of 3</td></tr>
+            <tr><td data-label="Item">Waterproofing</td><td data-label="Status">N/A</td><td data-label="Counts as">left out</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:14px">2 Pass ÷ 3 counted items = <b>66.7 %</b>, below 80 %, so the result is <b>Failed ☒</b>.</p>
+    </div>
+  </section>
+
+  <section id="checklists">
+    <div class="wrap">
+      <h2>Ready-made checklists</h2>
+      <p class="muted narrow">Choosing a type while the checklist is empty adds its usual items, all set to Pass, so the inspector only changes what failed. Structural adds Foundation, Columns and Beams; MEP adds HVAC Ducts and Water Pipes; Safety adds Fire Exits and Extinguishers. Finishing and Electrical add nothing.</p>
+      <figure class="narrow">
+        <picture><source media="(max-width: 560px)" srcset="img/bit-ready-made-checklists-mobile.webp?v=f0add2ec"><img src="img/bit-ready-made-checklists.webp?v=e638199f" width="1600" height="1948" loading="lazy" alt="Three crops of the New Inspection tab after choosing Structural, MEP and Safety on an empty form, each showing its ready-made items marked Pass"></picture>
+        <figcaption>The checklist after choosing Structural, MEP and Safety.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="history">
+    <div class="wrap">
+      <h2>History, search and filters</h2>
+      <div class="split">
+        <ul class="points">
+          <li>One row per inspection: a ☑ or ☒ icon, project, type, pass rate, date and a Delete button. The rate is green from 80 %, orange from 50 % and red below.</li>
+          <li>Search by project name, ignoring case, and filter by type and by result. Everything applies as you type or choose.</li>
+          <li>The selected inspection's items appear in a details panel, with Export to TXT.</li>
+          <li>A summary of the rows on screen: the number of inspections and their average pass rate.</li>
+        </ul>
+        <figure style="margin-top:0">
+          <picture><source media="(max-width: 560px)" srcset="img/bit-history-mobile.webp?v=c67d513c"><img src="img/bit-history.webp?v=45a4c8bb" width="1600" height="1029" loading="lazy" alt="The Inspection History tab with Tower B selected: four inspections in the list, Tower B's four items in the details panel, average pass rate 72.9%"></picture>
+          <figcaption>Tower B selected: its items in the details panel. Four inspections, average 72.9%.</figcaption>
+        </figure>
+      </div>
+      <figure>
+        <picture><source media="(max-width: 560px)" srcset="img/bit-filter-search-mobile.webp?v=1107259c"><img src="img/bit-filter-search.webp?v=1c103193" width="1600" height="592" loading="lazy" alt="Left: Filter by Result set to Failed shows three inspections, average 63.9%. Right: searching tower shows one inspection, average 66.7%"></picture>
+        <figcaption>Only failed inspections: average 63.9%. Search "tower": average 66.7%.</figcaption>
+      </figure>
+      <h3 style="margin-top:32px">Text report</h3>
+      <p class="muted narrow">Export to TXT writes the selected inspection to <code>Inspection_Report_&lt;project&gt;.txt</code> on the Desktop and opens it. The report of the inspection shown above under "What it does":</p>
+      <pre class="narrow" style="background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:14px 18px;overflow-x:auto;font-size:13.5px;line-height:1.5"><code style="background:none;border:0;padding:0;font-size:inherit;white-space:pre">=== AEC BUILDING INSPECTION REPORT ===
+Project Name: Sample Site
+Inspector: Inspector A
+Date: 2026-12-14
+Type: Structural
+Final Result: Failed (75.0%)
+--------------------------------------
+- Foundation | Status: Pass | Notes:
+- Columns | Status: Pass | Notes:
+- Beams | Status: Pass | Notes:
+- Slab level | Status: Fail | Notes: 5 mm low
+- Waterproofing | Status: N/A | Notes: Not applicable</code></pre>
+    </div>
+  </section>
+
+  <section id="walkthrough">
+    <div class="wrap narrow">
+      <h2>Walkthrough</h2>
+      <figure style="margin:0">
+        <div class="video">
+          <iframe src="https://www.youtube-nocookie.com/embed/sOHVyjohOjE?rel=0" title="Building Inspection Tracker walkthrough" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <figcaption>The whole app in 71 seconds, recorded on 14 December 2026 with sample data. No sound; the captions say what happens. <a href="https://youtu.be/sOHVyjohOjE">Watch it on YouTube</a> (4K).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="diagram">
+    <div class="wrap narrow">
+      <h2>How it fits together</h2>
+      <figure style="margin:0">
+        <picture><source media="(max-width: 560px)" srcset="img/building-inspection-tracker-diagram-mobile.webp?v=b1ad300e"><img src="img/building-inspection-tracker-diagram.webp?v=026653d5" width="1600" height="618" loading="lazy" style="width:100%;height:auto;border-radius:10px" alt="Architecture diagram: the window binds to two view models, they work on the Inspection and InspectionItem models, and both tabs share one in-memory collection with export to a text report"></picture>
+        <figcaption>One window, two view models, one shared list.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="built">
+    <div class="wrap narrow">
+      <h2>How it is built</h2>
+      <ul class="points">
+        <li><b>One shared list.</b> The window creates one <code>ObservableCollection&lt;Inspection&gt;</code> and gives it to both view models. A submitted inspection appears in the history at once, with no event wiring between the tabs.</li>
+        <li><b>View models.</b> <code>NewInspectionViewModel</code> and <code>HistoryViewModel</code> derive from <code>ViewModelBase</code>, whose <code>SetProperty</code> raises a change only when a value really changes.</li>
+        <li><b>Commands.</b> All six commands use one <code>RelayCommand</code> class. Its <code>CanExecute</code> rule is re-checked through <code>CommandManager.RequerySuggested</code>, which is how Add Item, Submit and Export turn on and off by themselves.</li>
+        <li><b>Models.</b> <code>Inspection</code> and <code>InspectionItem</code> raise property changes. <code>Inspection</code> works out its pass rate, result and icon, and recalculates them when items are added or removed.</li>
+        <li><b>View.</b> The code-behind only loads the three sample inspections, sets the two DataContexts and shows the message of a failed export. The XAML has no <code>Click=</code> handler. Three <code>DataTemplate</code>s draw the checklist, the history rows and the details.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="checked">
+    <div class="wrap narrow">
+      <h2>How it is checked</h2>
+      <ul class="points">
+        <li>Builds with 0 errors and 0 warnings, with nullable reference checking on.</li>
+        <li>A small test program built against the app calls the real models and view models: 45 checks, all passing. They cover the sample data, the rate rule, the rate colours, the date format, every filter and the search, Add Item, the ready-made lists, the live counts, Submit and its guards, Clear All, Remove, Delete, the export guard and a failed export.</li>
+        <li>An on-screen run drives the real window through UI Automation, from an empty form through Submit, the filters, Export and Delete, and every number on screen was checked against the expected one.</li>
+        <li>Every screenshot on this page was captured from the running app. The three sample inspections are the examples printed in the assignment; <code>Sample Site</code> and <code>Inspector A</code> are invented.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap narrow">
+      <h2>Limits</h2>
+      <ul class="points">
+        <li>Nothing is saved. Every start shows the same three sample inspections, and new ones are lost when the window closes.</li>
+        <li>Items cannot be edited after they are added, only removed.</li>
+        <li>Choosing a type does not replace a checklist that already has items. Finishing and Electrical have no ready-made items.</li>
+        <li>The search covers the project name only.</li>
+        <li>Export covers the one selected inspection, as text. If the report cannot be saved, a message says so; characters Windows does not allow in a file name become <code>_</code>. An existing report with the same name is overwritten.</li>
+        <li>Delete has no confirmation step.</li>
+        <li>The side menu (Inspections, Reports, Settings) is a placeholder and does nothing.</li>
+      </ul>
+      <div class="btns" style="margin-top:28px">
+        <a class="btn primary" href="https://github.com/ahmed-abozaid-aec/wpf-building-inspection-tracker" rel="noopener">Project page on GitHub</a>
+        <a class="btn" href="/#wpf">All projects</a>
+      </div>
+      <p class="small" style="margin-top:14px">The GitHub page holds the documentation, screenshots and the demo clip. Source code is not published.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot-site">
+  <div class="wrap">
+    <span>© 2026 Ahmed Abozaid · <a href="mailto:ahmed20abozaid24@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/ahmed-abozaid-aec/" rel="noopener">LinkedIn</a> · <a href="https://github.com/ahmed-abozaid-aec" rel="noopener">GitHub</a></span>
+    <span>Project documentation only. Source code is not published.</span>
+  </div>
+</footer>
+</body>
+</html>

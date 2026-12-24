@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Manager · WPF desktop app · Ahmed Abozaid</title>
+  <meta name="description" content="A WPF desktop app for managing contacts: a searchable list, an add and edit form, field validation, safe saving to a JSON file and 74 automated tests.">
+  <link rel="canonical" href="https://ahmed-abozaid-aec.github.io/contact-manager/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Contact Manager · WPF desktop app">
+  <meta property="og:description" content="Add, edit, search and delete contacts with field validation, saved to a local JSON file. MVVM, safe saving and 74 passing tests.">
+  <meta property="og:url" content="https://ahmed-abozaid-aec.github.io/contact-manager/">
+  <meta property="og:image" content="https://ahmed-abozaid-aec.github.io/assets/og-contact-manager-1200.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Contact Manager window with six sample contacts in the list and the add and edit form, with the badge Add, Edit, Search, Validate">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg?v=7668f9b1" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css?v=5c2f7b16">
+  <link rel="stylesheet" href="/assets/layout.css?v=7527f60f">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Ahmed Abozaid <span>· BIM Developer</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#revit">Revit</a><a href="/#wpf">WPF</a><a href="/#csharp">C#</a><a href="/#apis">Dynamo and AI</a><a href="/#python">Python</a><a href="/#bim">BIM</a><a href="/#mep">MEP</a><a href="/#background">Background</a><a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" style="padding-bottom:40px">
+    <div class="wrap">
+      <p class="crumbs"><a href="/#wpf">Projects</a> / Contact Manager</p>
+      <p class="kicker">WPF desktop app · Case study</p>
+      <h1>Contact Manager</h1>
+      <p class="lead">A desktop app for managing contacts: a searchable list beside an add and edit form, with field validation and a local JSON file that a failed save cannot damage. Built to practise a clean MVVM structure, then taken further with tests.</p>
+      <div class="facts">
+        <span><b>Role:</b> individual project</span>
+        <span><b>Context:</b> KAITECH BIM Application Development, WPF assignment A08</span>
+        <span><b>Stack:</b> C#, .NET Framework 4.8, WPF/MVVM, Material Design in XAML, Newtonsoft.Json, MSTest</span>
+      </div>
+      <figure style="margin:0">
+        <img src="img/contact-manager-demo.gif?v=995ccbe2" width="960" height="609" alt="Demo: a contact is typed and added, another is selected, its phone edited and updated, the new contact is deleted after a confirmation, a one-letter name shows a validation message, Clear empties the form, then a search for cairo">
+        <figcaption>26-second demo with invented sample data: add, edit a copy, update, delete, validation, clear and search.</figcaption>
+      </figure>
+      <ul class="toc" aria-label="On this page">
+        <li><a href="#result">Result</a></li>
+        <li><a href="#walkthrough">Walkthrough</a></li>
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#what">What it does</a></li>
+        <li><a href="#copy">Edit a copy</a></li>
+        <li><a href="#validation">Validation</a></li>
+        <li><a href="#questions">Questions</a></li>
+        <li><a href="#data">Data</a></li>
+        <li><a href="#built">How it is built</a></li>
+        <li><a href="#checked">How it is checked</a></li>
+        <li><a href="#limits">Limits</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="result">
+    <div class="wrap narrow">
+      <h2>Result</h2>
+      <p class="muted">A small app with the habits of a larger one: the screen holds no logic, every rule is tested, and no failed save can lose a contact.</p>
+      <div class="stats">
+        <div class="stat"><b>74/74</b><span>automated test cases pass (MSTest), in about 1&nbsp;s</span></div>
+        <div class="stat"><b>0 / 0</b><span>warnings and errors in the build</span></div>
+        <div class="stat"><b>~1,100</b><span>lines of C# in 12 files, plus 706 lines of tests</span></div>
+        <div class="stat"><b>4</b><span>file problems handled with a message: locked, read-only, damaged, locked at start</span></div>
+        <div class="stat"><b>4</b><span>questions before a change: Delete, an email or phone already in the list, and unsaved changes before another row or closing</span></div>
+        <div class="stat"><b>17</b><span>screenshots and 2 videos, all captured from the running app</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="walkthrough">
+    <div class="wrap narrow">
+      <h2>Walkthrough</h2>
+      <figure style="margin:0">
+        <div class="video">
+          <iframe src="https://www.youtube-nocookie.com/embed/Wd2A4E68C3Q?rel=0" title="Contact Manager walkthrough" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <figcaption>105 seconds, recorded on 16 December 2026 from the current build with sample data: add, edit, the question before unsaved changes are lost, delete, validation, a duplicate email, search and a locked file. No sound; the captions say what happens. <a href="https://youtu.be/Wd2A4E68C3Q">Watch it on YouTube</a> (4K).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="problem">
+    <div class="wrap narrow">
+      <h2>The problem</h2>
+      <p>The assignment: a small desktop app that keeps a list of contacts, lets the user add, edit and delete them, checks the input and keeps the data between sessions. The real goal was the structure: no logic in the window's code-behind, so the screen, the logic and the storage can each change on their own.</p>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2>What it does</h2>
+          <ul class="points">
+            <li>Shows the contacts in a read-only grid, with a live count under it.</li>
+            <li>Searches all four fields as you type; a phone number is also found by its digits alone.</li>
+            <li>Adds a contact from the form: name, email, phone and an optional address. Spaces around the values are removed.</li>
+            <li>Fills the form with a copy of the selected row. The list changes only when Update is pressed.</li>
+            <li>Asks first when the email or phone already belongs to another contact.</li>
+            <li>Deletes the selected contact, after a question with the contact's name. Update and Delete stay disabled until a row is selected.</li>
+            <li>Checks name, email and phone, and shows the reason under each field.</li>
+            <li>Saves the whole list after every change, through a temporary file, and loads it on the next start.</li>
+            <li>Never drops changes in the form without a question: picking another row or closing the window asks first.</li>
+            <li>Keys: Ctrl+F to search, Esc to clear the form, Delete to delete (it still asks first).</li>
+          </ul>
+        </div>
+        <figure style="margin-top:0">
+          <img src="img/contact-manager-window.png?v=3a8002e3" width="1426" height="853" alt="The Contact Manager window: a grid of six sample contacts on the left and the empty form with Add, Update, Delete and Clear on the right">
+          <figcaption>The list on the left, the form on the right, with six invented contacts.</figcaption>
+        </figure>
+      </div>
+
+      <h3 style="margin-top:40px">How an edit works</h3>
+      <ol class="steps">
+        <li><b>Select</b>A row in the list.</li>
+        <li><b>Copy</b>The contact is cloned into the form.</li>
+        <li><b>Edit</b>Only the copy changes while typing.</li>
+        <li><b>Validate</b>Name, email and phone are checked.</li>
+        <li><b>Save</b>Update writes it back by ID and saves the file.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="copy">
+    <div class="wrap">
+      <h2>Edit a copy, not the row</h2>
+      <p class="muted narrow">Selecting a row puts a copy of the contact in the form, so a half-finished edit never shows in the list. Update writes the copy back to the contact with the same ID, saves the file and clears the form.</p>
+      <figure>
+        <img src="img/contact-manager-edit-copy.webp?v=ccd073b5" width="1476" height="970" loading="lazy" alt="Top: the phone is changed to 0100 000 0099 in the form while the row in the list still shows 0100 000 0012. Bottom: after Update the row shows 0100 000 0099 and the form is empty">
+        <figcaption>Top: the phone is changed in the form, the list still shows the old number. Bottom: after Update.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="validation">
+    <div class="wrap">
+      <h2>Validation</h2>
+      <div class="table-scroll">
+        <table class="stack">
+          <thead><tr><th>Field</th><th>Rule</th><th>Message on screen</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Field">Name</td><td data-label="Rule">Required, at least 2 characters after trimming</td><td data-label="Message on screen">Name is required · Name must be at least 2 characters</td></tr>
+            <tr><td data-label="Field">Email</td><td data-label="Rule">Required, text@text.text with no spaces</td><td data-label="Message on screen">Email is required · Email format is not valid</td></tr>
+            <tr><td data-label="Field">Phone</td><td data-label="Rule">Required, an optional <code>+</code> at the start, then digits, <code>-</code> or spaces, with 7 to 15 digits</td><td data-label="Message on screen">Phone is required · Use 7 to 15 digits (+, - and spaces are allowed)</td></tr>
+            <tr><td data-label="Field">Address</td><td data-label="Rule">Optional</td><td data-label="Message on screen">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted narrow" style="margin-top:18px">The messages stay hidden on a fresh or cleared form. They appear as soon as the user types, or presses Add or Update. Add and Update check the whole form first and change nothing if a field is wrong.</p>
+      <figure class="narrow">
+        <img src="img/contact-manager-validation.png?v=014c8c94" width="798" height="615" loading="lazy" alt="Left: Add on an empty form shows three required-field messages in red. Right: a one-letter name, a bad email and a short phone show three format messages">
+        <figcaption>Left: Add on an empty form. Right: wrong values while typing.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="questions">
+    <div class="wrap">
+      <h2>Questions before a change</h2>
+      <p class="muted narrow">Delete asks first, with the contact's name; Cancel keeps everything. An email or phone that is already in the list also makes the app ask, because it may be the same person. Update asks only about a value that changed. Picking another row while the form holds unsaved changes asks "Discard your changes?", and Cancel keeps the form and the row; closing the window asks too. Clear fields and Esc drop changes on purpose. A row with unsaved changes also stays in the list while a search would hide it, until it is saved or cleared.</p>
+      <figure>
+        <img src="img/contact-manager-delete-question.png?v=a590219a" width="1428" height="562" loading="lazy" alt="The question Delete Tarek Mansour? over the list, with Cancel and a red Delete contact button">
+        <figcaption>Delete asks first. The confirm button is red.</figcaption>
+      </figure>
+      <div class="split">
+        <figure>
+          <img src="img/contact-manager-duplicate-and-locked.png?v=d133b82c" width="922" height="332" loading="lazy" alt="Left: the question Omar Nabil has the same email, with Cancel and Add anyway. Right: the red message Not saved above the buttons while the file is locked">
+          <figcaption>Left: the same email as another contact. Right: the file is locked, so nothing is saved and nothing is lost.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/contact-manager-search.png?v=f2067ac8" width="1020" height="792" loading="lazy" alt="Search cairo: three of six contacts shown, and the count line says 3 shown">
+          <figcaption>Search filters as you type; the count says how many are shown.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="data">
+    <div class="wrap narrow">
+      <h2>Data and storage</h2>
+      <p>The contacts are saved to <code>%LOCALAPPDATA%\ContactManager\contacts.json</code>, one file per Windows user, as an indented list. Each contact keeps a GUID, so Update finds the right record even after its name or email changes.</p>
+      <pre class="code">[
+  {
+    "Id": "00000000-0000-4000-8000-000000000001",
+    "Name": "Laila Hassan",
+    "Email": "laila.hassan@example.com",
+    "Phone": "0100 000 0011",
+    "Address": "Nasr City, Cairo"
+  }
+]</pre>
+      <ul class="points">
+        <li><b>The list changes only after the save worked.</b> Each save writes a temporary file and then replaces the old one, so a save stopped half-way leaves the old list as it was.</li>
+        <li><b>A locked or read-only file</b> gives "Not saved: the contacts file is in use or cannot be written. The list was not changed." The form keeps its text.</li>
+        <li><b>A damaged file</b> opens as an empty list with a warning, and a copy of it is kept, so the next save loses nothing.</li>
+        <li><b>A file locked at start</b> opens an empty list and blocks saving, so contacts the user never saw are not overwritten.</li>
+        <li>A file from the older version, kept beside the program, is copied to the new place once.</li>
+      </ul>
+      <figure>
+        <img src="img/contact-manager-damaged-file.png?v=511e4e2f" width="1428" height="332" loading="lazy" alt="A red warning above the empty list: the contacts file could not be read and the damaged file was kept as a dated copy">
+        <figcaption>A damaged file: a warning, an empty list, and the old file kept.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="built">
+    <div class="wrap narrow">
+      <h2>How it is built</h2>
+      <figure style="margin:0 0 28px">
+        <img src="img/contact-manager-diagram.webp?v=ddc1a969" width="1600" height="618" loading="lazy" style="width:100%;height:auto;border-radius:10px" alt="Architecture diagram: the window with its search box, MainViewModel with ContactRules, the repository that saves through a temporary file, and contacts.json in the user's AppData folder; 74 MSTest cases and 25 checks in the real app">
+        <figcaption>The parts of the app and how data moves between them.</figcaption>
+      </figure>
+      <ul class="points">
+        <li><b>View.</b> The window's code-behind only creates the view model with its repository and sets the <code>DataContext</code>; its only other code puts the cursor in the search box for Ctrl+F and hands the closing of the window to the view model. Every button is bound to a command.</li>
+        <li><b>View model.</b> <code>MainViewModel</code> holds an <code>ObservableCollection&lt;Contact&gt;</code> with a filtered view for the grid, the selected contact, the separate edit copy, the field errors and the open question.</li>
+        <li><b>Rules.</b> <code>ContactRules</code> holds the checks, the trimming, the search match and the duplicate test, with no state, so they are easy to test.</li>
+        <li><b>Commands.</b> A <code>RelayCommand</code> with a <code>CanExecute</code> rule enables Update and Delete only while a row is selected.</li>
+        <li><b>Model.</b> <code>Contact</code> raises property changes, so the grid and the form refresh as the user types, and it can clone itself for the edit copy.</li>
+        <li><b>Storage.</b> The view model knows only the <code>IContactRepository</code> interface. <code>JsonContactRepository</code> uses Newtonsoft.Json and reports a failed save with its own exception, which the view model turns into a message.</li>
+        <li><b>Look.</b> MaterialDesignThemes 4.9.0: light theme in blue and amber, outlined fields with floating hints, cards, its own app icon.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="checked">
+    <div class="wrap narrow">
+      <h2>How it is checked</h2>
+      <ul class="points">
+        <li>Builds with 0 warnings and 0 errors (.NET Framework 4.8, Debug).</li>
+        <li>An MSTest project runs <b>74 test cases, all passing</b>, in about a second.</li>
+        <li><b>Rules:</b> every message and the edges (6 and 16 digits rejected, 7 and 15 accepted), trimming and search.</li>
+        <li><b>View model,</b> with an in-memory store that can be told to fail: Add, the edit copy, Update, Delete with Cancel and confirm, duplicates, search, failed saves that leave the list and the form as they were, and the question before unsaved changes are lost.</li>
+        <li><b>JSON store,</b> with real files in a new temporary folder per test: locked file, read-only file, a folder that cannot be made, damaged files, a half-written temporary file, and the older file copied once.</li>
+        <li><b>Real app:</b> a second script drives the running app with real key presses: the keys, the unsaved-changes question (another row, a search, closing the window) and the safety net for unexpected errors, <b>25 of 25 checks</b>.</li>
+        <li>Every image on this page was captured from the running app, driven by UI Automation, with invented sample data in a temporary folder.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap narrow">
+      <h2>Limits</h2>
+      <ul class="points">
+        <li>One user, one local file, no backup copy and no sync between computers.</li>
+        <li>No sort setting, import or export. A confirmed Delete cannot be undone.</li>
+        <li>The whole file is written on every change: fine for hundreds of contacts, not for very large lists.</li>
+      </ul>
+      <div class="btns" style="margin-top:28px">
+        <a class="btn primary" href="https://github.com/ahmed-abozaid-aec/wpf-contact-manager" rel="noopener">Project page on GitHub</a>
+        <a class="btn" href="/#wpf">All projects</a>
+      </div>
+      <p class="small" style="margin-top:14px">The GitHub page holds the documentation, screenshots and the demo clip. Source code is not published.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot-site">
+  <div class="wrap">
+    <span>© 2026 Ahmed Abozaid · <a href="mailto:ahmed20abozaid24@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/ahmed-abozaid-aec/" rel="noopener">LinkedIn</a> · <a href="https://github.com/ahmed-abozaid-aec" rel="noopener">GitHub</a></span>
+    <span>Project documentation only. Source code is not published.</span>
+  </div>
+</footer>
+</body>
+</html>

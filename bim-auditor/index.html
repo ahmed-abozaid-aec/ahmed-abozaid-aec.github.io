@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIM Auditor · Revit add-in · Ahmed Abozaid</title>
+  <meta name="description" content="Revit add-in that checks every wall for missing Mark, missing Comments and height above 4 m, fills only the empty values, and writes one CSV row per wall.">
+  <link rel="canonical" href="https://ahmed-abozaid-aec.github.io/bim-auditor/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="BIM Auditor · Revit add-in">
+  <meta property="og:description" content="Checks every wall for missing data, fills the safe gaps and writes one CSV row per wall.">
+  <meta property="og:url" content="https://ahmed-abozaid-aec.github.io/bim-auditor/">
+  <meta property="og:image" content="https://ahmed-abozaid-aec.github.io/assets/og-auditor.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BIM Auditor: 1,155 walls checked, the flagged walls selected in Revit">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg?v=7668f9b1" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css?v=5c2f7b16">
+  <link rel="stylesheet" href="/assets/layout.css?v=7527f60f">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Ahmed Abozaid <span>· BIM Developer</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#revit">Revit</a><a href="/#wpf">WPF</a><a href="/#csharp">C#</a><a href="/#apis">Dynamo and AI</a><a href="/#python">Python</a><a href="/#bim">BIM</a><a href="/#mep">MEP</a><a href="/#background">Background</a><a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" style="padding-bottom:40px">
+    <div class="wrap">
+      <p class="crumbs"><a href="/#revit">Projects</a> / BIM Auditor</p>
+      <p class="kicker">Revit add-in · Case study</p>
+      <h1>BIM Auditor</h1>
+      <p class="lead">Checks every wall for missing data, fills the safe gaps and writes one CSV row per wall.</p>
+      <div class="facts">
+        <span><b>Role:</b> individual project</span>
+        <span><b>Context:</b> ITI · Revit API course, final task</span>
+        <span><b>Stack:</b> C#, Revit API, TaskDialog, CSV</span>
+        <span><b>Revit:</b> built for and tested in 2024</span>
+      </div>
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/mRUvMwLQIA8?rel=0" title="BIM Auditor demo video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <p class="small" style="margin-top:10px">A 1:54 silent walkthrough with on-screen notes, recorded in Revit 2024 on 14 December 2026. <a href="https://youtu.be/mRUvMwLQIA8" rel="noopener">Open on YouTube</a></p>
+      <ul class="toc" aria-label="On this page">
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#what">What it does</a></li>
+        <li><a href="#result">Result</a></li>
+        <li><a href="#example">Worked example</a></li>
+        <li><a href="#csv">The CSV</a></li>
+        <li><a href="#guards">Cases it handles</a></li>
+        <li><a href="#built">How it is built and tested</a></li>
+        <li><a href="#limits">Limits</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="problem">
+    <div class="wrap narrow">
+      <h2>The problem</h2>
+      <p>Walls often reach a model check with an empty Mark, empty Comments or an unconnected height nobody meant to leave. Finding them means opening schedules or clicking wall by wall, and the result is not written down anywhere.</p>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2>What it does</h2>
+          <ul class="points">
+            <li>Checks every wall against 3 rules: Mark empty, Comments empty, unconnected height above 4 m.</li>
+            <li>Shows the issue counts by type before anything changes, then offers <b>Fix missing Mark and Comments</b> or <b>Report only</b>. Closing the dialog cancels the run.</li>
+            <li>Fills only the missing Marks and Comments, in one transaction that is one Undo step. Height issues are reported, never changed.</li>
+            <li>Shows a report with the model overview, the counts and up to 10 walls with their issues.</li>
+            <li>Writes one CSV row per wall with the size, the current values and one Yes/No column per check.</li>
+            <li>Selects the walls with issues in Revit when it finishes, so Isolate shows them at once.</li>
+          </ul>
+        </div>
+        <figure style="margin-top:0">
+          <img src="img/auditor-choice.webp?v=ace1536a" width="1600" height="1207" alt="The choice dialog: 2523 issues found in 1154 walls, the counts by type, and the two options Fix missing Mark and Comments and Report only">
+          <figcaption>The counts come first. Nothing changes until you choose.</figcaption>
+        </figure>
+      </div>
+
+      <h3 style="margin-top:40px">How it works</h3>
+      <ol class="steps">
+        <li><b>Collect</b>Every wall in the model.</li>
+        <li><b>Check</b>Mark, Comments and unconnected height.</li>
+        <li><b>Choose</b>Fix the safe gaps, or report only.</li>
+        <li><b>Fix</b>Empty values only, in one transaction.</li>
+        <li><b>Report</b>Report, CSV, and the flagged walls selected.</li>
+      </ol>
+      <figure style="max-width:960px;margin-top:28px">
+        <picture><source media="(max-width: 600px)" srcset="img/bim-auditor-diagram-m.webp?v=09c97bdc"><img src="img/bim-auditor-diagram.webp?v=d0143b9f" width="1600" height="646" loading="lazy" alt="BIM Auditor, how it works: read all walls, check Mark, Comments and height, choose Fix or Report only, safe fix in one transaction, then report, CSV and selection"></picture>
+      </figure>
+    </div>
+  </section>
+
+  <section id="result">
+    <div class="wrap">
+      <h2>Result</h2>
+      <p class="muted narrow">In the recorded demo the tool checked 1,155 walls in Autodesk's Snowdon Towers sample model and found 2,523 issues in 1,154 of them. Fix mode then filled 2,308 empty values as one item in the Undo list. After it, no Mark or Comments was empty and every Mark was different.</p>
+      <div class="table-scroll">
+        <table class="stack">
+          <thead><tr><th>Run</th><th>Walls</th><th>Walls with issues</th><th>Missing Mark</th><th>Missing Comments</th><th>Height over 4 m</th><th>Fixes applied</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Run">Report only</td><td data-label="Walls">1,155</td><td data-label="Walls with issues">1,154</td><td data-label="Missing Mark">1,154</td><td data-label="Missing Comments">1,154</td><td data-label="Height over 4 m">215</td><td data-label="Fixes applied">0</td></tr>
+            <tr><td data-label="Run">Fix</td><td data-label="Walls">1,155</td><td data-label="Walls with issues">1,154</td><td data-label="Missing Mark">1,154</td><td data-label="Missing Comments">1,154</td><td data-label="Height over 4 m">215</td><td data-label="Fixes applied">2,308</td></tr>
+            <tr><td data-label="Run">Fix again, one new wall added</td><td data-label="Walls">1,156</td><td data-label="Walls with issues">216</td><td data-label="Missing Mark">1</td><td data-label="Missing Comments">1</td><td data-label="Height over 4 m">215</td><td data-label="Fixes applied">2</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small narrow" style="margin-top:12px">Issues are counted before the fixes. The counts are high because none of the sample model's own walls had a Mark or Comments in this copy. It is a sample model, not a real project.</p>
+      <figure>
+        <picture><source media="(max-width: 600px)" srcset="img/auditor-report-m.png?v=1783a63f"><img src="img/auditor-report.webp?v=a25d5b3d" width="1600" height="722" loading="lazy" alt="The report after Fix: model overview, issue counts, 2308 fixes applied and the first 10 walls with issues, next to the model with the 1154 flagged walls selected in blue"></picture>
+        <figcaption>The report after Fix. When it closes, the 1,154 walls with issues are selected in the model. The user folder in the CSV path is hidden.</figcaption>
+      </figure>
+      <figure style="max-width:820px">
+        <img src="img/auditor-isolated.webp?v=4bf855ef" width="1600" height="1395" loading="lazy" alt="Only the 1154 flagged walls visible in the 3D view after Isolate in Revit">
+        <figcaption>Isolate, a Revit command, shows only those walls (from the Report only run).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="example">
+    <div class="wrap">
+      <h2>Worked example: three test walls</h2>
+      <p class="muted narrow">Three walls drawn for the demo, each 13 ft (3.96 m) long.</p>
+      <div class="table-scroll">
+        <table class="stack">
+          <thead><tr><th>Wall</th><th>Height</th><th>Mark</th><th>Comments</th><th>Issues</th><th>After Fix</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Wall">W1</td><td data-label="Height">10 ft (3.05 m)</td><td data-label="Mark">empty</td><td data-label="Comments">empty</td><td data-label="Issues">2</td><td data-label="After Fix">Mark <code>AUDIT-FIX-1153</code>, Comments <code>Audit Checked: 2026-12-14</code></td></tr>
+            <tr><td data-label="Wall">W2</td><td data-label="Height">17 ft (5.18 m)</td><td data-label="Mark">empty</td><td data-label="Comments">empty</td><td data-label="Issues">3</td><td data-label="After Fix">Mark <code>AUDIT-FIX-1154</code>, Comments filled; still 17 ft, height reported only</td></tr>
+            <tr><td data-label="Wall">W3</td><td data-label="Height">10 ft (3.05 m)</td><td data-label="Mark"><code>W-03</code></td><td data-label="Comments"><code>Checked by hand</code></td><td data-label="Issues">0</td><td data-label="After Fix">Not touched</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure>
+        <picture><source media="(max-width: 600px)" srcset="img/auditor-before-after-m.webp?v=d6302219"><img src="img/auditor-before-after.webp?v=033ef87c" width="1600" height="409" loading="lazy" alt="Revit properties of W1, W2 and W3 before and after the fix: the empty Marks and Comments of W1 and W2 are filled, the heights stay, and W3 is unchanged"></picture>
+        <figcaption>Before and after the fix. W2 keeps its height: that is a design decision, so the tool only reports it.</figcaption>
+      </figure>
+      <p class="callout">New Marks continue after the highest <code>AUDIT-FIX-</code> number already on a wall, so a second run never repeats a Mark. In the demo a fourth wall was drawn after the fix, and the second run gave it <code>AUDIT-FIX-1155</code>. All fixes are one Undo step, <code>BIM Auditor Safe Fixes</code>.</p>
+      <figure style="max-width:820px">
+        <img src="img/auditor-undo.webp?v=1b5199b6" width="1600" height="371" loading="lazy" alt="The Undo list in Revit with one item for all the fixes: BIM Auditor Safe Fixes">
+        <figcaption>The Undo list right after the fix.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="csv">
+    <div class="wrap">
+      <h2>The CSV</h2>
+      <div class="table-scroll">
+        <table class="stack">
+          <thead><tr><th>Column</th><th>Content</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Column">WallId</td><td data-label="Content">Revit element ID</td></tr>
+            <tr><td data-label="Column">Type, Level</td><td data-label="Content">Wall type and base level</td></tr>
+            <tr><td data-label="Column">LengthM, AreaM2, HeightM</td><td data-label="Content">Length (m), area (m²), unconnected height (m), 2 decimals</td></tr>
+            <tr><td data-label="Column">Mark, Comments</td><td data-label="Content">Values after any fixes</td></tr>
+            <tr><td data-label="Column">MissingMark, MissingComments, HeightOver4m</td><td data-label="Content">Yes or No, before any fixes</td></tr>
+            <tr><td data-label="Column">IssueCount</td><td data-label="Content">Issues found before any fixes</td></tr>
+            <tr><td data-label="Column">FixAttempted</td><td data-label="Content">True when fix mode was chosen</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure>
+        <picture><source media="(max-width: 600px)" srcset="img/auditor-csv-m.webp?v=82d6f17d"><img src="img/auditor-csv.webp?v=aa353752" width="1600" height="264" loading="lazy" alt="The last 12 rows of the CSV open in Excel, with the 13 columns and the four test walls highlighted"></picture>
+        <figcaption>The last rows after the second run: W1 to W3 in orange and the new wall in green, colored by hand in Excel. Saved as <code>BIM_Auditor_&lt;date&gt;_&lt;time&gt;.csv</code>, UTF-8 so Excel opens it correctly.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="guards">
+    <div class="wrap narrow">
+      <h2>Cases it handles</h2>
+      <ul class="points">
+        <li><b>No issues:</b> the report opens directly, with no choice to make.</li>
+        <li><b>The choice dialog is closed:</b> the run is cancelled. No fixes, no CSV, no report.</li>
+        <li><b>Existing values:</b> a Mark or Comments that already has text is never overwritten.</li>
+        <li><b>Read-only or missing parameter:</b> skipped, and not counted as a fix.</li>
+        <li><b>Revit does not keep the changes:</b> the report says <code>Fixes applied: 0</code> instead of a wrong number.</li>
+        <li><b>No document open:</b> a clear error message instead of a crash.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="built">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2>How it is built</h2>
+          <ul class="points">
+            <li>One <code>IExternalCommand</code> with manual transactions. The UI is Revit's own <code>TaskDialog</code>, with two command links for the choice.</li>
+            <li>The checks run before anything is changed, so the counts in the report and the CSV always describe the model before the fixes.</li>
+            <li>The fix transaction's commit status is checked, so the report never claims fixes that Revit did not keep.</li>
+            <li>Selecting the flagged walls uses the selection only. It does not change the model.</li>
+          </ul>
+          <h3 style="margin-top:28px">Built with</h3>
+          <p class="muted">C#, .NET Framework 4.8, Revit API 2024.</p>
+          <h3 style="margin-top:28px">Revit API used</h3>
+          <p class="muted"><code>FilteredElementCollector</code> by class and category; built-in parameters (<code>ALL_MODEL_MARK</code>, <code>ALL_MODEL_INSTANCE_COMMENTS</code>, <code>WALL_USER_HEIGHT_PARAM</code>, <code>WALL_BASE_CONSTRAINT</code>, <code>CURVE_ELEM_LENGTH</code>, <code>HOST_AREA_COMPUTED</code>); <code>Parameter.Set</code> with read-only and storage-type checks; <code>UnitUtils</code> with <code>UnitTypeId</code>; <code>Transaction</code> with <code>TransactionStatus</code>; <code>TaskDialog</code> command links; <code>Selection.SetElementIds</code>.</p>
+        </div>
+        <div>
+          <h2>How it is tested</h2>
+          <p class="muted">There are no automated tests. It was checked by a recorded run in Revit 2024 on 14 December 2026, on a copy of Autodesk's Snowdon Towers sample model with three test walls added (see the worked example above).</p>
+          <ul class="points">
+            <li><b>Covered:</b> closing the dialog (no CSV is written), Report only, Fix, the selection and Isolate, the Undo list, a second run with a new wall, and a new project. The counts on screen match the CSV files.</li>
+            <li><b>Not covered:</b> a model with no issues, a read-only parameter, a change that Revit refuses to commit, running with no document open, Cancel in the Groups message, and stacked walls.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap narrow">
+      <h2>Limits</h2>
+      <ul class="points">
+        <li>The 3 rules and the 4 m limit are fixed in the code. There is no settings window.</li>
+        <li>Walls only, in the whole model. There is no selection or view filter.</li>
+        <li>The height check reads the Unconnected Height value of each wall.</li>
+        <li>The comment it writes, <code>Audit Checked: &lt;date&gt;</code>, marks the wall as audited by the tool. It is not a person's review.</li>
+        <li>Walls inside Groups are not skipped. In fix mode Revit stops and asks: <b>Ungroup</b> (the changed Groups are ungrouped and the fixes are kept) or <b>Cancel</b>. This happened in the demo run, and Ungroup was chosen.</li>
+        <li>Stacked walls get no special handling and were not tested.</li>
+        <li>The report lists the first 10 walls with issues. The CSV has them all.</li>
+        <li>The Rooms count in the overview includes unplaced rooms.</li>
+        <li>Built for and tested in Revit 2024 only. The command runs from Add-Ins › External Tools; there is no ribbon tab.</li>
+      </ul>
+      <figure style="max-width:600px">
+        <img src="img/auditor-groups.webp?v=36b3c9c1" width="1600" height="719" loading="lazy" alt="The Revit message: changes to groups are allowed only in group edit mode, with the Ungroup and Cancel buttons">
+        <figcaption>Revit's own message when a wall to fix is inside a Group.</figcaption>
+      </figure>
+      <div class="btns" style="margin-top:28px">
+        <a class="btn primary" href="https://github.com/ahmed-abozaid-aec/revit-bim-auditor" rel="noopener">Project page on GitHub</a>
+        <a class="btn" href="https://youtu.be/mRUvMwLQIA8" rel="noopener">Demo on YouTube</a>
+        <a class="btn" href="/#revit">All projects</a>
+      </div>
+      <p class="small" style="margin-top:14px">The GitHub page holds the documentation and screenshots. Source code is not published.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot-site">
+  <div class="wrap">
+    <span>© 2026 Ahmed Abozaid · <a href="mailto:ahmed20abozaid24@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/ahmed-abozaid-aec/" rel="noopener">LinkedIn</a> · <a href="https://github.com/ahmed-abozaid-aec" rel="noopener">GitHub</a></span>
+    <span>Project documentation only. Source code is not published.</span>
+  </div>
+</footer>
+</body>
+</html>

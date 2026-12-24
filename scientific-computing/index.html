@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scientific Computing: QR eigenvalues · C# · numerical methods · Ahmed Abozaid</title>
+  <meta name="description" content="C# console program that finds eigenvalues and eigenvectors with Householder QR, then checks each answer with residuals, the trace and the determinant.">
+  <link rel="canonical" href="https://ahmed-abozaid-aec.github.io/scientific-computing/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Scientific Computing: QR eigenvalues in C# · Ahmed Abozaid">
+  <meta property="og:description" content="C# console program that finds eigenvalues and eigenvectors with Householder QR, then checks each answer with residuals, the trace and the determinant.">
+  <meta property="og:url" content="https://ahmed-abozaid-aec.github.io/scientific-computing/">
+  <meta property="og:image" content="https://ahmed-abozaid-aec.github.io/scientific-computing/img/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="QR eigenvalues in C#: the six steps of the algorithm next to a real console run that ends with FINAL STATUS: PASS">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg?v=7668f9b1" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css?v=5c2f7b16">
+  <link rel="stylesheet" href="/assets/layout.css?v=7527f60f">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Ahmed Abozaid <span>· BIM Developer</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#revit">Revit</a><a href="/#wpf">WPF</a><a href="/#csharp">C#</a><a href="/#apis">Dynamo and AI</a><a href="/#python">Python</a><a href="/#bim">BIM</a><a href="/#mep">MEP</a><a href="/#background">Background</a><a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" style="padding-bottom:40px">
+    <div class="wrap">
+      <p class="crumbs"><a href="/#csharp">C# / .NET applications</a> / Scientific Computing: QR eigenvalues</p>
+      <p class="kicker">C# · numerical methods</p>
+      <h1>Scientific Computing: QR eigenvalues</h1>
+      <p class="lead">A C# console program that finds the eigenvalues and eigenvectors of a real symmetric matrix with the QR algorithm and Householder reflections, then checks every answer with residuals, the trace and the determinant. No ready-made solver is used.</p>
+      <div class="facts"><span><b>Role:</b> individual project</span><span><b>Context:</b> ITI BIM Automation Developer program, Scientific Computing, Day 3 project</span><span><b>Stack:</b> C#, .NET 8, console</span><span><b>Size:</b> one <code>Program.cs</code>, 612 lines</span></div>
+
+      <ul class="toc" aria-label="On this page"><li><a href="#task">The task</a></li><li><a href="#algorithm">Algorithm</a></li><li><a href="#how">How the program works</a></li><li><a href="#walkthrough">Walkthrough</a></li><li><a href="#results">Results</a></li><li><a href="#debugging">Debugging notes</a></li><li><a href="#limits">Limits</a></li></ul>
+    </div>
+  </section>
+  <section id="task">
+    <div class="wrap narrow">
+      <h2>The task</h2>
+      <p>Choose an eigenvalue method that was not taught in the Day 3 lecture, explain it, implement it, test it and debug it. The lecture covered the characteristic polynomial, power iteration, inverse power iteration, the shifted matrix method and similarity transformation with LU factorization.</p>
+      <p>The chosen method is the <b>unshifted QR algorithm for real symmetric matrices</b>. Each step factors the matrix as <code>A = QR</code> and multiplies the factors in reverse, <code>A' = RQ = QᵀAQ</code>. The new matrix is similar to the old one, so the eigenvalues stay the same while the off-diagonal entries shrink. When the matrix is almost diagonal, the diagonal holds the eigenvalues.</p>
+    </div>
+  </section>
+
+  <section id="algorithm">
+    <div class="wrap narrow">
+      <h2>Algorithm</h2>
+      <ol class="points">
+        <li>Check that the matrix is square and symmetric.</li>
+        <li>Start with <code>Ak = A</code> and <code>V = I</code> to collect the eigenvectors.</li>
+        <li>Stop when the off-diagonal norm is below 1 × 10⁻¹⁰, or after 1,000 iterations.</li>
+        <li>Factor <code>Ak = QR</code> with Householder reflections, then set <code>Ak = RQ</code> and <code>V = VQ</code>.</li>
+        <li>Read the eigenvalues from the diagonal and the eigenvectors from the columns of <code>V</code>.</li>
+        <li>Check each pair: residual <code>‖Av − λv‖</code>, trace equals the sum of the eigenvalues, determinant equals their product, all within 1 × 10⁻⁸.</li>
+      </ol>
+      <p class="muted">Householder reflections were chosen over Gram-Schmidt because they are more stable.</p>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap narrow">
+      <h2>How the program works</h2>
+      <figure><img src="img/qr-diagram.webp?v=8e8eb179" width="1600" height="819" loading="lazy" alt="Flow of the QR program: check the input, factor with Householder reflections, multiply back, test convergence, then check residuals, trace and determinant"><figcaption>From the input matrix to the checked eigenvalues.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="walkthrough">
+    <div class="wrap narrow">
+      <h2>Walkthrough</h2>
+      <figure style="margin:0"><video controls preload="metadata" width="960" style="width:100%;height:auto;border-radius:10px" poster="img/walkthrough-poster.webp?v=77c0bd7c"><source src="img/walkthrough.mp4?v=94d1af30" type="video/mp4"></video>
+        <figcaption>Forty seconds: the method, then the three checked cases from a real run on 11 December 2026. No sound; the captions say what happens.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="results">
+    <div class="wrap">
+      <h2>Results</h2>
+      <div class="table-scroll"><table class="stack">
+        <thead><tr><th>Case</th><th>Matrix</th><th>Iterations</th><th>Eigenvalues</th><th>Largest residual</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Case">White box 1: diagonal</td><td data-label="Matrix"><code>diag(2, 5, 9)</code></td><td data-label="Iterations">0</td><td data-label="Eigenvalues">9, 5, 2 (expected 9, 5, 2)</td><td data-label="Largest residual">0</td><td data-label="Status">PASS</td></tr>
+          <tr><td data-label="Case">White box 2: known 2 × 2 block</td><td data-label="Matrix"><code>[2 1 0; 1 2 0; 0 0 4]</code></td><td data-label="Iterations">22</td><td data-label="Eigenvalues">4, 3, 1 (expected 4, 3, 1)</td><td data-label="Largest residual">6.4 × 10⁻¹¹</td><td data-label="Status">PASS</td></tr>
+          <tr><td data-label="Case">Black box: dense symmetric</td><td data-label="Matrix"><code>[6 2 1; 2 3 1; 1 1 1]</code></td><td data-label="Iterations">20</td><td data-label="Eigenvalues">7.28799214, 2.13307448, 0.57893339</td><td data-label="Largest residual">6.3 × 10⁻¹¹</td><td data-label="Status">PASS</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small">For the black-box case the trace is 10 and the determinant is 9, and both match the eigenvalues.</p>
+      <figure style="margin:0"><img src="img/qr-console-run.gif?v=3898261f" width="720" height="816" loading="lazy" style="width:100%;max-width:720px;height:auto" alt="Real run in Windows Terminal: the program is started, prints the three cases with their checks and ends with FINAL STATUS: PASS"><figcaption>A real run, recorded on 11 December 2026 (the release build, started from the terminal).</figcaption></figure>
+      <details><summary>The black-box case as text</summary>
+      <pre class="code">Black-box problem: dense symmetric matrix
+Converged              : True
+Iterations             : 20
+Final off-diagonal norm: 8.912E-011
+Computed eigenvalues   : [7.28799214, 2.13307448, 0.57893339]
+Max residual ||Av-lv|| : 6.302E-011
+Trace check            : A=10.00000000, sum(lambda)=10.00000000
+Determinant check      : det(A)=9.00000000, product(lambda)=9.00000000
+Case status            : PASS
+
+FINAL STATUS: PASS - all numerical checks are within tolerance.</pre>
+      </details>
+      <p class="small">Run again on 11 December 2026 with <code>dotnet run -c Release</code>: the output is identical to the saved <code>sample_output.txt</code>.</p>
+      <div class="split"><figure><img src="img/qr-report-cover.png?v=4c03873a" width="932" height="1308" loading="lazy" alt="Cover page of the 13-page PDF report: Solving Eigenvalue Problems, QR algorithm implemented in C#"><figcaption>Report cover (13 pages).</figcaption></figure><figure><img src="img/qr-report-results.png?v=b0b8a7b1" width="932" height="1308" loading="lazy" alt="Verification results page of the report: three cases, the computed eigenvalues, the largest residual and PASS for each"><figcaption>The results page of the report.</figcaption></figure></div>
+    </div>
+  </section>
+
+  <section id="debugging">
+    <div class="wrap narrow">
+      <h2>Debugging notes</h2>
+      <ul class="points">
+        <li>Built with .NET 8 in Release with <code>TreatWarningsAsErrors</code>: 0 errors, 0 warnings.</li>
+        <li>Exact zero is not a safe stop test in floating point; the off-diagonal norm with a tolerance is.</li>
+        <li>Eigenvectors can come out with the opposite sign, so residuals are compared instead of vector signs.</li>
+        <li>Results are sorted so the output is the same on every run.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap narrow">
+      <h2>Limits</h2>
+      <ul class="points">
+        <li>Real symmetric matrices only; other matrices are rejected.</li>
+        <li>No shifts, so convergence can be slow when two eigenvalues are close.</li>
+        <li>Tested on three 3 × 3 cases.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot-site">
+  <div class="wrap">
+    <span>© 2026 Ahmed Abozaid · <a href="mailto:ahmed20abozaid24@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/ahmed-abozaid-aec/" rel="noopener">LinkedIn</a> · <a href="https://github.com/ahmed-abozaid-aec" rel="noopener">GitHub</a></span>
+    <span>Project documentation only. Source code is not published.</span>
+  </div>
+</footer>
+</body>
+</html>

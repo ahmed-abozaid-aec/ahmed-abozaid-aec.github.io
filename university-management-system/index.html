@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>University Management System · C# console app · Ahmed Abozaid</title>
+  <meta name="description" content="A .NET 8 console app that manages a university, records grades, evaluates students against a 50 % pass mark and ranks colleges from A to E.">
+  <link rel="canonical" href="https://ahmed-abozaid-aec.github.io/university-management-system/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="University Management System · C# console app">
+  <meta property="og:description" content="Colleges, departments, students, subjects and grades in a .NET 8 console app: pass or fail at 50 %, success percentages and a college ranking from A to E, saved to JSON.">
+  <meta property="og:url" content="https://ahmed-abozaid-aec.github.io/university-management-system/">
+  <meta property="og:image" content="https://ahmed-abozaid-aec.github.io/assets/og-university-management-system-1200.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="University Management System, a C# console app: the college evaluation ranking from A to E">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg?v=7668f9b1" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css?v=5c2f7b16">
+  <link rel="stylesheet" href="/assets/layout.css?v=7527f60f">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Ahmed Abozaid <span>· BIM Developer</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#revit">Revit</a><a href="/#wpf">WPF</a><a href="/#csharp">C#</a><a href="/#apis">Dynamo and AI</a><a href="/#python">Python</a><a href="/#bim">BIM</a><a href="/#mep">MEP</a><a href="/#background">Background</a><a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" style="padding-bottom:40px">
+    <div class="wrap">
+      <p class="crumbs"><a href="/#csharp">Projects</a> / University Management System</p>
+      <p class="kicker">C# console app · Case study</p>
+      <h1>University Management System</h1>
+      <p class="lead">A console app that models a university as real objects: colleges, departments, students and subjects. It records grades, decides pass or fail, and ranks the colleges from A to E, with input checks, guarded deletes and a local JSON file.</p>
+      <div class="facts">
+        <span><b>Role:</b> individual project</span>
+        <span><b>Context:</b> KAITECH BIM Application Development, C# assignment A07</span>
+        <span><b>Stack:</b> C#, .NET 8, System.Text.Json, no NuGet packages</span>
+        <span><b>Interface:</b> English console menus</span>
+      </div>
+      <figure style="margin:0">
+        <img src="img/university-management-system-demo.gif?v=46eedeab" width="960" height="576" alt="Demo: the university report shows 50 students, 35 passed, 70 % and class C; the college ranking lists Engineering A to Science E; an unassigned student with no grades is assigned to Engineering, and the report changes to 51 students, 68.63 % and class D">
+        <figcaption>28-second demo with invented sample data: the university report, the college ranking, then one assignment that moves the university from class C to class D.</figcaption>
+      </figure>
+      <div class="video" style="margin-top:18px">
+        <iframe src="https://www.youtube-nocookie.com/embed/pfasdVWcBSA?rel=0" title="University Management System walkthrough video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <p class="small" style="margin-top:10px">3-minute silent walkthrough with on-screen notes: menus, input checks, reports and ranking, mark scaling and a safe delete. <a href="https://youtu.be/pfasdVWcBSA" rel="noopener">Open on YouTube</a>.</p>
+      <ul class="toc" aria-label="On this page">
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#what">What it does</a></li>
+        <li><a href="#rules">Rules</a></li>
+        <li><a href="#example">Worked example</a></li>
+        <li><a href="#checks">Input checks</a></li>
+        <li><a href="#data">Data</a></li>
+        <li><a href="#built">How it is built</a></li>
+        <li><a href="#checked">How it is checked</a></li>
+        <li><a href="#limits">Limits</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="problem">
+    <div class="wrap narrow">
+      <h2>The problem</h2>
+      <p>The assignment: model a university with colleges, departments, students and subjects, let a user build and change that structure, record grades and get evaluation reports. Items can also exist on their own before they are placed, such as a new college that is not yet part of the university or a student without a department, and the reports must stay correct when things move.</p>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2>What it does</h2>
+          <ul class="points">
+            <li>Creates, lists, views, updates and deletes colleges, departments, students and subjects, and edits the university itself.</li>
+            <li>Keeps unassigned items in their own lists and assigns or unassigns them later: 8 relationship actions.</li>
+            <li>Records one mark per student per subject, checked against the subject's maximum.</li>
+            <li>Shows each student's average and result, and the success percentage and class of the university and of every college.</li>
+            <li>Refuses empty names, out-of-range numbers and duplicate codes, and asks again.</li>
+            <li>Saves to a JSON file after every change, on Save and on Exit. Seed Demo Data builds a full sample university.</li>
+          </ul>
+          <p class="muted">The main menu has 11 options and Exit; eight of them open a sub-menu, 37 actions in all.</p>
+        </div>
+        <figure style="margin-top:0">
+          <img src="img/university-management-system-hierarchy.png?v=45df19d6" width="1010" height="652" alt="Two console lists: the colleges, five assigned to the university and the College of Law unassigned, and the departments with their college, one of them unassigned">
+          <figcaption>Colleges and departments. Unassigned items are listed as such.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <div class="wrap">
+      <h2>The rules</h2>
+      <div class="table-scroll">
+        <table class="stack">
+          <thead><tr><th>What</th><th>Rule</th></tr></thead>
+          <tbody>
+            <tr><td data-label="What">Grade percentage</td><td data-label="Rule">Mark ÷ subject maximum × 100, kept between 0 and 100</td></tr>
+            <tr><td data-label="What">Student average</td><td data-label="Rule">Plain average of the student's grade percentages</td></tr>
+            <tr><td data-label="What">Pass</td><td data-label="Rule">Average of 50 % or more. A student with no grades counts as failed</td></tr>
+            <tr><td data-label="What">Success percentage</td><td data-label="Rule">Passed students ÷ all students × 100</td></tr>
+            <tr><td data-label="What">University scope</td><td data-label="Rule">Students of the colleges assigned to the university</td></tr>
+            <tr><td data-label="What">Class</td><td data-label="Rule">A 90 % or more · B 80 % · C 70 % · D 60 % · E below 60 %</td></tr>
+            <tr><td data-label="What">College ranking</td><td data-label="Rule">All colleges, highest success percentage first, then by name</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 style="margin-top:40px">From a mark to a class</h3>
+      <ol class="steps">
+        <li><b>Mark</b>One grade per subject, up to its maximum.</li>
+        <li><b>Average</b>The student's percentages averaged.</li>
+        <li><b>Pass</b>50 % or more passes; no grades fails.</li>
+        <li><b>Success</b>Passed ÷ all, per college and university.</li>
+        <li><b>Class</b>A to E in steps of 10 %.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="example">
+    <div class="wrap">
+      <h2>Worked example: the demo university</h2>
+      <p class="muted narrow">Seed Demo Data builds "KAITECH University", an invented sample: five colleges with two departments each, two subjects and five students per department. That is 50 students and 100 grades, plus one unassigned college, department, student and subject. The marks are set so that each class appears once.</p>
+      <div class="table-scroll">
+        <table class="stack">
+          <thead><tr><th>College</th><th>Students</th><th>Passed</th><th>Success</th><th>Class</th></tr></thead>
+          <tbody>
+            <tr><td data-label="College">Engineering</td><td data-label="Students">10</td><td data-label="Passed">10</td><td data-label="Success">100 %</td><td data-label="Class">A</td></tr>
+            <tr><td data-label="College">Medicine</td><td data-label="Students">10</td><td data-label="Passed">8</td><td data-label="Success">80 %</td><td data-label="Class">B</td></tr>
+            <tr><td data-label="College">Business</td><td data-label="Students">10</td><td data-label="Passed">7</td><td data-label="Success">70 %</td><td data-label="Class">C</td></tr>
+            <tr><td data-label="College">Arts</td><td data-label="Students">10</td><td data-label="Passed">6</td><td data-label="Success">60 %</td><td data-label="Class">D</td></tr>
+            <tr><td data-label="College">Science</td><td data-label="Students">10</td><td data-label="Passed">4</td><td data-label="Success">40 %</td><td data-label="Class">E</td></tr>
+            <tr><td data-label="College">Law (unassigned)</td><td data-label="Students">0</td><td data-label="Passed">0</td><td data-label="Success">0 %</td><td data-label="Class">E</td></tr>
+            <tr><td data-label="College"><b>University</b></td><td data-label="Students"><b>50</b></td><td data-label="Passed"><b>35</b></td><td data-label="Success"><b>70 %</b></td><td data-label="Class"><b>C</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure>
+        <img src="img/university-management-system-reports.png?v=f59477ac" width="1010" height="748" loading="lazy" alt="Top: University Details with its report, 50 students, 35 passed, 15 failed, 70 % and class C. Bottom: the college ranking table from Engineering, 100 % A, to Law, 0 % E">
+        <figcaption>Top: the university and its report. Bottom: the colleges ranked.</figcaption>
+      </figure>
+      <p class="callout narrow">Assign the unassigned demo student, who has no grades, to Engineering Department 1. The university now has 51 students, still 35 passed, and drops to <b>68.63 %, class D</b>. Engineering goes to 10 of 11, 90.91 %, and stays A.</p>
+      <figure class="narrow">
+        <img src="img/university-management-system-student.png?v=64a28660" width="1010" height="362" loading="lazy" alt="Student Details for ENG Student 01: two grades, 88 of 100 and 82 of 100, average 85 % and Passed">
+        <figcaption>One student in detail: two grades, average 85 %, Passed.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="checks">
+    <div class="wrap">
+      <h2>Input checks and guards</h2>
+      <div class="table-scroll">
+        <table class="stack">
+          <thead><tr><th>Case</th><th>What the user sees</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Case">Menu choice or number out of range</td><td data-label="What the user sees"><code>Enter a number between 0 and 11.</code> and the prompt again</td></tr>
+            <tr><td data-label="Case">Required text left empty</td><td data-label="What the user sees"><code>Name is required.</code> and the prompt again</td></tr>
+            <tr><td data-label="Case">Duplicate code (any case, assigned or not)</td><td data-label="What the user sees"><code>Error: A college with this code already exists.</code> (the same for department, student and subject)</td></tr>
+            <tr><td data-label="Case">Student age outside 1–120</td><td data-label="What the user sees"><code>Enter a number between 1 and 120.</code></td></tr>
+            <tr><td data-label="Case">Mark above the subject maximum</td><td data-label="What the user sees"><code>Enter a number between 0 and 100.</code></td></tr>
+            <tr><td data-label="Case">Subject pass degree above its maximum</td><td data-label="What the user sees"><code>Pass degree must be between zero and the max degree.</code></td></tr>
+            <tr><td data-label="Case">Delete a college with departments, answer No</td><td data-label="What the user sees"><code>Error: College has departments. Confirm cascade delete to remove it.</code></td></tr>
+            <tr><td data-label="Case">Delete a department with students or subjects, answer No</td><td data-label="What the user sees"><code>Error: Department has students or subjects. Confirm cascade delete to remove it.</code></td></tr>
+            <tr><td data-label="Case">Delete a subject that has grades, answer No</td><td data-label="What the user sees"><code>Error: Subject has student grades. Confirm grade removal to delete it.</code></td></tr>
+            <tr><td data-label="Case">Assign an item that is already placed</td><td data-label="What the user sees"><code>Only unassigned colleges can be assigned to the university.</code> (and the same for the others)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted narrow" style="margin-top:18px">When editing, Enter keeps the current value, shown in brackets. Every list is numbered and starts with <code>0. Cancel</code>, and every Yes/No question shows its default.</p>
+      <figure>
+        <img src="img/university-management-system-validation.png?v=072acb43" width="1010" height="926" loading="lazy" alt="Three console panels: an empty college name asked again and the code eng refused as a duplicate; age 0 asked again and a used student code refused; a mark of 150 asked again, then 95 saved">
+        <figcaption>An empty name, a duplicate code, age 0 and a mark of 150.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/university-management-system-guard-and-assign.png?v=80602520" width="1010" height="732" loading="lazy" alt="Top: deleting a college that has departments, answered No, ends with an error and nothing is deleted. Bottom: after assigning a student with no grades the university report shows 51 students, 68.63 % and class D">
+        <figcaption>Top: a guarded delete, answered No. Bottom: the report after assigning a student with no grades.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="data">
+    <div class="wrap narrow">
+      <h2>Data and storage</h2>
+      <p>Everything is saved to one indented file, <code>Data/ums-data.json</code>. It holds the university with its colleges, departments, students and subjects, plus four lists of unassigned items. Every item has a GUID, and each grade keeps the subject's code, name and maximum.</p>
+      <ul class="points">
+        <li>The file is written after every change, on Save and on Exit. Load reads it again.</li>
+        <li>A missing or unreadable file starts a default university.</li>
+        <li>On load, missing lists and IDs are added, empty names and codes are filled, and marks out of range are brought back into range.</li>
+        <li>Changing a subject updates its name, code and maximum in every linked grade.</li>
+      </ul>
+      <p class="callout">One student from the demo data: <code>{ "FullName": "ENG Student 01", "Age": 19, "Email": "eng.student01@kaitech.edu", "StudentCode": "ENG-STU-01", "Grades": [ { "SubjectCode": "ENG101", "SubjectName": "ENG Core Subject 1A", "Mark": 88, "MaxDegree": 100 }, … ] }</code></p>
+    </div>
+  </section>
+
+  <section id="built">
+    <div class="wrap narrow">
+      <h2>How it is built</h2>
+      <figure>
+        <img src="img/university-management-system-diagram.webp?v=ec43a56a" width="1600" height="564" loading="lazy" alt="Architecture: ConsoleMenu with 11 main options and 37 sub-menu actions calls the services (create, update, delete, assign, evaluation and classification), which call DataStorageService, which saves and repairs ums-data.json. Below: the data hierarchy and the pass and class rules">
+        <figcaption>From the menu to the JSON file, with the data and rules underneath.</figcaption>
+      </figure>
+      <ul class="points">
+        <li><b>Models.</b> <code>University</code>, <code>College</code>, <code>Department</code>, <code>Student</code>, <code>Subject</code> and <code>StudentGrade</code>, plus <code>UniversitySystemData</code>, which holds the university and the four unassigned lists.</li>
+        <li><b>Service layer.</b> <code>UniversityManagementService</code> makes every change and returns an <code>OperationResult</code> with a success flag and a message. The menu only prints it as <code>Success:</code> or <code>Error:</code>.</li>
+        <li><b>Evaluation.</b> <code>EvaluationService</code> builds the university and college results; <code>ClassificationService</code> holds the 50 % pass mark and the A–E bands.</li>
+        <li><b>Storage.</b> <code>DataStorageService</code> uses <code>System.Text.Json</code>, loads, repairs and saves the file.</li>
+        <li><b>Console.</b> <code>ConsoleMenu</code> draws the menus, prompts and reports. Every screen starts with the same header.</li>
+        <li>.NET 8 with nullable reference types on and no NuGet packages. About 2,600 lines of C# in 17 files.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="checked">
+    <div class="wrap narrow">
+      <h2>How it is checked</h2>
+      <ul class="points">
+        <li>Builds with 0 warnings and 0 errors (.NET 8, Debug).</li>
+        <li>Nine scripted runs of the real program, with the input piped in, on a copy of the data: the reports, the lists, every input check, the delete guards, assign and unassign, a subject change, Seed and Load, and a start with no data file. All ended normally, and every number on this page comes from them.</li>
+        <li>Every image on this page was captured from the running program, with invented demo data.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap narrow">
+      <h2>Limits</h2>
+      <ul class="points">
+        <li>Console only: one user, no login. The data is one JSON file, written again after every change; an error while saving is not caught.</li>
+        <li>Pass or fail uses the 50 % average only. A subject's own pass degree is stored and shown but not used.</li>
+        <li>Email is free text, with no format check.</li>
+        <li>No automated test project.</li>
+      </ul>
+      <div class="btns" style="margin-top:28px">
+        <a class="btn primary" href="https://github.com/ahmed-abozaid-aec/csharp-university-management-system" rel="noopener">Project page on GitHub</a>
+        <a class="btn" href="https://youtu.be/pfasdVWcBSA" rel="noopener">Walkthrough on YouTube</a>
+        <a class="btn" href="/#csharp">All projects</a>
+      </div>
+      <p class="small" style="margin-top:14px">The GitHub page holds the documentation, screenshots and the demo clip. Source code is not published.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot-site">
+  <div class="wrap">
+    <span>© 2026 Ahmed Abozaid · <a href="mailto:ahmed20abozaid24@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/ahmed-abozaid-aec/" rel="noopener">LinkedIn</a> · <a href="https://github.com/ahmed-abozaid-aec" rel="noopener">GitHub</a></span>
+    <span>Project documentation only. Source code is not published.</span>
+  </div>
+</footer>
+</body>
+</html>

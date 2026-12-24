@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sensor Dashboard · Python · Tkinter desktop app · Ahmed Abozaid</title>
+  <meta name="description" content="Tkinter desktop app that runs seven analyses on sensor readings from a side menu. The logic is a separate class that knows nothing about the window.">
+  <link rel="canonical" href="https://ahmed-abozaid-aec.github.io/python-sensor-dashboard/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Sensor Dashboard, a Tkinter desktop app · Ahmed Abozaid">
+  <meta property="og:description" content="Tkinter desktop app that runs seven analyses on sensor readings from a side menu. The logic is a separate class that knows nothing about the window.">
+  <meta property="og:url" content="https://ahmed-abozaid-aec.github.io/python-sensor-dashboard/">
+  <meta property="og:image" content="https://ahmed-abozaid-aec.github.io/python-sensor-dashboard/img/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sensor Dashboard: the 10:00 against 11:00 comparison in the app next to three short points about it">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg?v=7668f9b1" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css?v=5c2f7b16">
+  <link rel="stylesheet" href="/assets/layout.css?v=7527f60f">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Ahmed Abozaid <span>· BIM Developer</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#revit">Revit</a><a href="/#wpf">WPF</a><a href="/#csharp">C#</a><a href="/#apis">Dynamo and AI</a><a href="/#python">Python</a><a href="/#bim">BIM</a><a href="/#mep">MEP</a><a href="/#background">Background</a><a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" style="padding-bottom:40px">
+    <div class="wrap">
+      <p class="crumbs"><a href="/#python">Python</a> / Sensor Dashboard</p>
+      <p class="kicker">Python · Tkinter desktop app</p>
+      <h1>Sensor Dashboard</h1>
+      <p class="lead">A small desktop app for sensor readings. The user picks one of seven analyses from a side menu and reads the answer in plain text, with the unusual readings marked in red.</p>
+      <div class="facts"><span><b>Role:</b> individual project</span><span><b>Context:</b> KAITECH Programming for Engineers diploma (R02), Task 6, UI development</span><span><b>Stack:</b> Python standard library only, Tkinter</span><span><b>Data:</b> 6 readings from 3 sensors, given by the course</span></div>
+
+      <figure style="margin:0"><img src="img/raw-data.png?v=4a3b53a9" width="1282" height="832" alt="Sensor Dashboard window: a side menu of analyses and a table of six readings, three of them in red"><figcaption>The raw data tab. Red rows are above 36.5 °C or 13.5 MPa.</figcaption></figure>
+
+      <ul class="toc" aria-label="On this page"><li><a href="#problem">The problem</a></li><li><a href="#what">What it does</a></li><li><a href="#built">How it is built</a></li><li><a href="#checked">How it is checked</a></li><li><a href="#limits">Limits</a></li></ul>
+    </div>
+  </section>
+  <section id="problem">
+    <div class="wrap narrow">
+      <h2>The problem</h2>
+      <p>A script prints everything at once and needs a programmer to run it. Someone who only wants one answer, such as which sensor is too hot, needs a window with a button for it.</p>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap">
+      <h2>What it does</h2>
+      <div class="table-scroll"><table class="stack">
+        <thead><tr><th>Button</th><th>Answer on the sample data</th><th>Python structure</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Button">Grouped by sensor</td><td data-label="Answer on the sample data">S1 three readings, S2 two, S3 one</td><td data-label="Python structure">dictionary of lists</td></tr>
+          <tr><td data-label="Button">Extreme value sensors</td><td data-label="Answer on the sample data">S1 and S2</td><td data-label="Python structure">set</td></tr>
+          <tr><td data-label="Button">Compare 10:00 and 11:00</td><td data-label="Answer on the sample data">average up by 1.417 °C</td><td data-label="Python structure">two lists</td></tr>
+          <tr><td data-label="Button">Summary per sensor</td><td data-label="Answer on the sample data">highest, lowest and average temperature, highest displacement</td><td data-label="Python structure">dictionary</td></tr>
+          <tr><td data-label="Button">High stress, over 13.0 MPa</td><td data-label="Answer on the sample data">S2</td><td data-label="Python structure">set</td></tr>
+          <tr><td data-label="Button">Sorted times</td><td data-label="Answer on the sample data">all six, earliest first</td><td data-label="Python structure">list</td></tr>
+          <tr><td data-label="Button">Latest reading per sensor</td><td data-label="Answer on the sample data">S1 12:00, S2 11:00, S3 10:00</td><td data-label="Python structure">tuple</td></tr>
+        </tbody>
+      </table></div>
+      <div class="shots two">
+        <figure><img src="img/extreme.png?v=bcbdc8ab" width="1282" height="832" loading="lazy" alt="Extreme value sensors: S1 and S2, with the readings that qualify"><figcaption>Extreme value sensors.</figcaption></figure>
+        <figure><img src="img/compare.png?v=ba1c75ab" width="1282" height="832" loading="lazy" alt="Comparison of the 10:00 and 11:00 readings: the average temperature rises from 35.233 to 36.65 °C"><figcaption>10:00 against 11:00.</figcaption></figure>
+        <figure><img src="img/summary.png?v=18b51379" width="1282" height="832" loading="lazy" alt="Summary statistics for S1, S2 and S3: highest, lowest and average temperature and highest displacement"><figcaption>Summary per sensor.</figcaption></figure>
+        <figure><img src="img/legend.png?v=da9cc750" width="1282" height="832" loading="lazy" alt="Legend tab that explains where the app uses a list, a tuple, a set and a dictionary"><figcaption>The legend tab explains which structure each button uses.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="built">
+    <div class="wrap narrow">
+      <h2>How it is built</h2>
+      <figure><picture><source media="(max-width: 600px)" srcset="img/dashboard-diagram-mobile.webp?v=90cc9b1e"><img src="img/dashboard-diagram.webp?v=4697532b" width="1600" height="397" loading="lazy" alt="Three parts: the data as a list of tuples, the SensorAnalyzer class with seven analyses, and the SensorDashboard window"></picture><figcaption>The analysis class can be tested without opening the window.</figcaption></figure>
+      <p>This is the same split used later in the WPF apps: the logic on one side, the screen on the other.</p>
+    </div>
+  </section>
+
+  <section id="checked">
+    <div class="wrap narrow">
+      <h2>How it is checked</h2>
+      <p>On 23 December 2026 every analysis was run again in the app window, and the pictures on this page are from that run. The seven analyses were also called without the window and compared with a separate calculation: all 20 comparisons matched.</p>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap narrow">
+      <h2>Limits</h2>
+      <ul class="points">
+        <li>The six readings are written in the code; there is no file import.</li>
+        <li>The limits (36.5 °C, 13.5 and 13.0 MPa) cannot be changed from the window.</li>
+        <li>A course exercise about data structures, not a monitoring product.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot-site">
+  <div class="wrap">
+    <span>© 2026 Ahmed Abozaid · <a href="mailto:ahmed20abozaid24@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/ahmed-abozaid-aec/" rel="noopener">LinkedIn</a> · <a href="https://github.com/ahmed-abozaid-aec" rel="noopener">GitHub</a></span>
+    <span>Project documentation only. Source code is not published.</span>
+  </div>
+</footer>
+</body>
+</html>

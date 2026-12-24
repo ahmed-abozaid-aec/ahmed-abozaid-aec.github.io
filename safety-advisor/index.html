@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Construction Safety Advisor · Streamlit chatbot · prompt engineering · Ahmed Abozaid</title>
+  <meta name="description" content="Streamlit chatbot for construction-safety questions. It cites OSHA rules, and a Tree of Thoughts mode rates several options before it picks one.">
+  <link rel="canonical" href="https://ahmed-abozaid-aec.github.io/safety-advisor/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI Construction Safety Advisor · Ahmed Abozaid">
+  <meta property="og:description" content="Streamlit chatbot for construction-safety questions. It cites OSHA rules, and a Tree of Thoughts mode rates several options before it picks one.">
+  <meta property="og:url" content="https://ahmed-abozaid-aec.github.io/safety-advisor/">
+  <meta property="og:image" content="https://ahmed-abozaid-aec.github.io/safety-advisor/img/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Construction Safety Advisor: two rated options for a deep excavation next to three short points about the app">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg?v=7668f9b1" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css?v=5c2f7b16">
+  <link rel="stylesheet" href="/assets/layout.css?v=7527f60f">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Ahmed Abozaid <span>· BIM Developer</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#revit">Revit</a><a href="/#wpf">WPF</a><a href="/#csharp">C#</a><a href="/#apis">Dynamo and AI</a><a href="/#python">Python</a><a href="/#bim">BIM</a><a href="/#mep">MEP</a><a href="/#background">Background</a><a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" style="padding-bottom:40px">
+    <div class="wrap">
+      <p class="crumbs"><a href="/#apis">Dynamo and AI</a> / AI Construction Safety Advisor</p>
+      <p class="kicker">Streamlit chatbot · prompt engineering</p>
+      <h1>AI Construction Safety Advisor</h1>
+      <p class="lead">A chatbot for construction-site safety questions. A detailed system prompt makes the model answer as a safety advisor who cites OSHA 29 CFR 1926, and a Tree of Thoughts mode compares three approaches before it recommends one.</p>
+      <div class="facts"><span><b>Role:</b> individual project</span><span><b>Context:</b> ITI Gen AI and Prompt Engineering course, Day 3 lab: "Build your own AI assistant"</span><span><b>Stack:</b> Python, Streamlit, OpenRouter API, tiktoken</span><span><b>Date:</b> April 2026</span></div>
+
+      <figure style="margin:0">
+        <img src="img/safety-tot-question.webp?v=75a7f1da" width="1280" height="1024" alt="Construction Safety Advisor in a dark theme: a Tree of Thoughts question about a 15-foot excavation next to an occupied building, and the start of the answer">
+        <figcaption>A Tree of Thoughts question about a 15-foot excavation next to an occupied building.</figcaption>
+      </figure>
+
+      <ul class="toc" aria-label="On this page"><li><a href="#problem">The problem</a></li><li><a href="#built">How it is built</a></li><li><a href="#checked">How it is checked</a></li><li><a href="#limits">Limits</a></li></ul>
+    </div>
+  </section>
+  <section id="problem">
+    <div class="wrap narrow">
+      <h2>The problem</h2>
+      <p>A general chatbot gives general safety advice. A site engineer needs steps, the name of the rule behind them, and a comparison when there is more than one way to do the work. The lab asked for an assistant with its own role; I chose construction safety.</p>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2>What it does</h2>
+          <ul class="points">
+            <li><b>Safety role:</b> the system prompt covers fall protection, scaffolding, excavation, electrical safety, cranes, hazardous materials, PPE, fire and confined spaces. It asks for steps and for the OSHA section.</li>
+            <li><b>Tree of Thoughts:</b> on request, three approaches, each rated on feasibility, safety, cost and compliance, then the best one with an action plan.</li>
+            <li><b>7 ready questions:</b> for example a site inspection checklist, a scaffolding review and an incident report.</li>
+            <li><b>Controls:</b> model, temperature, token counter and a clear button.</li>
+            <li><b>Answers appear as they are written</b>, and the chat can be saved as Markdown or JSON.</li>
+          </ul>
+        </div>
+        <figure style="margin-top:0">
+          <img src="img/safety-tot-branches.png?v=eb7bb204" width="1280" height="1024" loading="lazy" alt="The answer shows Branch 1, a shoring system with utility mapping, and Branch 2, a trench box with a retaining wall, each with its approach and an evaluation of safety, cost and compliance with OSHA references">
+          <figcaption>Two of the three options, each with its own evaluation. Temperature 0.00, 1,110 tokens.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="built">
+    <div class="wrap narrow">
+      <h2>How it is built</h2>
+      <figure><picture><source media="(max-width: 600px)" srcset="img/safety-advisor-diagram-mobile.webp?v=4480f1ef"><img src="img/safety-advisor-diagram.webp?v=6eee584d" width="1600" height="566" loading="lazy" alt="Flow of the Safety Advisor: sidebar settings and preset prompts, the SafetyBot system prompt, the OpenRouter call with streaming, then history, token count and export"></picture><figcaption>How a question becomes an answer.</figcaption></figure>
+      <ul class="points">
+        <li>One Streamlit file. The API key is typed in the sidebar or read from a local settings file.</li>
+        <li>OpenRouter gives access to several models through one address, so the model can be changed from a list.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="checked">
+    <div class="wrap narrow">
+      <h2>How it is checked</h2>
+      <ul class="points">
+        <li>Against the lab's list: own system prompt, at least two models, temperature, streaming, history and a clear button. The bonus items are there too: export, ready questions and a token counter.</li>
+        <li>With a hard question: the excavation answer above gives separate options, rates each one and names OSHA sections, as the system prompt asks.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap narrow">
+      <h2>Limits</h2>
+      <ul class="points">
+        <li>The advice comes from a general model with a prompt, not from the OSHA text. A cited section can be wrong and must be checked. It does not replace a licensed safety professional.</li>
+        <li>Free models change. The list in the code is from April 2026, and by December 2026 only the automatic choice was still offered.</li>
+        <li>The token count is an estimate.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot-site">
+  <div class="wrap">
+    <span>© 2026 Ahmed Abozaid · <a href="mailto:ahmed20abozaid24@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/ahmed-abozaid-aec/" rel="noopener">LinkedIn</a> · <a href="https://github.com/ahmed-abozaid-aec" rel="noopener">GitHub</a></span>
+    <span>Project documentation only. Source code is not published.</span>
+  </div>
+</footer>
+</body>
+</html>

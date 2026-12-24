@@ -4,16 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BIM Version Control · Revit add-in · Ahmed Abozaid</title>
-  <meta name="description" content="A team-built Revit add-in that stores model versions, compares any two element by element in a table and a 3D timeline, and restores an older version after a safety backup. C#, Revit API, WPF, WebView2, Three.js.">
-  <link rel="canonical" href="https://ahmed20abozaid24-sudo.github.io/bim-version-control/">
+  <meta name="description" content="A team-built Revit add-in that stores model versions, compares any two element by element and in a 3D timeline, and restores an older version safely.">
+  <link rel="canonical" href="https://ahmed-abozaid-aec.github.io/bim-version-control/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="BIM Version Control · Revit add-in">
   <meta property="og:description" content="Store, compare and restore Revit model versions, with a 3D change timeline. Team graduation project, ITI.">
-  <meta property="og:url" content="https://ahmed20abozaid24-sudo.github.io/bim-version-control/">
-  <meta property="og:image" content="https://ahmed20abozaid24-sudo.github.io/assets/og-bimvc.png">
+  <meta property="og:url" content="https://ahmed-abozaid-aec.github.io/bim-version-control/">
+  <meta property="og:image" content="https://ahmed-abozaid-aec.github.io/assets/og-bimvc-1200.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BIM Version Control, a Revit add-in: store, compare and restore model versions, with a 3D change timeline">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="icon" href="/assets/favicon.svg?v=7668f9b1" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css?v=5c2f7b16">
+  <link rel="stylesheet" href="/assets/layout.css?v=7527f60f">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -21,9 +26,7 @@
   <div class="wrap">
     <a class="brand" href="/">Ahmed Abozaid <span>· BIM Developer</span></a>
     <nav class="nav" aria-label="Main">
-      <a href="/#work">Work</a>
-      <a class="hide-sm" href="/#background">Background</a>
-      <a href="/#contact">Contact</a>
+      <a href="/#revit">Revit</a><a href="/#wpf">WPF</a><a href="/#csharp">C#</a><a href="/#apis">Dynamo and AI</a><a href="/#python">Python</a><a href="/#bim">BIM</a><a href="/#mep">MEP</a><a href="/#background">Background</a><a href="/#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -31,7 +34,7 @@
 <main id="main">
   <section class="hero" style="padding-bottom:40px">
     <div class="wrap">
-      <p class="crumbs"><a href="/#work">Projects</a> / BIM Version Control</p>
+      <p class="crumbs"><a href="/#revit">Projects</a> / BIM Version Control</p>
       <p class="kicker">Revit add-in · Case study</p>
       <h1>BIM Version Control</h1>
       <p class="lead">Stores versions of a Revit model, shows what changed between any two of them, in a table and in a 3D timeline, and restores an older version after taking a safety backup.</p>
@@ -87,7 +90,7 @@
         <li><b>Restores an older version</b> as the current model, after a safety backup of the current one.</li>
       </ul>
       <figure>
-        <img src="img/bimvc-workspace.png" width="1674" height="862" alt="The Backup and Restore Workspace: V001 compared with V002, the four counts, the filters, the change list and the detail panel">
+        <img src="img/bimvc-workspace.webp?v=90b7221b" width="1674" height="862" alt="The Backup and Restore Workspace: V001 compared with V002, the four counts, the filters, the change list and the detail panel">
         <figcaption>The workspace after comparing V001 with V002: the four counts, the filters, one row per element and the detail panel.</figcaption>
       </figure>
 
@@ -107,16 +110,16 @@
       <h2>Result</h2>
       <p class="muted narrow">In the demo structural model, comparing V001 with V002 gives 14 added, 2 removed, 42 edited or moved and 1,238 unchanged elements. The same camera in the 3D timeline, with the slider at each end:</p>
       <figure>
-        <img src="img/bimvc-3d-compare.png" width="1872" height="651" loading="lazy" alt="The same 3D view with the slider at V001, removed elements in red, and at V002, added elements in green">
+        <img src="img/bimvc-3d-compare.webp?v=5805b8d1" width="1872" height="651" loading="lazy" alt="The same 3D view with the slider at V001, removed elements in red, and at V002, added elements in green">
         <figcaption>Slider at V001 on the left, with removed elements in red. Slider at V002 on the right, with added elements in green. Blue is edited or moved.</figcaption>
       </figure>
       <div class="table-scroll">
-        <table>
+        <table class="stack">
           <thead><tr><th>Comparison</th><th>Added</th><th>Removed</th><th>Edited/Moved</th><th>Unchanged</th></tr></thead>
           <tbody>
-            <tr><td>Structural model, V001 → V002</td><td>14</td><td>2</td><td>42</td><td>1,238</td></tr>
-            <tr><td>Structural model, V001 → V003</td><td>16</td><td>19</td><td>240</td><td>1,023</td></tr>
-            <tr><td>MEP model, V001 → V002</td><td>86</td><td>85</td><td>29</td><td>2,482</td></tr>
+            <tr><td data-label="Comparison">Structural model, V001 → V002</td><td data-label="Added">14</td><td data-label="Removed">2</td><td data-label="Edited/Moved">42</td><td data-label="Unchanged">1,238</td></tr>
+            <tr><td data-label="Comparison">Structural model, V001 → V003</td><td data-label="Added">16</td><td data-label="Removed">19</td><td data-label="Edited/Moved">240</td><td data-label="Unchanged">1,023</td></tr>
+            <tr><td data-label="Comparison">MEP model, V001 → V002</td><td data-label="Added">86</td><td data-label="Removed">85</td><td data-label="Edited/Moved">29</td><td data-label="Unchanged">2,482</td></tr>
           </tbody>
         </table>
       </div>
@@ -127,13 +130,13 @@
     <div class="wrap narrow">
       <h2>The four states</h2>
       <div class="table-scroll">
-        <table>
+        <table class="stack">
           <thead><tr><th>State</th><th>Rule</th><th>Colour in 3D</th></tr></thead>
           <tbody>
-            <tr><td>Added</td><td>The element exists only in the second version</td><td>Green</td></tr>
-            <tr><td>Removed</td><td>The element exists only in the first version</td><td>Red</td></tr>
-            <tr><td>Edited/Moved</td><td>In both versions, with a difference in geometry, location, type, level, room, workset or host</td><td>Blue</td></tr>
-            <tr><td>Unchanged</td><td>In both versions, with no physical difference</td><td>Grey</td></tr>
+            <tr><td data-label="State">Added</td><td data-label="Rule">The element exists only in the second version</td><td data-label="Colour in 3D">Green</td></tr>
+            <tr><td data-label="State">Removed</td><td data-label="Rule">The element exists only in the first version</td><td data-label="Colour in 3D">Red</td></tr>
+            <tr><td data-label="State">Edited/Moved</td><td data-label="Rule">In both versions, with a difference in geometry, location, type, level, room, workset or host</td><td data-label="Colour in 3D">Blue</td></tr>
+            <tr><td data-label="State">Unchanged</td><td data-label="Rule">In both versions, with no physical difference</td><td data-label="Colour in 3D">Grey</td></tr>
           </tbody>
         </table>
       </div>
@@ -158,12 +161,12 @@
           </ul>
         </div>
         <figure style="margin-top:0">
-          <img src="img/bimvc-report.png" width="720" height="497" loading="lazy" alt="The filtered text report: 8 walls added on level L1_43_High, with their element IDs">
+          <img src="img/bimvc-report.webp?v=58b40ad5" width="720" height="497" loading="lazy" alt="The filtered text report: 8 walls added on level L1_43_High, with their element IDs">
           <figcaption>A report for the 8 walls added on one level.</figcaption>
         </figure>
       </div>
       <figure>
-        <img src="img/bimvc-version-tree.png" width="1920" height="1041" loading="lazy" alt="The Backup Version Tree with five versions in the main history">
+        <img src="img/bimvc-version-tree.png?v=4986ca47" width="1920" height="1041" loading="lazy" alt="The Backup Version Tree with five versions in the main history">
         <figcaption><code>Open Version Tree</code>: the main history, version details, backup status, and the copies made by a restore (RC01-V004, RC02-V005).</figcaption>
       </figure>
     </div>
@@ -179,21 +182,21 @@
         <li>A picked element shows its category, ID, family, type and level. <code>Select in Revit</code> selects it in the model, and <code>3D Section Box</code> opens a Revit 3D view boxed around it.</li>
       </ul>
       <figure>
-        <img src="img/bimvc-3d-timeline.png" width="1920" height="1042" loading="lazy" alt="The 3D Timeline Viewer comparing V001 and V003: 16 added, 19 removed, 240 edited or moved, 1,023 unchanged">
+        <img src="img/bimvc-3d-timeline.webp?v=0ef2a3a8" width="1920" height="1042" loading="lazy" alt="The 3D Timeline Viewer comparing V001 and V003: 16 added, 19 removed, 240 edited or moved, 1,023 unchanged">
         <figcaption>V001 against V003 in the dark theme.</figcaption>
       </figure>
       <div class="split">
         <figure>
-          <img src="img/bimvc-pick-element.png" width="1674" height="862" loading="lazy" alt="A picked wall with its details and a bounding box">
+          <img src="img/bimvc-pick-element.webp?v=adb9607a" width="1674" height="862" loading="lazy" alt="A picked wall with its details and a bounding box">
           <figcaption>A picked wall, framed by <code>Bounding Box</code>.</figcaption>
         </figure>
         <figure>
-          <img src="img/bimvc-section-box.png" width="1674" height="862" loading="lazy" alt="A Revit 3D view with a section box around the picked wall, next to the viewer">
+          <img src="img/bimvc-section-box.webp?v=a37633e7" width="1674" height="862" loading="lazy" alt="A Revit 3D view with a section box around the picked wall, next to the viewer">
           <figcaption>The same wall in a Revit 3D section box.</figcaption>
         </figure>
       </div>
       <figure>
-        <img src="img/bimvc-mep.png" width="1674" height="862" loading="lazy" alt="An MEP model in the viewer: 86 added, 85 removed, 29 edited or moved, 2,482 unchanged">
+        <img src="img/bimvc-mep.webp?v=072b1b80" width="1674" height="862" loading="lazy" alt="An MEP model in the viewer: 86 added, 85 removed, 29 edited or moved, 2,482 unchanged">
         <figcaption>The same viewer on an MEP model.</figcaption>
       </figure>
     </div>
@@ -203,7 +206,7 @@
     <div class="wrap">
       <h2>Guards</h2>
       <figure style="margin-top:0">
-        <img src="img/bimvc-guards.png" width="1544" height="701" loading="lazy" alt="The save-first message and the six restore steps">
+        <img src="img/bimvc-guards.webp?v=054e2fa2" width="1544" height="701" loading="lazy" alt="The save-first message and the six restore steps">
         <figcaption>The two messages a user sees before a version is stored and before a restore.</figcaption>
       </figure>
       <ul class="points narrow">
@@ -219,19 +222,19 @@
     <div class="wrap">
       <h2>How it is built</h2>
       <figure style="margin-top:0">
-        <img src="img/bimvc-architecture.png" width="1800" height="1040" loading="lazy" alt="Architecture: Revit, the add-in, the shared contracts, file storage, the background agent and the tests">
+        <img src="img/bimvc-architecture.webp?v=5659505e" width="1800" height="1040" loading="lazy" alt="Architecture: Revit, the add-in, the shared contracts, file storage, the background agent and the tests">
         <figcaption>Five projects. The add-in talks to Revit; the background agent works outside it; both share contracts and file storage.</figcaption>
       </figure>
       <div class="narrow">
         <div class="table-scroll">
-          <table>
+          <table class="stack">
             <thead><tr><th>Project</th><th>Role</th></tr></thead>
             <tbody>
-              <tr><td><code>BimGit.RevitAddin</code></td><td>Ribbon, Revit events, WPF windows, restore and the 3D viewer host</td></tr>
-              <tr><td><code>BimGit.Shared</code></td><td>Contracts: models, enums, the comparison rules and version names</td></tr>
-              <tr><td><code>BimGit.Storage</code></td><td>File storage, locks, atomic writes, backups, the version tree and the inbox</td></tr>
-              <tr><td><code>BimGit.BackgroundAgent</code></td><td>A separate process that does the heavy work outside Revit</td></tr>
-              <tr><td><code>BimGit.Tests</code></td><td>A console test runner with 232 entries: 208 single tests and 24 groups</td></tr>
+              <tr><td data-label="Project"><code>BimGit.RevitAddin</code></td><td data-label="Role">Ribbon, Revit events, WPF windows, restore and the 3D viewer host</td></tr>
+              <tr><td data-label="Project"><code>BimGit.Shared</code></td><td data-label="Role">Contracts: models, enums, the comparison rules and version names</td></tr>
+              <tr><td data-label="Project"><code>BimGit.Storage</code></td><td data-label="Role">File storage, locks, atomic writes, backups, the version tree and the inbox</td></tr>
+              <tr><td data-label="Project"><code>BimGit.BackgroundAgent</code></td><td data-label="Role">A separate process that does the heavy work outside Revit</td></tr>
+              <tr><td data-label="Project"><code>BimGit.Tests</code></td><td data-label="Role">A console test runner with 232 entries: 208 single tests and 24 groups</td></tr>
             </tbody>
           </table>
         </div>
@@ -248,6 +251,17 @@
     </div>
   </section>
 
+  <section id="checked">
+    <div class="wrap narrow">
+      <h2>How it is checked</h2>
+      <ul class="points">
+        <li><b>Test runner in the code:</b> 232 entries, 208 single tests and 24 groups, in 29 test files. They cover change detection, version comparison, backup and restore, the restore report, the 3D timeline, the four-state rules and multi-user storage.</li>
+        <li><b>Not re-run for this page:</b> the tests were not built or run when this page was written, so no pass count is claimed.</li>
+        <li><b>Seen working in the team's recorded demo:</b> V001 compared with V002 gave 14 added, 2 removed, 42 edited or moved and 1,238 unchanged; a restore ran its six steps with a safety backup first; an MEP model and an architecture model were compared too.</li>
+      </ul>
+    </div>
+  </section>
+
   <section id="limits">
     <div class="wrap narrow">
       <h2>Limits</h2>
@@ -260,9 +274,9 @@
         <li>Some geometry falls back to a bounding box in the 3D view, and a very large full-model view takes longer to load.</li>
       </ul>
       <div class="btns" style="margin-top:28px">
-        <a class="btn primary" href="https://github.com/ahmed20abozaid24-sudo/revit-bim-version-control" rel="noopener">Project page on GitHub</a>
+        <a class="btn primary" href="https://github.com/ahmed-abozaid-aec/revit-bim-version-control" rel="noopener">Project page on GitHub</a>
         <a class="btn" href="https://youtu.be/Ogbf9FTEbPg" rel="noopener">Demo on YouTube</a>
-        <a class="btn" href="/#work">All projects</a>
+        <a class="btn" href="/#revit">All projects</a>
       </div>
       <p class="small" style="margin-top:14px">The GitHub page holds the documentation and screenshots. Source code is not published. The 3D viewer uses Three.js (MIT licence) and Microsoft Edge WebView2.</p>
     </div>
@@ -271,7 +285,7 @@
 
 <footer class="foot-site">
   <div class="wrap">
-    <span>© 2026 Ahmed Abozaid · <a href="mailto:ahmed20abozaid24@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/ahmed-abozaid-aec/" rel="noopener">LinkedIn</a></span>
+    <span>© 2026 Ahmed Abozaid · <a href="mailto:ahmed20abozaid24@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/ahmed-abozaid-aec/" rel="noopener">LinkedIn</a> · <a href="https://github.com/ahmed-abozaid-aec" rel="noopener">GitHub</a></span>
     <span>Project documentation only. Source code is not published.</span>
   </div>
 </footer>

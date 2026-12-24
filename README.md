@@ -1,11 +1,10 @@
-# ahmed20abozaid24-sudo.github.io
+# ahmed-abozaid-aec.github.io
 
-Portfolio website of Ahmed Abozaid, BIM Developer: https://ahmed20abozaid24-sudo.github.io/
+Portfolio website of Ahmed Abozaid, BIM Developer: https://ahmed-abozaid-aec.github.io/
 
-Static HTML and CSS only, served by GitHub Pages. No build step and no source code of the projects.
+Static HTML and CSS, served by GitHub Pages. No source code of the projects.
 
-- `index.html`: home page with all Revit add-ins
-- `sprinkler-distribution/`: Sprinkler Distribution case study
-- `bim-version-control/`: BIM Version Control case study
-- `columns-report/`: Columns Report case study
-- `assets/`: stylesheet, card images and link-preview images
+- `index.html`: home page with 23 projects: Revit add-ins, WPF and C# apps, Dynamo and AI, Python, BIM management and MEP work
+- one folder per project: its case study and pictures
+- `files/`: CV and Portfolio (PDF)
+- `assets/`: stylesheet, card pictures and link-preview pictures

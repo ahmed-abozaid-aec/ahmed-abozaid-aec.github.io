@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Company Management System · C# console app · Ahmed Abozaid</title>
+  <meta name="description" content="A C# console app that manages departments, employees, projects and assignments in SQLite through Entity Framework Core (code first, .NET 10).">
+  <link rel="canonical" href="https://ahmed-abozaid-aec.github.io/company-management/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Company Management System · C# console app">
+  <meta property="og:description" content="Console app that manages a company's departments, employees and projects in SQLite.">
+  <meta property="og:url" content="https://ahmed-abozaid-aec.github.io/company-management/">
+  <meta property="og:image" content="https://ahmed-abozaid-aec.github.io/assets/og-company-management.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Company Management System: the add-employee screen with refused inputs, and the employee list">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg?v=7668f9b1" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css?v=5c2f7b16">
+  <link rel="stylesheet" href="/assets/layout.css?v=7527f60f">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Ahmed Abozaid <span>· BIM Developer</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#revit">Revit</a><a href="/#wpf">WPF</a><a href="/#csharp">C#</a><a href="/#apis">Dynamo and AI</a><a href="/#python">Python</a><a href="/#bim">BIM</a><a href="/#mep">MEP</a><a href="/#background">Background</a><a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" style="padding-bottom:40px">
+    <div class="wrap">
+      <p class="crumbs"><a href="/#csharp">Projects</a> / Company Management System</p>
+      <p class="kicker">C# console app · Case study</p>
+      <h1>Company Management System</h1>
+      <p class="lead">A console app that manages a small company database: departments, employees, projects, and which employees work on which project. The data lives in a local SQLite file through Entity Framework Core, code first.</p>
+      <div class="facts">
+        <span><b>Role:</b> individual project</span>
+        <span><b>Context:</b> ITI BIM Automation Developer program, final project of the C# course</span>
+        <span><b>Stack:</b> C#, .NET 10, Entity Framework Core 10.0.3, SQLite</span>
+      </div>
+      <figure style="margin:0">
+        <img src="img/company-management-demo.gif?v=f62ec3d7" width="960" height="499" alt="Demo in a Windows console: an employee is added after age 17 is refused, the employee list is shown, employee 3 is assigned to project 2, the project list shows the counts, and deleting project 1 is refused">
+        <figcaption>30-second demo with invented sample data: add an employee, list, assign, project counts and a refused delete.</figcaption>
+      </figure>
+      <ul class="toc" aria-label="On this page">
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#what">What it does</a></li>
+        <li><a href="#walkthrough">Walkthrough</a></li>
+        <li><a href="#model">Data model</a></li>
+        <li><a href="#checks">Input checks</a></li>
+        <li><a href="#rules">Business rules</a></li>
+        <li><a href="#checked">How it is checked</a></li>
+        <li><a href="#limits">Limits</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="problem">
+    <div class="wrap narrow">
+      <h2>The problem</h2>
+      <p>The assignment: model a company with at least three entities (Employee, Department, Project), link them with real relationships (one-to-many and many-to-many), and give the user Add, Update, Delete and Display for each one. It should work from one console screen that loops back to the menu, and never crash on bad input or a database error.</p>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2>What it does</h2>
+          <ul class="points">
+            <li>Add, Update, Delete and Display All for departments, employees and projects: 12 operations.</li>
+            <li>Assign Employee To Project, the 13th: both Ids must exist and the same pair is refused twice.</li>
+            <li>The lists join the related data: each employee with their department name, each department with its employee count, each project with its assigned-employee count.</li>
+            <li>On the first start the app creates the database next to the program and applies the migration. The data stays for the next run.</li>
+          </ul>
+        </div>
+        <figure style="margin-top:0">
+          <picture><source media="(max-width: 640px)" srcset="img/company-management-menu-mobile.png?v=b5024580" width="836" height="329"><img src="img/company-management-menu.png?v=f20cfbd0" width="1600" height="329" alt="The main menu: 1 Employees, 2 Departments, 3 Projects, 4 Assign Employee To Project, 0 Exit"></picture>
+          <figcaption>The main menu. Each entity has its own menu: Add, Update, Delete, Display All, Back.</figcaption>
+        </figure>
+      </div>
+      <figure>
+        <picture><source media="(max-width: 640px)" srcset="img/company-management-employees-mobile.png?v=6e86b7fa" width="1328" height="329"><img src="img/company-management-employees.png?v=e688ee2a" width="1600" height="329" loading="lazy" alt="The employee list: four sample employees with age, salary and department name"></picture>
+        <figcaption>The employee list, joined with the department names.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="walkthrough">
+    <div class="wrap narrow">
+      <h2>Walkthrough</h2>
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/V_9lp_D6Sbs?rel=0" title="Company Management System walkthrough video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <p class="small" style="margin-top:10px">1 minute 21 seconds, recorded on 11 December 2026 from the current build, with sample data. No sound; the captions say what happens. <a href="https://youtu.be/V_9lp_D6Sbs" rel="noopener">Open on YouTube</a>.</p>
+    </div>
+  </section>
+
+  <section id="diagram">
+    <div class="wrap narrow">
+      <h2>How it fits together</h2>
+      <figure style="margin:0"><img src="img/company-management-diagram.webp?v=0b6afbcc" width="1600" height="592" loading="lazy" style="width:100%;height:auto;border-radius:10px" alt="Diagram: console menus, then input checks, then AppDbContext with EF Core, then company.db in SQLite; below, the delete rules and the many-to-many join">
+        <figcaption>The menus call the input readers, then EF Core saves each change to <code>company.db</code> next to the program.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="model">
+    <div class="wrap">
+      <h2>Data model</h2>
+      <p class="muted narrow">Four tables, created by one EF Core migration. The schema is set in <code>OnModelCreating</code> with the Fluent API: required fields, maximum lengths, keys, relationships and delete behavior.</p>
+      <div class="table-scroll">
+        <table class="stack">
+          <thead><tr><th>Table</th><th>Columns</th><th>Keys and relationships</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Table"><code>Departments</code></td><td data-label="Columns">Id, Name (required, max 100)</td><td data-label="Keys and relationships">Primary key Id. One department has many employees</td></tr>
+            <tr><td data-label="Table"><code>Employees</code></td><td data-label="Columns">Id, FullName (required, max 150), Age, Salary (decimal stored as TEXT), DepartmentId</td><td data-label="Keys and relationships">Foreign key to Departments, <b>Restrict</b> on delete</td></tr>
+            <tr><td data-label="Table"><code>Projects</code></td><td data-label="Columns">Id, Name (required, max 150)</td><td data-label="Keys and relationships">Primary key Id</td></tr>
+            <tr><td data-label="Table"><code>EmployeeProjects</code></td><td data-label="Columns">EmployeeId, ProjectId</td><td data-label="Keys and relationships">Join table for the many-to-many link. <b>Composite primary key</b> (EmployeeId, ProjectId), <b>Cascade</b> on delete to both sides</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ol class="steps" style="margin-top:28px">
+        <li><b>Department</b>has many employees (1:N).</li>
+        <li><b>Employee</b>belongs to one department.</li>
+        <li><b>EmployeeProject</b>links one employee to one project.</li>
+        <li><b>Project</b>has many employees through the join (N:M).</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="checks">
+    <div class="wrap">
+      <h2>Input checks</h2>
+      <p class="muted narrow">Every prompt asks again until the value is valid, so a typing mistake never stops the app.</p>
+      <div class="table-scroll">
+        <table class="stack">
+          <thead><tr><th>Field</th><th>Rule</th><th>Message on screen</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Field">Employee name</td><td data-label="Rule">2–150 characters</td><td data-label="Message on screen"><code>Invalid length. Must be between 2 and 150.</code></td></tr>
+            <tr><td data-label="Field">Age</td><td data-label="Rule">Whole number, 18–60</td><td data-label="Message on screen"><code>Invalid number.</code> · <code>Out of range (18..60).</code></td></tr>
+            <tr><td data-label="Field">Salary</td><td data-label="Rule">Number, 0–1,000,000,000</td><td data-label="Message on screen"><code>Invalid decimal.</code> · <code>Out of range (0..1000000000).</code></td></tr>
+            <tr><td data-label="Field">Department name</td><td data-label="Rule">2–100 characters</td><td data-label="Message on screen"><code>Invalid length. Must be between 2 and 100.</code></td></tr>
+            <tr><td data-label="Field">Project name</td><td data-label="Rule">2–150 characters</td><td data-label="Message on screen"><code>Invalid length. Must be between 2 and 150.</code></td></tr>
+            <tr><td data-label="Field">Any Id</td><td data-label="Rule">Whole number, 1 or more</td><td data-label="Message on screen"><code>Out of range (1..2147483647).</code></td></tr>
+            <tr><td data-label="Field">Menu choice</td><td data-label="Rule">One of the listed keys</td><td data-label="Message on screen"><code>Invalid choice.</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="narrow">
+        <picture><source media="(max-width: 640px)" srcset="img/company-management-validation-mobile.png?v=67ec7d22" width="718" height="689"><img src="img/company-management-validation.png?v=41c6ef44" width="1600" height="689" loading="lazy" alt="Adding an employee: age 17 is out of range, the salary abc is not a number, and department 9 does not exist"></picture>
+        <figcaption>Adding an employee: age 17, the salary "abc" and department 9 are refused.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="rules">
+    <div class="wrap">
+      <h2>Business rules</h2>
+      <p class="muted narrow">Errors are caught around every menu action and shown as <code>Error: …</code>. The user stays in the menu and can continue.</p>
+      <div class="table-scroll">
+        <table class="stack">
+          <thead><tr><th>Rule</th><th>Message</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Rule">An employee's department must exist</td><td data-label="Message"><code>Error: DepartmentId does not exist.</code></td></tr>
+            <tr><td data-label="Rule">A department with employees cannot be deleted</td><td data-label="Message"><code>Error: Cannot delete department that has employees (DeleteBehavior.Restrict).</code></td></tr>
+            <tr><td data-label="Rule">A project with assigned employees cannot be deleted</td><td data-label="Message"><code>Error: Cannot delete project that has assigned employees.</code></td></tr>
+            <tr><td data-label="Rule">An assignment needs an existing employee and project</td><td data-label="Message"><code>Error: EmployeeId not found.</code> · <code>Error: ProjectId not found.</code></td></tr>
+            <tr><td data-label="Rule">The same pair cannot be assigned twice</td><td data-label="Message"><code>Already assigned.</code></td></tr>
+            <tr><td data-label="Rule">Deleting an employee removes their assignments</td><td data-label="Message">Cascade in the database</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="split" style="margin-top:28px">
+        <figure style="margin-top:0">
+          <picture><source media="(max-width: 640px)" srcset="img/company-management-assign-mobile.png?v=b570c916" width="932" height="823"><img src="img/company-management-assign.png?v=311e9949" width="1600" height="823" loading="lazy" alt="An assignment succeeds, the same pair is refused with Already assigned, and the project list shows 2, 1 and 0 assigned employees"></picture>
+          <figcaption>Assigning, the same pair refused, and the counts per project.</figcaption>
+        </figure>
+        <figure style="margin-top:0">
+          <picture><source media="(max-width: 640px)" srcset="img/company-management-delete-rules-mobile.png?v=fdf6396e" width="1516" height="703"><img src="img/company-management-delete-rules.png?v=302ed9fa" width="1600" height="703" loading="lazy" alt="Deleting project 1 and department 1 is refused; after employee 3 is deleted, Mall Fit-out shows 0 assigned employees"></picture>
+          <figcaption>Refused deletes, and the cascade: after an employee is deleted, the project's count drops to 0.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="checked">
+    <div class="wrap narrow">
+      <h2>How it is checked</h2>
+      <ul class="points">
+        <li>Builds with 0 errors (.NET 10, Debug). The 2 warnings are the same NuGet advisory (NU1903) for a SQLite package that EF Core 10.0.3 brings in.</li>
+        <li>Scripted runs on the real app, each with a fresh database, covered all 13 operations, every validation and error message above, the "not found" cases and the cascade after deleting an employee.</li>
+        <li>A second start on the same database showed that the data is still there.</li>
+        <li>Every image on this page was captured from the running app in a Windows console window, with invented sample data.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap narrow">
+      <h2>Limits</h2>
+      <ul class="points">
+        <li>Console app for one user, with one local database file next to the program. No search, and no report of which employees work on which project: the project list shows only the count.</li>
+        <li>Delete has no confirmation step.</li>
+        <li>A salary typed as <code>12000</code> shows as <code>12000</code> in the same session but as <code>12000.0</code> after a restart, because SQLite keeps the TEXT value in EF Core's decimal format.</li>
+        <li>Update Employee does not list the departments before asking for one, unlike Add Employee. Add Department and Add Project do not show the new Id.</li>
+        <li>The screens are cleared with <code>Console.Clear()</code>, so the app needs a real console window. Output sent to a file or a pipe stops it with an error.</li>
+      </ul>
+      <div class="btns" style="margin-top:28px">
+        <a class="btn primary" href="https://github.com/ahmed-abozaid-aec/csharp-company-management" rel="noopener">Project page on GitHub</a>
+        <a class="btn" href="https://youtu.be/V_9lp_D6Sbs" rel="noopener">Walkthrough on YouTube</a>
+        <a class="btn" href="/#csharp">All projects</a>
+      </div>
+      <p class="small" style="margin-top:14px">The GitHub page holds the documentation, screenshots and the demo clip. Source code is not published.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot-site">
+  <div class="wrap">
+    <span>© 2026 Ahmed Abozaid · <a href="mailto:ahmed20abozaid24@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/ahmed-abozaid-aec/" rel="noopener">LinkedIn</a> · <a href="https://github.com/ahmed-abozaid-aec" rel="noopener">GitHub</a></span>
+    <span>Project documentation only. Source code is not published.</span>
+  </div>
+</footer>
+</body>
+</html>

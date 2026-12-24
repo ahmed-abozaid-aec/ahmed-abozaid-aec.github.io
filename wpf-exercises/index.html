@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WPF exercises · ITI WPF course · 12 exercises · Ahmed Abozaid</title>
+  <meta name="description" content="Twelve WPF apps from the ITI course, recorded live: layouts, a calculator, a unit converter, form checks, routed events, styles and a light and dark theme.">
+  <link rel="canonical" href="https://ahmed-abozaid-aec.github.io/wpf-exercises/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="WPF exercises · Ahmed Abozaid">
+  <meta property="og:description" content="Twelve WPF apps from the ITI course, recorded live: layouts, a calculator, a unit converter, form checks, routed events, styles and a light and dark theme.">
+  <meta property="og:url" content="https://ahmed-abozaid-aec.github.io/wpf-exercises/">
+  <meta property="og:image" content="https://ahmed-abozaid-aec.github.io/wpf-exercises/img/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Four of the twelve WPF exercise apps: a calculator showing 1000, a registration form in dark mode, an event log and a unit converter showing 100 Celsius = 212 Fahrenheit.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg?v=7668f9b1" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css?v=5c2f7b16">
+  <link rel="stylesheet" href="/assets/layout.css?v=7527f60f">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Ahmed Abozaid <span>· BIM Developer</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#revit">Revit</a><a href="/#wpf">WPF</a><a href="/#csharp">C#</a><a href="/#apis">Dynamo and AI</a><a href="/#python">Python</a><a href="/#bim">BIM</a><a href="/#mep">MEP</a><a href="/#background">Background</a><a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" style="padding-bottom:40px">
+    <div class="wrap">
+      <p class="crumbs"><a href="/#wpf">WPF applications</a> / WPF exercises</p>
+      <p class="kicker">ITI WPF course · 12 exercises</p>
+      <h1>WPF exercises</h1>
+      <p class="lead">Twelve small WPF apps from the three-day ITI WPF course: desktop layouts first, then events and form checks, then reusable styles, control templates and a light and dark theme. All twelve are shown running in one live recording.</p>
+      <div class="facts"><span><b>Role:</b> individual coursework</span><span><b>Context:</b> ITI BIM Automation Developer program, WPF (DAD) course, 3 days</span><span><b>Stack:</b> C#, WPF, XAML, .NET 10, events, styles and templates</span><span><b>Build:</b> all 12: 0 warnings, 0 errors (15 Dec 2026)</span><span><b>Repo:</b> <a href="https://github.com/ahmed-abozaid-aec/wpf-fundamentals" rel="noopener">wpf-fundamentals</a> (documentation, no source code)</span></div>
+
+      <ul class="toc" aria-label="On this page"><li><a href="#overview">What the course covered</a></li><li><a href="#walkthrough">Walkthrough</a></li><li><a href="#day1">Day 1 · Layout</a></li><li><a href="#day2">Day 2 · Events and form checks</a></li><li><a href="#day3">Day 3 · Styles, templates and themes</a></li><li><a href="#limits">Scope</a></li></ul>
+    </div>
+  </section>
+  <section id="overview">
+    <div class="wrap narrow">
+      <h2>What the course covered</h2>
+      <div class="table-scroll"><table class="stack">
+        <thead><tr><th>Day</th><th>Theme</th><th>Exercises</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Day">Day 1</td><td data-label="Theme">Desktop layout: Grid, StackPanel, WrapPanel, DockPanel, ScrollViewer</td><td data-label="Exercises">3 tasks</td></tr>
+          <tr><td data-label="Day">Day 2</td><td data-label="Theme">Events, input checks, file dialogs, routed events</td><td data-label="Exercises">3 examples + 3 tasks</td></tr>
+          <tr><td data-label="Day">Day 3</td><td data-label="Theme">ResourceDictionary, ControlTemplate, style inheritance, DynamicResource</td><td data-label="Exercises">3 tasks</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section id="walkthrough">
+    <div class="wrap narrow">
+      <h2>Walkthrough</h2>
+      <figure style="margin:0"><iframe src="https://www.youtube-nocookie.com/embed/ZcCeFdthwig?rel=0" title="WPF exercises walkthrough video" loading="lazy" style="width:100%;aspect-ratio:16/9;border:0;border-radius:10px" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <figcaption>All 12 apps in use, recorded live on 15 December 2026 (3 min 23 s, no sound). The parts that fill in forms run at 2.5 to 3 times speed; a caption names each app and what it shows. <a href="https://youtu.be/ZcCeFdthwig" rel="noopener">Open on YouTube</a>.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="day1">
+    <div class="wrap">
+      <h2>Day 1 · Layout</h2>
+      <div class="grid mini">
+        <article class="card"><a href="img/login-page-layout.png?v=f0f5505a"><img width="786" height="443" src="img/login-page-layout.png?v=f0f5505a" loading="lazy" style="background:#e9edf3" alt="Login Page Layout window: LOGO at the top, the username ahmed.abozaid and a hidden password typed in, a Login button and the footer © Abozaid 2026."></a><div class="body"><span class="meta">D01 · T01</span><h3>Login Page Layout</h3><p>A centred login form: logo, username, password, Login button and footer, in Grid rows inside a bordered container. Layout only: Login does not sign in.</p><ul class="tags"><li>Grid</li><li>PasswordBox</li></ul></div></article>
+        <article class="card"><a href="img/photo-gallery.jpg?v=cfeb79db"><img width="686" height="493" src="img/photo-gallery.jpg?v=cfeb79db" loading="lazy" style="background:#e9edf3" alt="Photo Gallery window with twelve square photo tiles in three rows of four and a vertical scroll bar; the first tile is a pink flower."></a><div class="body"><span class="meta">D01 · T02</span><h3>Photo Gallery</h3><p>Twelve 150 × 150 tiles with UniformToFill stretching that wrap to the window width and scroll (<a href="img/photo-gallery-narrow.jpg?v=65725acf">narrow window</a>). All twelve pictures are built into the app, so it works offline.</p><ul class="tags"><li>WrapPanel</li><li>ScrollViewer</li></ul></div></article>
+        <article class="card"><a href="img/application-shell.png?v=7469fcd7"><img width="786" height="443" src="img/application-shell.png?v=7469fcd7" loading="lazy" style="background:#e9edf3" alt="Application Shell window: File, Edit and View menus, a toolbar with New and Save, Dashboard and Settings buttons on the left, a content area and a status bar reading Ready."></a><div class="body"><span class="meta">D01 · T03</span><h3>Application Shell</h3><p>Menu, toolbar, navigation buttons, status bar and content region laid out with a DockPanel. Layout only: the menus and buttons have no actions yet.</p><ul class="tags"><li>DockPanel</li><li>Menu</li></ul></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="day2">
+    <div class="wrap">
+      <h2>Day 2 · Events and form checks</h2>
+      <div class="grid mini">
+        <article class="card"><a href="img/registration-form.png?v=df8f5fc7"><img width="506" height="513" src="img/registration-form.png?v=df8f5fc7" loading="lazy" style="background:#e9edf3" alt="Registration Form filled in (name, email, password, birth date 1998-01-15, Male, Egypt, terms ticked) with the message Registration completed successfully! after Submit."></a><div class="body"><span class="meta">D02 · E01</span><h3>Registration Form</h3><p>Name, email, password (at least 6 characters), birth date, gender, country and terms. Every change runs the checks again; Submit turns on only when all of them pass.</p><ul class="tags"><li>Events</li><li>Validation</li></ul></div></article>
+        <article class="card"><a href="img/simple-text-editor.png?v=bca1f3b5"><img width="886" height="593" src="img/simple-text-editor.png?v=bca1f3b5" loading="lazy" style="background:#e9edf3" alt="Simple Text Editor with two lines of site visit notes; the status bar reads Chars: 124, Words: 24, (New File)."></a><div class="body"><span class="meta">D02 · E02</span><h3>Simple Text Editor</h3><p>New, open and save text files from the menu and toolbar, with a live character and word count and the file path in the status bar.</p><ul class="tags"><li>File dialogs</li><li>File I/O</li></ul></div></article>
+        <article class="card"><a href="img/unit-converter.png?v=582f4c5a"><img width="506" height="353" src="img/unit-converter.png?v=582f4c5a" loading="lazy" style="background:#e9edf3" alt="Unit Converter set to Temperature, input 100, Celsius to Fahrenheit, with the result 100 Celsius = 212 Fahrenheit."></a><div class="body"><span class="meta">D02 · E03</span><h3>Unit Converter</h3><p>Length (m, km, cm), weight (g, kg, lb) and temperature (°C, °F, K). The unit lists change with the category; bad input shows Invalid input! or Select units!</p><ul class="tags"><li>ComboBox</li><li>Parsing</li></ul></div></article>
+        <article class="card"><a href="img/calculator.png?v=b639a6c1"><img width="346" height="513" src="img/calculator.png?v=b639a6c1" loading="lazy" style="background:#e9edf3" alt="Calculator showing 1000 after 125 × 8 =."></a><div class="body"><span class="meta">D02 · T01</span><h3>Calculator</h3><p>Add, subtract, multiply and divide, decimals, sign change, C and CE, and keyboard input. The pending operation shows above the number (<a href="img/calculator-pending.png?v=f2b676f4">125 ×</a>); dividing by zero shows <a href="img/calculator-error.png?v=b5d12b4a">Error</a>.</p><ul class="tags"><li>Events</li><li>Keyboard</li></ul></div></article>
+        <article class="card"><a href="img/form-and-validation.png?v=22035a84"><img width="786" height="443" src="img/form-and-validation.png?v=22035a84" loading="lazy" style="background:#e9edf3" alt="Form and Validation window filled in, with the message box Form Submitted Successfully! after Submit."></a><div class="body"><span class="meta">D02 · T02</span><h3>Form and Validation</h3><p>The same fields as a task in one column: text, password, date, radio buttons, country and terms. Submit stays off until every check passes.</p><ul class="tags"><li>Validation</li></ul></div></article>
+        <article class="card"><a href="img/events-experiment.png?v=11aff9f6"><img width="786" height="443" src="img/events-experiment.png?v=11aff9f6" loading="lazy" style="background:#e9edf3" alt="Events Experiment: a Click Me button inside a Grid, and an event log with nine lines: the left click goes Grid PreviewMouseDown, Button PreviewMouseDown, Button Click; the right click also bubbles Button MouseDown, Grid MouseDown; a click on the Grid shows Grid PreviewMouseDown, Grid MouseDown."></a><div class="body"><span class="meta">D02 · T03</span><h3>Events Experiment</h3><p>Tunnelling (Preview) and bubbling mouse handlers on a Grid and its Button. Each handler writes one line to a log, so the order is visible: a left click ends in Click, a right click bubbles up to the Grid.</p><ul class="tags"><li>Routed events</li></ul></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="day3">
+    <div class="wrap">
+      <h2>Day 3 · Styles, templates and themes</h2>
+      <div class="grid mini">
+        <article class="card"><a href="img/modern-button-library-full.png?v=793800de"><img width="786" height="191" src="img/modern-button-library.png?v=8789494a" loading="lazy" style="background:#e9edf3" alt="Modern Button Library: Primary, Secondary, Success, Danger, Warning and Info buttons, with Danger in its darker pressed colour."></a><div class="body"><span class="meta">D03 · T01</span><h3>Modern Button Library</h3><p>Primary, Secondary, Success, Danger, Warning and Info buttons on one shared base style and template, each with its own hover and pressed colours.</p><ul class="tags"><li>ControlTemplate</li><li>ResourceDictionary</li></ul></div></article>
+        <article class="card"><a href="img/form-styles.png?v=8b6818c2"><img width="506" height="513" src="img/form-styles.png?v=8b6818c2" loading="lazy" style="background:#e9edf3" alt="Form Styles registration form with rounded fields filled in, Egypt chosen in the country box and the terms box ticked."></a><div class="body"><span class="meta">D03 · T02</span><h3>Form Styles</h3><p>Shared styles for labels, text boxes, combo boxes and check boxes from a ResourceDictionary, with placeholders drawn by the text box template.</p><ul class="tags"><li>Templates</li><li>Triggers</li></ul></div></article>
+        <article class="card"><a href="img/theme-switcher-dark.png?v=b1a22aab"><img width="546" height="553" src="img/theme-switcher-dark.png?v=b1a22aab" loading="lazy" style="background:#e9edf3" alt="Complete Theme Switcher in dark mode: the filled registration form on a dark background, every field dark, and the toggle reading Light Mode."></a><div class="body"><span class="meta">D03 · T03</span><h3>Complete Theme Switcher</h3><p>A styled registration form with a toggle that swaps six brush resources at run time, so every styled control follows (<a href="img/theme-switcher-light.png?v=83e38436">light mode</a>).</p><ul class="tags"><li>DynamicResource</li><li>Themes</li></ul></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap narrow">
+      <h2>Scope</h2>
+      <ul class="points">
+        <li>Course exercises: layouts and event handling in code-behind, one skill each, no MVVM and no tests. The MVVM work is in the two WPF apps.</li>
+        <li>Checked on 15 December 2026: all 12 build with .NET 10 with 0 warnings and 0 errors, and each one was run and used in the recording above.</li>
+        <li>Fixed on 15 December 2026, before the recording: clear window titles, the Photo Gallery picture that pointed to an old desktop folder, the country box in Form Styles and the Theme Switcher, the date field in dark mode, 14 nullable warnings in three apps, and the eleven gallery pictures that loaded from the internet (now built into the app). The Events Experiment log was added then too; the course version only had comments.</li>
+        <li>The forms check the input and show a message; they do not save anything.</li>
+      </ul>
+      <div class="btns" style="margin-top:18px">
+        <a class="btn primary" href="https://github.com/ahmed-abozaid-aec/wpf-fundamentals" rel="noopener">Project page on GitHub</a>
+        <a class="btn" href="/building-inspection-tracker/">Building Inspection Tracker</a><a class="btn" href="/contact-manager/">Contact Manager</a></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot-site">
+  <div class="wrap">
+    <span>© 2026 Ahmed Abozaid · <a href="mailto:ahmed20abozaid24@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/ahmed-abozaid-aec/" rel="noopener">LinkedIn</a> · <a href="https://github.com/ahmed-abozaid-aec" rel="noopener">GitHub</a></span>
+    <span>Project documentation only. Source code is not published.</span>
+  </div>
+</footer>
+</body>
+</html>

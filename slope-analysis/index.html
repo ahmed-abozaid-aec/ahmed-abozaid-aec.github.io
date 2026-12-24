@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slope Analysis · Revit add-in · Ahmed Abozaid</title>
+  <meta name="description" content="A Revit add-in that paints the top faces of selected floors green or red by their slope against a range in percent, and restores them with one click.">
+  <link rel="canonical" href="https://ahmed-abozaid-aec.github.io/slope-analysis/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Slope Analysis · Revit add-in">
+  <meta property="og:description" content="Floor faces painted green or red by slope, and restored with one click. 3 floors, 23 top faces, 7 runs in the demo.">
+  <meta property="og:url" content="https://ahmed-abozaid-aec.github.io/slope-analysis/">
+  <meta property="og:image" content="https://ahmed-abozaid-aec.github.io/assets/og-slope-1200-v2.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Slope Analysis, a Revit add-in: floor faces painted green or red by slope">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg?v=7668f9b1" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css?v=5c2f7b16">
+  <link rel="stylesheet" href="/assets/layout.css?v=7527f60f">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Ahmed Abozaid <span>· BIM Developer</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#revit">Revit</a><a href="/#wpf">WPF</a><a href="/#csharp">C#</a><a href="/#apis">Dynamo and AI</a><a href="/#python">Python</a><a href="/#bim">BIM</a><a href="/#mep">MEP</a><a href="/#background">Background</a><a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" style="padding-bottom:40px">
+    <div class="wrap">
+      <p class="crumbs"><a href="/#revit">Projects</a> / Slope Analysis</p>
+      <p class="kicker">Revit add-in · Case study</p>
+      <h1>Slope Analysis</h1>
+      <p class="lead">Checks the slope of selected floors against a range in percent and paints each top face green (inside the range) or red (outside it). One click on Reset puts the faces back the way they were.</p>
+      <div class="facts">
+        <span><b>Role:</b> individual project</span>
+        <span><b>Context:</b> KAITECH BIM Application Development, assignment A11</span>
+        <span><b>Stack:</b> C#, Revit API, Extensible Storage</span>
+        <span><b>Revit:</b> shown in 2024</span>
+      </div>
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/YrdQH2IyB_4?rel=0" title="Slope Analysis demo video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <p class="small" style="margin-top:10px">69-second silent walkthrough with on-screen notes. <a href="https://youtu.be/YrdQH2IyB_4" rel="noopener">Open on YouTube</a>.</p>
+      <ul class="toc" aria-label="On this page">
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#what">What it does</a></li>
+        <li><a href="#result">Result</a></li>
+        <li><a href="#reset">Reset</a></li>
+        <li><a href="#guards">Cases it handles</a></li>
+        <li><a href="#built">How it is built</a></li>
+        <li><a href="#limits">Limits</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="problem">
+    <div class="wrap narrow">
+      <h2>The problem</h2>
+      <p>Sloped floors, such as ramps and drained slabs, must stay inside a required slope range. Checking them by reading spot slopes face by face is slow, and it is easy to miss a face. A colour on every face shows the answer at a glance, but painting by hand would also mean cleaning it up by hand.</p>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2>What it does</h2>
+          <ul class="points">
+            <li>The user picks floors in the model (only floors can be picked) and enters a start and an end slope in percent.</li>
+            <li>It reads the top faces of the selected floors as Revit reports them and calculates each face's slope from its normal.</li>
+            <li>A face is in range when start ≤ slope ≤ end: the limits count as inside. In-range faces are painted green, out-of-range faces red.</li>
+            <li>A summary lists the faces analysed, in range, out of range, skipped and failed.</li>
+            <li>Reset removes the add-in's paint and puts back what each face had before: a material or no paint.</li>
+          </ul>
+        </div>
+        <figure style="margin-top:0">
+          <img src="img/slope-window.png?v=bdd1fad7" width="397" height="372" alt="Slope Analysis window: Select Floors, Selected 3, Start Range 0, End Range 30, the legend, Analysis and Reset">
+          <figcaption>One window: pick the floors, set the range, press Analysis.</figcaption>
+        </figure>
+      </div>
+
+      <h3 style="margin-top:40px">How it works</h3>
+      <ol class="steps">
+        <li><b>Pick</b>Select Floors hides the window and returns with the count.</li>
+        <li><b>Find</b>The top faces of each selected floor.</li>
+        <li><b>Measure</b>Slope % from the face normal.</li>
+        <li><b>Paint</b>Green or red, with a restore record per face.</li>
+        <li><b>Report</b>A summary with every count.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="result">
+    <div class="wrap">
+      <h2>Result</h2>
+      <p class="muted narrow">The demo uses 3 shape-edited floors with 23 top faces. The same floors are analysed 7 times, starting from 0&nbsp;% each time with a wider end each run, so the faces turn from red to green step by step.</p>
+      <div class="stats">
+        <div class="stat"><b>23</b><span>top faces on 3 floors</span></div>
+        <div class="stat"><b>7</b><span>runs, from 0–5&nbsp;% to 0–125&nbsp;%</span></div>
+        <div class="stat"><b>23/23</b><span>faces restored by Reset</span></div>
+      </div>
+      <figure>
+        <img src="img/slope-runs.webp?v=2716be63" width="2424" height="510" loading="lazy" alt="Three runs side by side: 0 to 5 percent all red, 0 to 20 percent 9 green and 14 red, 0 to 125 percent all green">
+        <figcaption>Runs 1, 4 and 7 on the same floors.</figcaption>
+      </figure>
+      <div class="table-scroll">
+        <table class="stack">
+          <thead><tr><th>Run</th><th>Range</th><th>In range (green)</th><th>Out of range (red)</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Run">1</td><td data-label="Range">0&nbsp;% to 5&nbsp;%</td><td data-label="In range (green)">0</td><td data-label="Out of range (red)">23</td></tr>
+            <tr><td data-label="Run">2</td><td data-label="Range">0&nbsp;% to 10&nbsp;%</td><td data-label="In range (green)">0</td><td data-label="Out of range (red)">23</td></tr>
+            <tr><td data-label="Run">3</td><td data-label="Range">0&nbsp;% to 15&nbsp;%</td><td data-label="In range (green)">1</td><td data-label="Out of range (red)">22</td></tr>
+            <tr><td data-label="Run">4</td><td data-label="Range">0&nbsp;% to 20&nbsp;%</td><td data-label="In range (green)">9</td><td data-label="Out of range (red)">14</td></tr>
+            <tr><td data-label="Run">5</td><td data-label="Range">0&nbsp;% to 25&nbsp;%</td><td data-label="In range (green)">10</td><td data-label="Out of range (red)">13</td></tr>
+            <tr><td data-label="Run">6</td><td data-label="Range">0&nbsp;% to 30&nbsp;%</td><td data-label="In range (green)">12</td><td data-label="Out of range (red)">11</td></tr>
+            <tr><td data-label="Run">7</td><td data-label="Range">0&nbsp;% to 125&nbsp;%</td><td data-label="In range (green)">23</td><td data-label="Out of range (red)">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="split">
+        <figure>
+          <img src="img/slope-before.webp?v=2189ea28" width="1480" height="840" loading="lazy" alt="The 3 floors before any run, with no paint">
+          <figcaption>Before: no paint on the floors.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/slope-result.webp?v=f9b7c8d2" width="1860" height="930" loading="lazy" alt="Run 6: 12 faces green and 11 red, with the Slope Analysis window">
+          <figcaption>Run 6, 0&nbsp;% to 30&nbsp;%: 12 faces green, 11 red.</figcaption>
+        </figure>
+      </div>
+      <div class="split">
+        <figure>
+          <img src="img/slope-summary.png?v=f0bc564e" width="239" height="246" loading="lazy" alt="Summary: 3 floors, 23 faces analysed, 9 in range, 14 out of range, 0 skipped, 0 failed, range 0% to 20%">
+          <figcaption>The summary after run 4.</figcaption>
+        </figure>
+        <p class="callout">The slope labels on the faces are Revit's own spot slopes. They are in the model before the first run and after Reset. The add-in does not draw labels or arrows: it only paints faces.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="reset">
+    <div class="wrap">
+      <h2>Reset</h2>
+      <p class="muted narrow">At the end of the demo, Reset on the 3 floors restored 23 of 23 faces to their original state, with 0 skipped and 0 failed.</p>
+      <figure>
+        <img src="img/slope-reset.webp?v=04fefaab" width="1860" height="930" loading="lazy" alt="After Reset: the floors are back to their original look, and the summary says 23 faces restored to original">
+        <figcaption>After Reset: the floors look as they did before the first run.</figcaption>
+      </figure>
+      <ul class="points narrow">
+        <li>Each painted face has a "before" record in the model, so Reset knows what to put back.</li>
+        <li>Running Analysis again keeps the first record, so Reset still returns to the true original.</li>
+        <li>A face repainted by hand after Analysis is left alone, and so is paint that is not the add-in's.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="guards">
+    <div class="wrap narrow">
+      <h2>Cases it handles</h2>
+      <ul class="points">
+        <li><b>No floor selected:</b> "Select at least one floor before running analysis."</li>
+        <li><b>A wrong range:</b> not a number, a negative value, NaN or Infinity, or Start greater than End. Each is stopped with its own message before anything runs.</li>
+        <li><b>A family document, or no project open:</b> it stops with a clear message.</li>
+        <li><b>Reset with nothing selected:</b> it asks first, because it would check every floor in the model.</li>
+        <li><b>Curved top faces:</b> they are not analysed. They are counted and named in a warning that the result is incomplete.</li>
+        <li><b>A face without a stable reference:</b> it is not painted, because Reset could never find it again. It is counted as failed.</li>
+        <li><b>A failed transaction:</b> every counter is set to 0 and the message says nothing was painted.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="diagram">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <figure style="margin-top:0">
+        <img src="img/slope-analysis-diagram.webp?v=cc8f5d5f" width="1600" height="592" loading="lazy" alt="How it works in five steps: select floors, find the top faces, calculate the slope, paint green or red, reset">
+        <figcaption>The five steps, from picking floors to Reset.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="built">
+    <div class="wrap narrow">
+      <h2>How it is built</h2>
+      <ul class="points">
+        <li><b>Slope from the face normal:</b> slope % = √(nx² + ny²) / |nz| × 100, so a flat face is 0&nbsp;% and a 45° face is 100&nbsp;%.</li>
+        <li><b>Small services with one job each:</b> finding the top faces, calculating the slope, creating the materials, painting, and keeping the ownership records.</li>
+        <li><b>Paint and record together:</b> painting a face and saving its record happen in one <code>SubTransaction</code>, so both are saved or neither is.</li>
+        <li><b>Records live in the model:</b> Extensible Storage on each floor, keyed by the face's stable reference, so they survive save and reopen.</li>
+        <li><b>Own materials:</b> <code>Slope Analysis - In Range Green</code> and <code>Slope Analysis - Out of Range Red</code>, tracked by ElementId, so a same-name material in the model is never reused.</li>
+        <li><b>Undo-friendly:</b> each step is one named transaction in Revit's Undo list.</li>
+      </ul>
+      <h3 style="margin-top:28px">Revit API used</h3>
+      <p class="muted"><code>PickObjects</code> with an <code>ISelectionFilter</code>, <code>HostObjectUtils.GetTopFaces</code>, <code>PlanarFace</code> normals, <code>Document.Paint</code> and <code>RemovePaint</code>, <code>Material</code> creation, Extensible Storage, stable references, <code>Transaction</code> and <code>SubTransaction</code>, a ribbon button.</p>
+    </div>
+  </section>
+
+  <section id="checked">
+    <div class="wrap narrow">
+      <h2>How it is checked</h2>
+      <ul class="points">
+        <li><b>Seven recorded runs on one model:</b> 3 shape-edited floors with 23 top faces, with the range end raised from 5&nbsp;% to 125&nbsp;%. Every run analysed all 23 faces with 0 skipped and 0 failed, and the in-range count only grew as the range widened: 0, 0, 1, 9, 10, 12, 23.</li>
+        <li><b>Reset:</b> 23 of 23 faces restored to their original look, 0 failed.</li>
+        <li><b>Input checks:</b> the message for a run with no floor selected is shown in the video; the other messages are read from the code.</li>
+        <li><b>Revit versions:</b> the recorded runs are in Revit 2024. An earlier record (September 2026, not repeated for this page) lists runs in Revit 2025, 2026 and 2027; older versions were built only.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap narrow">
+      <h2>Limits</h2>
+      <ul class="points">
+        <li>Only the top faces Revit reports are analysed; side and bottom faces are not.</li>
+        <li>Curved top faces are listed, not analysed.</li>
+        <li>Editing a floor's shape can change its face references, so Reset may not find faces painted before the edit.</li>
+        <li>The two result materials are created in their own transaction, so they can stay in the model if painting fails afterwards.</li>
+        <li>It is a visual check, not a design compliance certificate.</li>
+      </ul>
+      <div class="btns" style="margin-top:28px">
+        <a class="btn primary" href="https://github.com/ahmed-abozaid-aec/revit-slope-analysis" rel="noopener">Project page on GitHub</a>
+        <a class="btn" href="https://youtu.be/YrdQH2IyB_4" rel="noopener">Demo on YouTube</a>
+        <a class="btn" href="/#revit">All projects</a>
+      </div>
+      <p class="small" style="margin-top:14px">The GitHub page holds the documentation and screenshots. Source code is not published.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot-site">
+  <div class="wrap">
+    <span>© 2026 Ahmed Abozaid · <a href="mailto:ahmed20abozaid24@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/ahmed-abozaid-aec/" rel="noopener">LinkedIn</a> · <a href="https://github.com/ahmed-abozaid-aec" rel="noopener">GitHub</a></span>
+    <span>Project documentation only. Source code is not published.</span>
+  </div>
+</footer>
+</body>
+</html>

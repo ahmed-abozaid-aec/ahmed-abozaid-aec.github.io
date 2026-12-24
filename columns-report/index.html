@@ -4,16 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Columns Report · Revit add-in · Ahmed Abozaid</title>
-  <meta name="description" content="A Revit add-in that exports every structural column to a formatted Excel report in one click: 11 columns, metric units, frozen header and filter. C#, Revit API, WinForms, Open XML.">
-  <link rel="canonical" href="https://ahmed20abozaid24-sudo.github.io/columns-report/">
+  <meta name="description" content="A Revit add-in that exports every structural column in the model to a formatted Excel report in one click: 11 values for each column, in metric units.">
+  <link rel="canonical" href="https://ahmed-abozaid-aec.github.io/columns-report/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Columns Report · Revit add-in">
   <meta property="og:description" content="Every structural column to a formatted Excel report in one click. 86 columns from 2 families in the demo model.">
-  <meta property="og:url" content="https://ahmed20abozaid24-sudo.github.io/columns-report/">
-  <meta property="og:image" content="https://ahmed20abozaid24-sudo.github.io/assets/og-columns.png">
+  <meta property="og:url" content="https://ahmed-abozaid-aec.github.io/columns-report/">
+  <meta property="og:image" content="https://ahmed-abozaid-aec.github.io/assets/og-columns-1200.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Columns Report, a Revit add-in: a structural model and the export window, 86 columns to one Excel report">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="icon" href="/assets/favicon.svg?v=7668f9b1" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css?v=5c2f7b16">
+  <link rel="stylesheet" href="/assets/layout.css?v=7527f60f">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -21,9 +26,7 @@
   <div class="wrap">
     <a class="brand" href="/">Ahmed Abozaid <span>· BIM Developer</span></a>
     <nav class="nav" aria-label="Main">
-      <a href="/#work">Work</a>
-      <a class="hide-sm" href="/#background">Background</a>
-      <a href="/#contact">Contact</a>
+      <a href="/#revit">Revit</a><a href="/#wpf">WPF</a><a href="/#csharp">C#</a><a href="/#apis">Dynamo and AI</a><a href="/#python">Python</a><a href="/#bim">BIM</a><a href="/#mep">MEP</a><a href="/#background">Background</a><a href="/#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -31,7 +34,7 @@
 <main id="main">
   <section class="hero" style="padding-bottom:40px">
     <div class="wrap">
-      <p class="crumbs"><a href="/#work">Projects</a> / Columns Report</p>
+      <p class="crumbs"><a href="/#revit">Projects</a> / Columns Report</p>
       <p class="kicker">Revit add-in · Case study</p>
       <h1>Columns Report</h1>
       <p class="lead">Exports every structural column in the model to a formatted Excel report in one click, with positions, levels, offsets, height and volume in metric units.</p>
@@ -60,7 +63,7 @@
   <section id="problem">
     <div class="wrap narrow">
       <h2>The problem</h2>
-      <p>A structural column schedule has to leave Revit for quantities, coordination or checking, and every value needs converting from feet to metres. Exporting and cleaning it by hand is slow and easy to get wrong, and it has to be repeated after every model change.</p>
+      <p>Column locations, levels, heights and volumes are often needed in Excel for checking and quantities. Copying them out of Revit schedules by hand is slow and easy to get wrong.</p>
     </div>
   </section>
 
@@ -80,7 +83,7 @@
           </ul>
         </div>
         <figure style="margin-top:0">
-          <img src="img/columns-window.png" width="1300" height="980" alt="Columns Report window with the saving path, Browse, Export and the status line">
+          <img src="img/columns-window.webp?v=2ec59a19" width="1300" height="980" alt="Columns Report window with the saving path, Browse, Export and the status line">
           <figcaption>One window: choose the folder, press Export. The status line says what happened.</figcaption>
         </figure>
       </div>
@@ -101,16 +104,16 @@
       <h2>Result</h2>
       <p class="muted narrow">In the demo model one click exported 86 structural columns from 2 families: 43 steel UC356x368x129 columns and 43 concrete 900×900 mm columns.</p>
       <figure>
-        <img src="img/columns-model.png" width="1400" height="1000" loading="lazy" alt="3D view of the structural demo model with steel and concrete columns">
+        <img src="img/columns-model.webp?v=00871473" width="1400" height="1000" loading="lazy" alt="3D view of the structural demo model with steel and concrete columns">
         <figcaption>The demo model in Revit 2024.</figcaption>
       </figure>
       <div class="split">
         <figure>
-          <img src="img/columns-excel.png" width="1310" height="1052" loading="lazy" alt="The Excel report with the 11 headers and the first rows">
+          <img src="img/columns-excel.webp?v=7b0404a3" width="1310" height="1052" loading="lazy" alt="The Excel report with the 11 headers and the first rows">
           <figcaption>The report opens with the header frozen and a filter on every column.</figcaption>
         </figure>
         <figure>
-          <img src="img/columns-excel-end.png" width="1310" height="1352" loading="lazy" alt="The end of the report at row 87, the 86th column">
+          <img src="img/columns-excel-end.webp?v=e9b88dec" width="1310" height="1352" loading="lazy" alt="The end of the report at row 87, the 86th column">
           <figcaption>Row 87 is the 86th column. The header stays in place while scrolling.</figcaption>
         </figure>
       </div>
@@ -121,20 +124,20 @@
     <div class="wrap">
       <h2>The report</h2>
       <div class="table-scroll">
-        <table>
+        <table class="stack">
           <thead><tr><th>#</th><th>Header</th><th>Value</th></tr></thead>
           <tbody>
-            <tr><td>A</td><td>Family</td><td>Family name</td></tr>
-            <tr><td>B</td><td>Type</td><td>Type name</td></tr>
-            <tr><td>C</td><td>ID</td><td>Element ID</td></tr>
-            <tr><td>D</td><td>Easting (m)</td><td>Project position East-West</td></tr>
-            <tr><td>E</td><td>Northing (m)</td><td>Project position North-South</td></tr>
-            <tr><td>F</td><td>Base Level</td><td>Base level name</td></tr>
-            <tr><td>G</td><td>Base Offset (m)</td><td>Base offset</td></tr>
-            <tr><td>H</td><td>Top Level</td><td>Top level name</td></tr>
-            <tr><td>I</td><td>Top Offset (m)</td><td>Top offset</td></tr>
-            <tr><td>J</td><td>Height (m)</td><td>Column height</td></tr>
-            <tr><td>K</td><td>Volume (m³)</td><td>Computed volume</td></tr>
+            <tr><td data-label="#">A</td><td data-label="Header">Family</td><td data-label="Value">Family name</td></tr>
+            <tr><td data-label="#">B</td><td data-label="Header">Type</td><td data-label="Value">Type name</td></tr>
+            <tr><td data-label="#">C</td><td data-label="Header">ID</td><td data-label="Value">Element ID</td></tr>
+            <tr><td data-label="#">D</td><td data-label="Header">Easting (m)</td><td data-label="Value">Project position East-West</td></tr>
+            <tr><td data-label="#">E</td><td data-label="Header">Northing (m)</td><td data-label="Value">Project position North-South</td></tr>
+            <tr><td data-label="#">F</td><td data-label="Header">Base Level</td><td data-label="Value">Base level name</td></tr>
+            <tr><td data-label="#">G</td><td data-label="Header">Base Offset (m)</td><td data-label="Value">Base offset</td></tr>
+            <tr><td data-label="#">H</td><td data-label="Header">Top Level</td><td data-label="Value">Top level name</td></tr>
+            <tr><td data-label="#">I</td><td data-label="Header">Top Offset (m)</td><td data-label="Value">Top offset</td></tr>
+            <tr><td data-label="#">J</td><td data-label="Header">Height (m)</td><td data-label="Value">Column height</td></tr>
+            <tr><td data-label="#">K</td><td data-label="Header">Volume (m³)</td><td data-label="Value">Computed volume</td></tr>
           </tbody>
         </table>
       </div>
@@ -156,6 +159,16 @@
     </div>
   </section>
 
+  <section id="diagram">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <figure style="margin-top:0">
+        <img src="img/columns-report-diagram.webp?v=5c22268a" width="1600" height="618" loading="lazy" alt="How it works in four steps: collect the structural columns, read 11 values, convert to metric, write the xlsx file">
+        <figcaption>The four steps of one export. The model is only read.</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section id="built">
     <div class="wrap narrow">
       <h2>How it is built</h2>
@@ -169,6 +182,17 @@
     </div>
   </section>
 
+  <section id="checked">
+    <div class="wrap narrow">
+      <h2>How it is checked</h2>
+      <ul class="points">
+        <li><b>Counted against the model:</b> the demo model has 86 structural columns from 2 families, 43 steel and 43 concrete. All 86 are in the report, rows 2 to 87, sorted by element ID.</li>
+        <li><b>Values read row by row:</b> the steel columns run from Level 1 to the roof level, 15.418&nbsp;m high and 0.250&nbsp;m³ each; the concrete columns are 3.570&nbsp;m high, or 4.970&nbsp;m for the two on a deeper footing.</li>
+        <li><b>Read-only:</b> the command starts no transaction, so it cannot change the model.</li>
+      </ul>
+    </div>
+  </section>
+
   <section id="limits">
     <div class="wrap narrow">
       <h2>Limits</h2>
@@ -179,9 +203,9 @@
         <li>The column widths are fixed, so a few long headers are cut until the column is widened in Excel.</li>
       </ul>
       <div class="btns" style="margin-top:28px">
-        <a class="btn primary" href="https://github.com/ahmed20abozaid24-sudo/revit-columns-report" rel="noopener">Project page on GitHub</a>
+        <a class="btn primary" href="https://github.com/ahmed-abozaid-aec/revit-columns-report" rel="noopener">Project page on GitHub</a>
         <a class="btn" href="https://youtu.be/WMfJdvUZ5S4" rel="noopener">Demo on YouTube</a>
-        <a class="btn" href="/#work">All projects</a>
+        <a class="btn" href="/#revit">All projects</a>
       </div>
       <p class="small" style="margin-top:14px">The GitHub page holds the documentation and screenshots. Source code is not published.</p>
     </div>
@@ -190,7 +214,7 @@
 
 <footer class="foot-site">
   <div class="wrap">
-    <span>© 2026 Ahmed Abozaid · <a href="mailto:ahmed20abozaid24@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/ahmed-abozaid-aec/" rel="noopener">LinkedIn</a></span>
+    <span>© 2026 Ahmed Abozaid · <a href="mailto:ahmed20abozaid24@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/ahmed-abozaid-aec/" rel="noopener">LinkedIn</a> · <a href="https://github.com/ahmed-abozaid-aec" rel="noopener">GitHub</a></span>
     <span>Project documentation only. Source code is not published.</span>
   </div>
 </footer>

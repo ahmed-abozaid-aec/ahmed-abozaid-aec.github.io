@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revit API exercises · ITI Revit API course · 17 exercises · Ahmed Abozaid</title>
+  <meta name="description" content="Seventeen individual Revit API exercises from the ITI course: reading the model, filtering elements, updating parameters, exporting CSV and creating walls.">
+  <link rel="canonical" href="https://ahmed-abozaid-aec.github.io/revit-api-exercises/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Revit API exercises · ITI Revit API course">
+  <meta property="og:description" content="Seventeen individual Revit API exercises from the ITI course: reading the model, filtering elements, updating parameters, exporting CSV and creating walls.">
+  <meta property="og:url" content="https://ahmed-abozaid-aec.github.io/revit-api-exercises/">
+  <meta property="og:image" content="https://ahmed-abozaid-aec.github.io/revit-api-exercises/img/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Revit API exercises: the project scorecard, wall inspector and level summary dialogs from the Snowdon Towers sample model">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg?v=7668f9b1" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css?v=5c2f7b16">
+  <link rel="stylesheet" href="/assets/layout.css?v=7527f60f">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Ahmed Abozaid <span>· BIM Developer</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#revit">Revit</a><a href="/#wpf">WPF</a><a href="/#csharp">C#</a><a href="/#apis">Dynamo and AI</a><a href="/#python">Python</a><a href="/#bim">BIM</a><a href="/#mep">MEP</a><a href="/#background">Background</a><a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" style="padding-bottom:40px">
+    <div class="wrap">
+      <p class="crumbs"><a href="/#revit">Revit API add-ins</a> / Revit API exercises</p>
+      <p class="kicker">ITI Revit API course · 17 exercises</p>
+      <h1>Revit API exercises</h1>
+      <p class="lead">Seventeen individual exercises from the three-day ITI Revit API course, from reading the model to updating parameters, working with the selection and creating elements. The eighteenth task, BIM Auditor, has its own page.</p>
+      <div class="facts"><span><b>Role:</b> individual coursework</span><span><b>Context:</b> ITI BIM Automation Developer program, BIM III (APIs) · Revit API, 3 days</span><span><b>Stack:</b> C#, Revit API, TaskDialog, CSV</span><span><b>Repo:</b> <a href="https://github.com/ahmed-abozaid-aec/revit-api-fundamentals" rel="noopener">revit-api-fundamentals</a> (documentation, no source code)</span></div>
+
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/3PRJaifq7bA?rel=0" title="Revit API exercises: all 17 exercises run live in Revit 2024" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <p class="small" style="margin-top:10px">2:49 silent walkthrough of all 17 exercises with on-screen notes, recorded in Revit 2024. <a href="https://youtu.be/3PRJaifq7bA" rel="noopener">Open on YouTube</a>.</p>
+
+      <ul class="toc" aria-label="On this page"><li><a href="#overview">What the course covered</a></li><li><a href="#day1">Day 1 · Read and summarize the model</a></li><li><a href="#day2">Day 2 · Filter, report and update parameters</a></li><li><a href="#csv">What the CSV files look like</a></li><li><a href="#day3">Day 3 · Selection, creation and QA</a></li><li><a href="#limits">Scope</a></li></ul>
+    </div>
+  </section>
+  <section id="overview">
+    <div class="wrap narrow">
+      <h2>What the course covered</h2>
+      <p>Each day builds on the one before. Day 1 reads and counts what is in the model. Day 2 reads parameters, converts units, exports to CSV and starts changing data inside transactions. Day 3 adds user selection, element creation and a combined quality check.</p>
+      <div class="table-scroll"><table class="stack">
+        <thead><tr><th>Day</th><th>Theme</th><th>Exercises</th><th>Changes the model?</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Day" style="white-space:nowrap">Day 1</td><td data-label="Theme">Read and summarize the model</td><td data-label="Exercises">6</td><td data-label="Changes the model?">No, read only</td></tr>
+          <tr><td data-label="Day" style="white-space:nowrap">Day 2</td><td data-label="Theme">Filter, report and update parameters</td><td data-label="Exercises">6</td><td data-label="Changes the model?">2 of 6 write parameters (Comments Stamper, Mark Fixer)</td></tr>
+          <tr><td data-label="Day" style="white-space:nowrap">Day 3</td><td data-label="Theme">Selection, creation and QA</td><td data-label="Exercises">5 here + BIM Auditor</td><td data-label="Changes the model?">4 of 5 can write (Batch Comments, Wall Grid, Level Stack, Selection QA)</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section id="day1">
+    <div class="wrap">
+      <h2>Day 1 · Read and summarize the model</h2>
+      <div class="grid mini">
+        <article class="card"><a href="img/01-hello-project.png?v=dc0016cb"><img src="img/01-hello-project-card.webp?v=7bdec187" width="960" height="600" loading="lazy" alt="Result dialog in Revit: project information of the Snowdon Towers sample model"></a><div class="body"><span class="meta">D01 · E01</span><h3>Hello Project</h3><p>Shows the document title and the project name, number, author, client, address, issue date and status. Missing values show a "not set" label.</p><ul class="tags"><li>Read only</li><li>TaskDialog</li></ul></div></article>
+        <article class="card"><a href="img/02-element-counter.png?v=1ceb63d7"><img src="img/02-element-counter-card.png?v=df9ae06e" width="960" height="600" loading="lazy" alt="Result dialog in Revit: 18 levels, 1160 walls, 69 wall types, 142 doors, 106 windows and 54 rooms"></a><div class="body"><span class="meta">D01 · E02</span><h3>Element Counter</h3><p>Counts levels, walls, wall types, doors, windows and rooms, and their sum. The total covers these six groups only.</p><ul class="tags"><li>Read only</li><li>Collectors</li></ul></div></article>
+        <article class="card"><a href="img/03-levels-list.png?v=c75003f2"><img src="img/03-levels-list-card.webp?v=4a9e0ea2" width="960" height="600" loading="lazy" alt="Result dialog in Revit: 18 levels with their elevations"></a><div class="body"><span class="meta">D01 · E03</span><h3>Levels List</h3><p>Lists every level with its stored elevation in internal feet, 3 decimals, in collector order.</p><ul class="tags"><li>Read only</li><li>Internal units</li></ul></div></article>
+        <article class="card"><a href="img/04-wall-types-list.png?v=eb7c2554"><img src="img/04-wall-types-list-card.png?v=a72b084f" width="960" height="600" loading="lazy" alt="Result dialog in Revit: the 69 wall types, top of the list"></a><div class="body"><span class="meta">D01 · E04</span><h3>Wall Types List</h3><p>Counts the wall types in the project and lists their names. Unused types are included.</p><ul class="tags"><li>Read only</li><li>Types</li></ul></div></article>
+        <article class="card"><a href="img/05-opening-counter.png?v=0c14fa5e"><img src="img/05-opening-counter-card.png?v=410b4e57" width="960" height="600" loading="lazy" alt="Result dialog in Revit: 142 doors and 106 windows, 248 openings"></a><div class="body"><span class="meta">D01 · E05</span><h3>Opening Counter</h3><p>Counts placed doors and windows separately and adds them up. No host, phase or view filter.</p><ul class="tags"><li>Read only</li><li>Category filters</li></ul></div></article>
+        <article class="card"><a href="img/06-project-scorecard.png?v=9d2add57"><img src="img/06-project-scorecard-card.png?v=3b866534" width="960" height="600" loading="lazy" alt="Result dialog in Revit: counts and ratios, 21.4 openings per 100 walls"></a><div class="body"><span class="meta">D01 · E06</span><h3>Project Scorecard</h3><p>Levels, walls, doors, windows, rooms and wall types, plus doors and openings per 100 walls and rooms per level, safe when a count is zero.</p><ul class="tags"><li>Read only</li><li>Ratios</li></ul></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="day2">
+    <div class="wrap">
+      <h2>Day 2 · Filter, report and update parameters</h2>
+      <div class="grid mini">
+        <article class="card"><a href="img/07-wall-height-reporter.png?v=cea9fba3"><img src="img/07-wall-height-reporter-card.webp?v=b4cbab61" width="960" height="600" loading="lazy" alt="Result dialog in Revit: wall heights in metres, top of the report"></a><div class="body"><span class="meta">D02 · E01</span><h3>Wall Height Reporter</h3><p>Up to 20 wall heights in metres, with the minimum, maximum and average of all readable unconnected heights.</p><ul class="tags"><li>Read only</li><li>Metric</li></ul></div></article>
+        <article class="card"><a href="img/08-thick-walls-filter.png?v=455c11c6"><img src="img/08-thick-walls-filter-card.webp?v=3d01f708" width="960" height="600" loading="lazy" alt="Result dialog in Revit: 375 walls thicker than 200 mm, top of the list"></a><div class="body"><span class="meta">D02 · E02</span><h3>Thick Walls Filter</h3><p>Walls whose type width is over 200 mm: ID, type and width, up to 30 rows, with the full count.</p><ul class="tags"><li>Read only</li><li>Type parameters</li></ul></div></article>
+        <article class="card"><a href="img/09-comments-stamper.png?v=c2cc92a0"><img src="img/09-comments-stamper-card.png?v=a71eadba" width="960" height="600" loading="lazy" alt="Result dialog in Revit: 1160 walls checked, 1152 stamped, 8 skipped because they already had a comment"></a><div class="body"><span class="meta">D02 · E03</span><h3>Comments Stamper</h3><p>Fills blank wall Comments with a dated review stamp in one transaction. Existing Comments are kept; read-only ones are skipped and counted.</p><ul class="tags"><li>Writes Comments</li><li>Transaction</li></ul></div></article>
+        <article class="card"><a href="img/10-level-summary.png?v=3237a4ce"><img src="img/10-level-summary-card.webp?v=7770b695" width="960" height="600" loading="lazy" alt="Result dialog in Revit: walls per level with their average length"></a><div class="body"><span class="meta">D02 · E04</span><h3>Level Summary</h3><p>Groups walls by base level: count and average length in metres per level, sorted by name.</p><ul class="tags"><li>Read only</li><li>Grouping</li></ul></div></article>
+        <article class="card"><a href="img/11-wall-data-export.png?v=d0adfc1d"><img src="img/11-wall-data-export-card.png?v=88dc169e" width="960" height="600" loading="lazy" alt="Result dialog in Revit: 1160 wall rows written to a CSV file"></a><div class="body"><span class="meta">D02 · E05</span><h3>Wall Data Export</h3><p>Writes a CSV of every wall: ID, type, length, width, area, height, level, Mark and Comments, in metric units.</p><ul class="tags"><li>Read only</li><li>CSV</li></ul></div></article>
+        <article class="card"><a href="img/12-mark-fixer.png?v=c0ed7d61"><img src="img/12-mark-fixer-card.png?v=e2ceb9e5" width="960" height="600" loading="lazy" alt="Result dialog in Revit: 1160 walls checked, 1152 missing marks found and fixed"></a><div class="body"><span class="meta">D02 · E06</span><h3>Mark Fixer</h3><p>Numbers walls with a blank Mark, continuing after the highest existing number, ordered by level and ID, and logs every change to CSV.</p><ul class="tags"><li>Writes Mark</li><li>CSV log</li></ul></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="csv">
+    <div class="wrap">
+      <h2>What the CSV files look like</h2>
+      <p class="muted narrow">The first rows of the two files written by Day 2 in the recorded run. The export has 1,160 rows, one per wall; the Mark Fixer log has 1,152, one per wall it numbered.</p>
+      <figure><a href="img/11-csv.png?v=987dc180"><img src="img/11-csv.png?v=987dc180" width="1567" height="282" loading="lazy" style="width:100%;height:auto" alt="Wall Data Export file: wall ID, type, thickness, length, area, height, level and comments"></a><figcaption>Wall Data Export. The empty Mark column is left out of the picture.</figcaption></figure>
+      <figure><a href="img/12-csv.png?v=e46c8c5f"><img src="img/12-csv.png?v=e46c8c5f" width="766" height="282" loading="lazy" alt="Mark Fixer log: wall ID, type, level, old mark, new mark and status"></a><figcaption>Mark Fixer log: the old mark was empty, the new one continues the numbering.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="day3">
+    <div class="wrap">
+      <h2>Day 3 · Selection, creation and QA</h2>
+      <div class="grid mini">
+        <article class="card"><a href="img/13-wall-inspector.png?v=efae1a1c"><img src="img/13-wall-inspector-card.webp?v=680121cc" width="960" height="600" loading="lazy" alt="Result dialog in Revit: type, size, level, Mark and Comments of one picked wall"></a><div class="body"><span class="meta">D03 · E01</span><h3>Wall Inspector</h3><p>Pick one wall (only walls can be picked): type, thickness, length, area, height, level, Mark and Comments in metric. Escape cancels.</p><ul class="tags"><li>Read only</li><li>Selection filter</li></ul></div></article>
+        <article class="card"><a href="img/14-batch-comments.png?v=a702302d"><img src="img/14-batch-comments-card.webp?v=77463408" width="960" height="600" loading="lazy" alt="Result dialog in Revit: 15 selected walls, 15 stamped, 0 skipped, comment text Checked with the date"></a><div class="body"><span class="meta">D03 · E02</span><h3>Batch Comments</h3><p>Stamps blank Comments on the walls already selected. Other selected elements are ignored.</p><ul class="tags"><li>Writes Comments</li><li>Selection</li></ul></div></article>
+        <article class="card"><a href="img/15-wall-grid-result.png?v=fc20111a"><img src="img/15-wall-grid-result-card.png?v=bb3daaee" width="960" height="600" loading="lazy" alt="Result dialog in Revit: 8 walls created, a 3 by 3 grid of 4.0 m cells, marker GRID"></a><div class="body"><span class="meta">D03 · E03</span><h3>Wall Grid</h3><p>Creates 8 walls forming a 3 × 3 grid, 4 m apart and 3 m high, on the lowest level. The grid is placed 220 m from the origin, away from the model, and the walls get the Marks GRID_001 to GRID_008.</p><ul class="tags"><li>Creates walls</li><li>Geometry</li></ul></div></article>
+        <article class="card"><a href="img/16-level-stack.png?v=333ad18e"><img src="img/16-level-stack-card.webp?v=ebbc8767" width="960" height="600" loading="lazy" alt="Result dialog in Revit: top level Parapet 2, 3 levels created at 24.79, 27.99 and 31.19 m"></a><div class="body"><span class="meta">D03 · E04</span><h3>Level Stack</h3><p>Adds 3 levels above the highest one, every 3.2 m, named Level Stack 01 to Level Stack 03. A suffix is added if a name is already taken.</p><ul class="tags"><li>Creates levels</li></ul></div></article>
+        <article class="card"><a href="img/17-selection-qa-choice.png?v=0d9d5c37"><img src="img/17-selection-qa-choice-card.webp?v=7a6ce1a6" width="960" height="600" loading="lazy" alt="Result dialog in Revit: 15 walls checked, 25 issues found, choice between fixing missing Mark and Comments or reporting only"></a><div class="body"><span class="meta">D03 · E05</span><h3>Selection QA</h3><p>Checks picked walls for missing Mark, missing Comments and height over 4 m; report only or fill the missing text; CSV of the issues.</p><ul class="tags"><li>Optional writes</li><li>CSV</li></ul></div></article>
+        <article class="card group"><div class="body"><span class="meta">D03 · E06</span><h3>BIM Auditor</h3><p>The final task combines all of it for the whole model. It has its own page.</p><div class="foot"><a href="/bim-auditor/">Open BIM Auditor →</a></div></div></article>
+      </div>
+      <figure><a href="img/15-wall-grid.webp?v=f2760647"><img src="img/15-wall-grid.webp?v=f2760647" width="1520" height="850" loading="lazy" alt="3D view in Revit: the 8 new walls forming a 3 by 3 grid of 4 m cells"></a><figcaption>Wall Grid in 3D: the 8 new walls form a 3 × 3 grid of 4 m cells, placed 220 m from the origin.</figcaption></figure>
+      <figure><a href="img/17-csv-report-only.png?v=fd7de987"><img src="img/17-csv-report-only.png?v=fd7de987" width="1363" height="282" loading="lazy" style="width:100%;height:auto" alt="Selection QA file after Report only: every row says No in the Fixed column and the Mark column is empty"></a><figcaption>Selection QA file, <b>Report only</b>: every issue is listed and nothing is changed.</figcaption></figure>
+      <figure><a href="img/17-csv-fix.png?v=3509eb84"><img src="img/17-csv-fix.png?v=3509eb84" width="1418" height="282" loading="lazy" style="width:100%;height:auto" alt="Selection QA file after Fix: missing Mark and Comments fixed with QA-FIX numbers, heights marked report-only"></a><figcaption>The same walls after <b>Fix</b>: empty Marks get QA-FIX-001, 002 and on, empty Comments are filled, and heights over 4 m stay report-only.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap narrow">
+      <h2>Scope</h2>
+      <ul class="points">
+        <li>Training exercises with fixed rules (200 mm, 4 m, 3.2 m and so on), not configurable tools.</li>
+        <li>All run in the active document only; linked models are not read.</li>
+        <li>Each exercise page in the repo states its own limits.</li>
+        <li>The result dialogs and CSV pictures are from one run of all 17 exercises in Revit 2024 on 17 December 2026, on the Autodesk Snowdon Towers sample model. The 3D view of exercise 15 is from a run on 12 December 2026.</li>
+        <li>All 17 exercises were built again for Revit 2024 on 11 December 2026: 0 warnings, 0 errors.</li>
+      </ul>
+      <div class="btns" style="margin-top:28px">
+        <a class="btn primary" href="https://github.com/ahmed-abozaid-aec/revit-api-fundamentals" rel="noopener">Project page on GitHub</a>
+        <a class="btn" href="https://youtu.be/3PRJaifq7bA" rel="noopener">Demo on YouTube</a>
+        <a class="btn" href="/#revit">All projects</a>
+      </div>
+      <p class="small" style="margin-top:14px">The GitHub page holds the documentation and screenshots. Source code is not published.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot-site">
+  <div class="wrap">
+    <span>© 2026 Ahmed Abozaid · <a href="mailto:ahmed20abozaid24@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/ahmed-abozaid-aec/" rel="noopener">LinkedIn</a> · <a href="https://github.com/ahmed-abozaid-aec" rel="noopener">GitHub</a></span>
+    <span>Project documentation only. Source code is not published.</span>
+  </div>
+</footer>
+</body>
+</html>
