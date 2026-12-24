@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mechanical BIM · Revit MEP · plumbing, firefighting, HVAC · Ahmed Abozaid</title>
+  <meta name="description" content="Revit MEP training model with sheets, schedules and families, plus 18 months of plumbing and firefighting site and technical-office work.">
+  <link rel="canonical" href="https://ahmed-abozaid-aec.github.io/mechanical-bim/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Mechanical BIM · Ahmed Abozaid">
+  <meta property="og:description" content="Revit MEP training model with sheets, schedules and families, plus 18 months of plumbing and firefighting site and technical-office work.">
+  <meta property="og:url" content="https://ahmed-abozaid-aec.github.io/mechanical-bim/">
+  <meta property="og:image" content="https://ahmed-abozaid-aec.github.io/mechanical-bim/img/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mechanical BIM card with a tagged 3D view of a toilet: cold water, hot water and drainage pipes in Revit">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg?v=7668f9b1" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css?v=5c2f7b16">
+  <link rel="stylesheet" href="/assets/layout.css?v=7527f60f">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Ahmed Abozaid <span>· BIM Developer</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#revit">Revit</a><a href="/#wpf">WPF</a><a href="/#csharp">C#</a><a href="/#apis">Dynamo and AI</a><a href="/#python">Python</a><a href="/#bim">BIM</a><a href="/#mep">MEP</a><a href="/#background">Background</a><a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" style="padding-bottom:40px">
+    <div class="wrap">
+      <p class="crumbs"><a href="/#mep">MEP work</a> / Mechanical BIM</p>
+      <p class="kicker">Revit MEP · plumbing, firefighting, HVAC</p>
+      <h1>Mechanical BIM</h1>
+      <p class="lead">Revit models, sheets and families for plumbing, firefighting and HVAC, and 18 months of site and technical-office work. The Revit work is training. The site and office work was on real projects, with AutoCAD.</p>
+      <div class="facts"><span><b>Revit work:</b> training projects, 2025 and 2026, individual</span><span><b>Real projects:</b> plumbing and firefighting, June 2024 – November 2025</span><span><b>Open to:</b> Mechanical BIM Engineer, BIM Modeler and MEP technical-office jobs</span></div>
+
+      <div class="btns"><a class="btn primary" href="/files/Ahmed-Abozaid-MEP-BIM-Portfolio.pdf">MEP portfolio (PDF)</a> <a class="btn" href="/files/Ahmed-Abozaid-Mechanical-BIM-CV.pdf">Mechanical BIM CV (PDF)</a> <a class="btn" href="/#contact">Contact</a></div>
+      <figure style="margin:28px 0 0"><img src="img/toilet-3d.webp?v=140c8a59" width="1550" height="1176" style="max-width:900px;width:100%;height:auto" alt="Tagged 3D view of a toilet in Revit: cold water pipes in blue, hot water in red, soil and waste pipes in green, with sizes and levels"><figcaption>Toilet detail from the training model. Every pipe tag gives the size, the system and the level of the pipe center.</figcaption></figure>
+
+      <ul class="toc" aria-label="On this page"><li><a href="#model">The Revit model</a></li><li><a href="#firefighting">Firefighting</a></li><li><a href="#hvac">HVAC</a></li><li><a href="#plumbing">Plumbing</a></li><li><a href="#families">Families I built</a></li><li><a href="#coordination">Coordination set-up</a></li><li><a href="#office">Technical office work on real projects</a></li><li><a href="#tools">Tools I wrote for MEP work</a></li><li><a href="#checked">How it was checked</a></li><li><a href="#limits">Limits</a></li></ul>
+    </div>
+  </section>
+  <section id="model">
+    <div class="wrap narrow">
+      <h2>The Revit model</h2>
+      <p>A two-floor office building, modeled in Revit 2024 over an architectural link in the KAITECH Revit Mechanical course. I worked on it alone, in three steps.</p>
+      <div class="table-scroll"><table class="stack">
+        <thead><tr><th>Step</th><th>What I did</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Step">Set-up</td><td data-label="What I did">Linked the architectural model, copied and monitored its levels and grids, placed the spaces, and made a view for each system.</td></tr>
+          <tr><td data-label="Step">Systems</td><td data-label="What I did">HVAC ducts from the fan coil units to the diffusers, with VAV boxes and toilet exhaust. Chilled water, water supply, drainage and firefighting pipes. Each system has its own type and abbreviation, and filters keep it in the right views.</td></tr>
+          <tr><td data-label="Step">Documents</td><td data-label="What I did">Zoning, tags, call-outs, sections, schedules and six sheets.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section id="firefighting">
+    <div class="wrap">
+      <h2>Firefighting</h2>
+      <div class="narrow"><p>The plan shows the sprinkler network, the fire hose cabinets, the valves and the clean-agent pipes for the printer and server rooms. The schedule counts 160 sprinklers and 8 FM-200 nozzles on the two floors.</p></div>
+      <figure style="margin:0"><a href="img/firefighting-plan.webp?v=e5a917d1"><img src="img/firefighting-plan.webp?v=e5a917d1" width="2249" height="2042" loading="lazy" style="width:100%;max-width:1000px;height:auto" alt="First floor firefighting plan: sprinkler pipes in red with size and level tags, two fire hose cabinets, zone valves and FM-200 pipes"></a><figcaption>First floor firefighting plan. Open the picture to read the tags.</figcaption></figure>
+      <div class="narrow" style="margin-top:24px">
+        <h3>Sprinklers by room, from the model schedule</h3>
+        <div class="table-scroll"><table class="stack">
+          <thead><tr><th>Rooms on both floors</th><th>Rooms</th><th>Sprinklers</th><th>FM-200 nozzles</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Rooms on both floors">Lobbies</td><td data-label="Rooms">4</td><td data-label="Sprinklers">72</td><td data-label="FM-200 nozzles">–</td></tr>
+            <tr><td data-label="Rooms on both floors">Offices and manager room</td><td data-label="Rooms">20</td><td data-label="Sprinklers">72</td><td data-label="FM-200 nozzles">–</td></tr>
+            <tr><td data-label="Rooms on both floors">Toilets</td><td data-label="Rooms">4</td><td data-label="Sprinklers">16</td><td data-label="FM-200 nozzles">–</td></tr>
+            <tr><td data-label="Rooms on both floors">Printer and server rooms</td><td data-label="Rooms">8</td><td data-label="Sprinklers">–</td><td data-label="FM-200 nozzles">8</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hvac">
+    <div class="wrap">
+      <h2>HVAC</h2>
+      <div class="shots two">
+        <figure><img src="img/duct-velocity.webp?v=bef66fa4" width="1703" height="1880" loading="lazy" alt="First floor duct plan, with each duct colored by air velocity and a legend from 0 to 874.9 feet per minute"><figcaption>Ducts colored by air velocity in feet per minute.</figcaption></figure>
+        <figure><img src="img/hvac-zoning.png?v=a6c91bf0" width="1504" height="1642" loading="lazy" alt="First floor in four HVAC zones: exhaust in red, fan coil unit 1 in green, fan coil unit 2 in cyan and split units in magenta"><figcaption>Zones for each fan coil unit, the split units and the exhaust.</figcaption></figure>
+        <figure><img src="img/duct-fabrication.png?v=d70714ec" width="1584" height="1006" loading="lazy" alt="3D view of the second floor ducts of one fan coil unit as fabrication parts"><figcaption>Second floor ducts of one fan coil unit as fabrication parts.</figcaption></figure>
+      </div>
+      <div class="narrow" style="margin-top:24px"><p>The duct schedule takes the sheet gauge from the longer side of the duct, then works out the weight: 217 pieces, 686 kg.</p></div>
+    </div>
+  </section>
+
+  <section id="plumbing">
+    <div class="wrap">
+      <h2>Plumbing</h2>
+      <div class="shots two">
+        <figure><img src="img/toilet-drainage.webp?v=ab211971" width="1433" height="1110" loading="lazy" alt="Toilet drainage call-out at 1:25: soil pipes from three toilets and waste pipes from two basins, with sizes and levels"><figcaption>Drainage call-out at 1:25.</figcaption></figure>
+        <figure><img src="img/toilet-water.webp?v=24f08611" width="1433" height="1116" loading="lazy" alt="Toilet water supply call-out at 1:25: cold water in blue and hot water in red, with ball valves and a water heater"><figcaption>Water supply call-out at 1:25.</figcaption></figure>
+      </div>
+      <div class="narrow" style="margin-top:24px"><p>The same sheet has two sections and the 3D view at the top of this page.</p></div>
+    </div>
+  </section>
+
+  <section id="families">
+    <div class="wrap narrow">
+      <h2>Families I built</h2>
+      <div class="table-scroll"><table class="stack">
+        <thead><tr><th>Family</th><th>Types</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Family">Exhaust air terminal</td><td data-label="Types">3</td><td data-label="Notes">300, 450 and 600 mm face, with the neck size as a parameter</td></tr>
+          <tr><td data-label="Family">Hosted air terminal</td><td data-label="Types">3</td><td data-label="Notes">The same sizes, hosted on a face</td></tr>
+          <tr><td data-label="Family">VAV box</td><td data-label="Types">7</td><td data-label="Notes">Types from a manufacturer data sheet</td></tr>
+          <tr><td data-label="Family">Fire hose cabinet</td><td data-label="Types">2</td><td data-label="Notes">Recessed and exposed, from one family</td></tr>
+          <tr><td data-label="Family">Pump</td><td data-label="Types">1</td><td data-label="Notes">From a CAD drawing</td></tr>
+          <tr><td data-label="Family">Hosted sprinkler</td><td data-label="Types">4</td><td data-label="Notes">Shows its coverage circle for light, ordinary and extra hazard</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section id="coordination">
+    <div class="wrap narrow">
+      <h2>Coordination set-up</h2>
+      <p>Training files from the Niqat BIM diploma, 2026.</p>
+      <ul class="points">
+        <li><b>Federated model:</b> one building placed at 16 positions on a site with shared coordinates. Separate files for the site, architecture, structure and MEP.</li>
+        <li><b>Worksharing:</b> a central model with worksets and local copies.</li>
+        <li><b>Mechanical template:</b> units, browser organization, line styles, text types and materials with one naming rule.</li>
+        <li><b>Documents:</b> a <a href="/niqat-bep/">BIM execution plan</a> and an <a href="/niqat-eir/">information requirements</a> template.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="office">
+    <div class="wrap narrow">
+      <h2>Technical office work on real projects</h2>
+      <p>Al Safa for General Contracting, June 2024 – November 2025. I started on site and moved to the technical office. The work covered six projects: a hospital, a mall, public buildings and housing.</p>
+      <ul class="points">
+        <li>AutoCAD shop drawings for plumbing and firefighting, revised after consultant comments.</li>
+        <li>Quantity takeoffs and BOQs. On one project, my preliminary takeoff corrected the consultant's quantities and was adopted.</li>
+        <li>Material submittals, supplier comparison sheets, RFIs and inspection requests.</li>
+        <li>As-built drawings, and measured quantities for subcontractor payments.</li>
+        <li>On site: plumbing installation, pressure tests and drainage tests.</li>
+      </ul>
+      <p><a href="/plumbing-firefighting-samples/">More about this job</a></p>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="wrap narrow">
+      <h2>Tools I wrote for MEP work</h2>
+      <p><a href="/sprinkler-distribution/">Sprinkler Distribution</a> places sprinklers in rooms by hazard class. <a href="/bim-auditor/">BIM Auditor</a> checks a model for missing data before it is shared. Both are Revit add-ins in C#.</p>
+    </div>
+  </section>
+
+  <section id="checked">
+    <div class="wrap narrow">
+      <h2>How it was checked</h2>
+      <ul class="points">
+        <li>The course instructor reviewed each step and sent written comments.</li>
+        <li>The sprinkler schedule lists all 39 spaces, so a room without heads is easy to see. Only the pump room and two water tanks have none.</li>
+        <li>Technical-office drawings and materials went to the consultant and were revised after the comments.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap narrow">
+      <h2>Limits</h2>
+      <ul class="points">
+        <li>The Revit model is a training project. I used AutoCAD, not Revit, on the real projects.</li>
+        <li>The exhaust ducts show 0 FPM because their air terminals have no air flow set in this version.</li>
+        <li>My Navisworks level is basic, so no clash detection work is shown.</li>
+        <li>From the KAITECH mechanical BIM diploma I completed BIM Fundamentals, Revit Mechanical, Worksharing, Revit Coordination and Dynamo, not the full program.</li>
+        <li>No drawings, clients or project names from the company are shown. They belong to the company and its clients.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot-site">
+  <div class="wrap">
+    <span>© 2026 Ahmed Abozaid · <a href="mailto:ahmed20abozaid24@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/ahmed-abozaid-aec/" rel="noopener">LinkedIn</a> · <a href="https://github.com/ahmed-abozaid-aec" rel="noopener">GitHub</a></span>
+    <span>Project documentation only. Source code is not published.</span>
+  </div>
+</footer>
+</body>
+</html>
