@@ -17,8 +17,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.svg?v=7668f9b1" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=5c2f7b16">
-  <link rel="stylesheet" href="/assets/layout.css?v=7527f60f">
+  <link rel="stylesheet" href="/assets/site.css?v=f0203dac">
+  <link rel="stylesheet" href="/assets/layout.css?v=e50b7fcd">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,7 +40,7 @@
       <p class="lead">The graduation project of a Python diploma for engineers. It turns raw sensor readings into a checked table, compares the sensors, draws four charts and prepares the columns a machine learning model would need.</p>
       <div class="facts"><span><b>Role:</b> individual project</span><span><b>Context:</b> KAITECH Programming for Engineers diploma (R02), Task 8, graduation project</span><span><b>Stack:</b> Python, pandas, Matplotlib, seaborn, NumPy</span><span><b>Data:</b> 6 readings from 3 sensors, given by the course</span></div>
 
-      <figure style="margin:0"><img src="img/temperature_heatmap.png?v=1158258b" width="1256" height="575" alt="Heatmap of temperature by sensor and time: S1 rises from 35.2 to 37.0 °C, S2 from 36.5 to 37.2 °C, S3 has one reading of 34.0 °C"><figcaption>Temperature by sensor and time, drawn by the pipeline. Empty cells are times with no reading.</figcaption></figure>
+      <figure style="margin:0"><a class="zoom" href="img/temperature_heatmap.png?v=1158258b"><img src="img/temperature_heatmap.png?v=1158258b" width="1256" height="575" alt="Heatmap of temperature by sensor and time: S1 rises from 35.2 to 37.0 °C, S2 from 36.5 to 37.2 °C, S3 has one reading of 34.0 °C"></a><figcaption>Temperature by sensor and time, drawn by the pipeline. Empty cells are times with no reading.</figcaption></figure>
 
       <ul class="toc" aria-label="On this page"><li><a href="#problem">The problem</a></li><li><a href="#how">What the pipeline does</a></li><li><a href="#results">Results</a></li><li><a href="#features">Features for a model</a></li><li><a href="#numpy">The same data in NumPy</a></li><li><a href="#checked">How it is checked</a></li><li><a href="#limits">Limits</a></li></ul>
     </div>
@@ -57,7 +57,7 @@
   <section id="how">
     <div class="wrap narrow">
       <h2>What the pipeline does</h2>
-      <figure><picture><source media="(max-width: 600px)" srcset="img/pipeline-diagram-mobile.webp?v=e931f9c5"><img src="img/pipeline-diagram.webp?v=d0a4d0d2" width="1600" height="566" loading="lazy" alt="Five steps of the pipeline: load the tuples, check columns and types, analyse each sensor, draw four charts, and build five features"></picture><figcaption>One command runs all five steps.</figcaption></figure>
+      <figure><a class="zoom" href="img/pipeline-diagram.webp?v=d0a4d0d2"><picture><source media="(max-width: 600px)" srcset="img/pipeline-diagram-mobile.webp?v=e931f9c5"><img src="img/pipeline-diagram.webp?v=d0a4d0d2" width="1600" height="566" loading="lazy" alt="Five steps of the pipeline: load the tuples, check columns and types, analyze each sensor, draw four charts, and build five features"></picture></a><figcaption>One command runs all five steps.</figcaption></figure>
       <p>The run stops with a clear error if a column is missing, a value is empty or a type is wrong.</p>
     </div>
   </section>
@@ -66,7 +66,7 @@
     <div class="wrap">
       <h2>Results</h2>
       <div class="table-scroll"><table class="stack">
-        <thead><tr><th>Sensor</th><th>Readings</th><th>Mean temperature</th><th>Mean stress</th></tr></thead>
+        <thead><tr><th scope="col">Sensor</th><th scope="col">Readings</th><th scope="col">Mean temperature</th><th scope="col">Mean stress</th></tr></thead>
         <tbody>
           <tr><td data-label="Sensor">S1</td><td data-label="Readings">3</td><td data-label="Mean temperature">36.10 °C</td><td data-label="Mean stress">12.53 MPa</td></tr>
           <tr><td data-label="Sensor">S2</td><td data-label="Readings">2</td><td data-label="Mean temperature">36.85 °C (highest)</td><td data-label="Mean stress">14.15 MPa (highest)</td></tr>
@@ -75,9 +75,9 @@
       </table></div>
       <p>Four of the six readings are above 36.0 °C.</p>
       <div class="shots">
-        <figure><img src="img/stress_over_time.png?v=0dffabf3" width="1478" height="726" loading="lazy" alt="Line chart of stress over time: S2 is the highest line, S1 rises from 12.1 to 13.0 MPa, S3 has one point at 11.8 MPa"><figcaption>Stress over time for each sensor.</figcaption></figure>
-        <figure><img src="img/displacement_scatter.png?v=512cd03c" width="1330" height="875" loading="lazy" alt="Scatter plot of stress against displacement, one colour per sensor"><figcaption>Stress against displacement.</figcaption></figure>
-        <figure><img src="img/feature_comparison.png?v=bc84b95b" width="2078" height="768" loading="lazy" alt="Three bar charts with the mean temperature, stress and displacement of each sensor"><figcaption>Mean values per sensor.</figcaption></figure>
+        <figure><a class="zoom" href="img/stress_over_time.png?v=0dffabf3"><img src="img/stress_over_time.png?v=0dffabf3" width="1478" height="726" loading="lazy" alt="Line chart of stress over time: S2 is the highest line, S1 rises from 12.1 to 13.0 MPa, S3 has one point at 11.8 MPa"></a><figcaption>Stress over time for each sensor.</figcaption></figure>
+        <figure><a class="zoom" href="img/displacement_scatter.png?v=512cd03c"><img src="img/displacement_scatter.png?v=512cd03c" width="1330" height="875" loading="lazy" alt="Scatter plot of stress against displacement, one color per sensor"></a><figcaption>Stress against displacement.</figcaption></figure>
+        <figure><a class="zoom" href="img/feature_comparison.png?v=bc84b95b"><img src="img/feature_comparison.png?v=bc84b95b" width="2078" height="768" loading="lazy" alt="Three bar charts with the mean temperature, stress and displacement of each sensor"></a><figcaption>Mean values per sensor.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -86,7 +86,7 @@
     <div class="wrap narrow">
       <h2>Features for a model</h2>
       <div class="table-scroll"><table class="stack">
-        <thead><tr><th>Feature</th><th>What it is</th></tr></thead>
+        <thead><tr><th scope="col">Feature</th><th scope="col">What it is</th></tr></thead>
         <tbody>
           <tr><td data-label="Feature"><code>stress_disp_ratio</code></td><td data-label="What it is">stress divided by displacement</td></tr>
           <tr><td data-label="Feature"><code>temp_rolling_mean</code></td><td data-label="What it is">average of the last two temperatures of the same sensor</td></tr>
@@ -103,7 +103,7 @@
     <div class="wrap narrow">
       <h2>The same data in NumPy</h2>
       <p>An earlier task solved the same questions twice: first with a NumPy structured array, then with pandas. Both give the same averages.</p>
-      <figure><img src="img/temperature_vs_time.png?v=2af356a9" width="1483" height="734" loading="lazy" alt="Temperature against time from the NumPy and pandas task, one line with markers for each sensor"><figcaption>Temperature against time, from the NumPy and pandas task.</figcaption></figure>
+      <figure><a class="zoom" href="img/temperature_vs_time.png?v=2af356a9"><img src="img/temperature_vs_time.png?v=2af356a9" width="1483" height="734" loading="lazy" alt="Temperature against time from the NumPy and pandas task, one line with markers for each sensor"></a><figcaption>Temperature against time, from the NumPy and pandas task.</figcaption></figure>
       <p class="muted">Smaller tasks came before it: grouping readings with dictionaries and sets, a class that solves three linear equations, and exporting the data to Excel and JSON.</p>
     </div>
   </section>
@@ -125,7 +125,7 @@
       <ul class="points">
         <li>Six readings show the method. They are not enough to train a model, and no model is trained.</li>
         <li>The data is a course sample, not a real structure.</li>
-        <li>The course gives no unit for displacement; the charts label it in millimetres.</li>
+        <li>The course gives no unit for displacement; the charts label it in millimeters.</li>
       </ul>
     </div>
   </section>

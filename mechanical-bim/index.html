@@ -17,8 +17,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.svg?v=7668f9b1" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=5c2f7b16">
-  <link rel="stylesheet" href="/assets/layout.css?v=7527f60f">
+  <link rel="stylesheet" href="/assets/site.css?v=f0203dac">
+  <link rel="stylesheet" href="/assets/layout.css?v=e50b7fcd">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -56,7 +56,7 @@
       <h2>Technical office work on real projects</h2>
       <p>Al Safa for General Contracting, full time. I started on site with the plumbing work, then moved to the technical office.</p>
       <div class="table-scroll"><table class="stack">
-        <thead><tr><th>Project</th><th>My part</th><th>What I delivered</th></tr></thead>
+        <thead><tr><th scope="col">Project</th><th scope="col">My part</th><th scope="col">What I delivered</th></tr></thead>
         <tbody>
           <tr><td data-label="Project">Commercial and administrative mall</td><td data-label="My part">Site supervision of plumbing and four fountain types, then technical office</td><td data-label="What I delivered">Shop drawings and takeoffs, and revised quantities for a sump-pit variation order</td></tr>
           <tr><td data-label="Project">Hospital, 230 beds</td><td data-label="My part">The only mechanical engineer on site for about two months, then technical office</td><td data-label="What I delivered">Shop drawings and takeoffs</td></tr>
@@ -83,7 +83,7 @@
       <h2>Office building model in Revit</h2>
       <p>Training project, 2025. A two-floor office building from the KAITECH Revit Mechanical course. The design came from the course drawings. I modeled the systems alone and made the views, tags, schedules and sheets.</p>
       <div class="table-scroll"><table class="stack">
-        <thead><tr><th>Step</th><th>What I did</th></tr></thead>
+        <thead><tr><th scope="col">Step</th><th scope="col">What I did</th></tr></thead>
         <tbody>
           <tr><td data-label="Step">Set-up</td><td data-label="What I did">Linked the architectural model and the CAD design drawings, copied and monitored the levels and grids, and placed the spaces.</td></tr>
           <tr><td data-label="Step">Systems</td><td data-label="What I did">HVAC ducts with VAV boxes and toilet exhaust, chilled water, water supply, drainage and firefighting. Each system has its own type and abbreviation, and filters keep it in the right views.</td></tr>
@@ -102,7 +102,7 @@
       <div class="narrow" style="margin-top:24px">
         <h3>Sprinklers by room, from the model schedule</h3>
         <div class="table-scroll"><table class="stack">
-          <thead><tr><th>Rooms on both floors</th><th>Rooms</th><th>Sprinklers</th><th>FM-200 nozzles</th></tr></thead>
+          <thead><tr><th scope="col">Rooms on both floors</th><th scope="col">Rooms</th><th scope="col">Sprinklers</th><th scope="col">FM-200 nozzles</th></tr></thead>
           <tbody>
             <tr><td data-label="Rooms on both floors">Lobbies</td><td data-label="Rooms">4</td><td data-label="Sprinklers">72</td><td data-label="FM-200 nozzles">–</td></tr>
             <tr><td data-label="Rooms on both floors">Offices and manager room</td><td data-label="Rooms">20</td><td data-label="Sprinklers">72</td><td data-label="FM-200 nozzles">–</td></tr>
@@ -118,9 +118,9 @@
     <div class="wrap">
       <h2>HVAC</h2>
       <div class="shots two">
-        <figure><img src="img/duct-velocity.webp?v=bef66fa4" width="1703" height="1880" loading="lazy" alt="First floor duct plan, with each duct colored by air velocity and a legend from 0 to 874.9 feet per minute"><figcaption>Ducts colored by air velocity in feet per minute. The exhaust reads 0 because its air flow is not set in this version.</figcaption></figure>
-        <figure><img src="img/hvac-zoning.png?v=a6c91bf0" width="1504" height="1642" loading="lazy" alt="First floor in four HVAC zones: exhaust in red, fan coil unit 1 in green, fan coil unit 2 in cyan and split units in magenta"><figcaption>Zones for each fan coil unit, the split units and the exhaust.</figcaption></figure>
-        <figure><img src="img/duct-fabrication.png?v=d70714ec" width="1584" height="1006" loading="lazy" alt="3D view of the second floor ducts of one fan coil unit as fabrication parts"><figcaption>Second floor ducts of one fan coil unit as fabrication parts.</figcaption></figure>
+        <figure><a class="zoom" href="img/duct-velocity.webp?v=bef66fa4"><img src="img/duct-velocity.webp?v=bef66fa4" width="1703" height="1880" loading="lazy" alt="First floor duct plan, with each duct colored by air velocity and a legend from 0 to 874.9 feet per minute"></a><figcaption>Ducts colored by air velocity in feet per minute. The exhaust reads 0 because its air flow is not set in this version.</figcaption></figure>
+        <figure><a class="zoom" href="img/hvac-zoning.png?v=a6c91bf0"><img src="img/hvac-zoning.png?v=a6c91bf0" width="1504" height="1642" loading="lazy" alt="First floor in four HVAC zones: exhaust in red, fan coil unit 1 in green, fan coil unit 2 in cyan and split units in magenta"></a><figcaption>Zones for each fan coil unit, the split units and the exhaust.</figcaption></figure>
+        <figure><a class="zoom" href="img/duct-fabrication.png?v=d70714ec"><img src="img/duct-fabrication.png?v=d70714ec" width="1584" height="1006" loading="lazy" alt="3D view of the second floor ducts of one fan coil unit as fabrication parts"></a><figcaption>Second floor ducts of one fan coil unit as fabrication parts.</figcaption></figure>
       </div>
       <div class="narrow" style="margin-top:24px"><p>The duct schedule takes the sheet gauge from the longer side of the duct, then works out the weight: 217 pieces, 686 kg.</p></div>
     </div>
@@ -130,7 +130,7 @@
     <div class="wrap">
       <h2>Plumbing</h2>
       <div class="narrow"><p>The toilet sheet has a drainage and a water supply call-out, two sections and a 3D view, all at 1:25. This is the drainage call-out: 100 mm soil pipes and 50 mm waste pipes through a floor drain.</p></div>
-      <figure style="margin:0"><img src="img/toilet-drainage.webp?v=ab211971" width="1433" height="1110" loading="lazy" style="width:100%;max-width:820px;height:auto" alt="Toilet drainage call-out at 1:25: soil pipes from three toilets and waste pipes from two basins, with sizes and levels"><figcaption>Drainage call-out at 1:25.</figcaption></figure>
+      <figure style="margin:0"><a class="zoom" href="img/toilet-drainage.webp?v=ab211971"><img src="img/toilet-drainage.webp?v=ab211971" width="1433" height="1110" loading="lazy" style="width:100%;max-width:820px;height:auto" alt="Toilet drainage call-out at 1:25: soil pipes from three toilets and waste pipes from two basins, with sizes and levels"></a><figcaption>Drainage call-out at 1:25.</figcaption></figure>
     </div>
   </section>
 
@@ -138,7 +138,7 @@
     <div class="wrap narrow">
       <h2>Families I built</h2>
       <div class="table-scroll"><table class="stack">
-        <thead><tr><th>Family</th><th>Types</th><th>Notes</th></tr></thead>
+        <thead><tr><th scope="col">Family</th><th scope="col">Types</th><th scope="col">Notes</th></tr></thead>
         <tbody>
           <tr><td data-label="Family">Exhaust air terminal</td><td data-label="Types">3</td><td data-label="Notes">300, 450 and 600 mm face, with the neck size as a parameter</td></tr>
           <tr><td data-label="Family">Hosted air terminal</td><td data-label="Types">3</td><td data-label="Notes">The same sizes, hosted on a face</td></tr>

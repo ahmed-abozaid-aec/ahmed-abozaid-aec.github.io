@@ -17,8 +17,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.svg?v=7668f9b1" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=5c2f7b16">
-  <link rel="stylesheet" href="/assets/layout.css?v=7527f60f">
+  <link rel="stylesheet" href="/assets/site.css?v=f0203dac">
+  <link rel="stylesheet" href="/assets/layout.css?v=e50b7fcd">
+  <script src="/assets/video.js?v=97bdb9fe" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -45,7 +46,7 @@
         <span><b>Revit:</b> 2024</span>
       </div>
       <div class="video">
-        <iframe src="https://www.youtube-nocookie.com/embed/Ogbf9FTEbPg?rel=0" title="BIM Version Control demo video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <a class="yt" href="https://youtu.be/Ogbf9FTEbPg" rel="noopener" data-yt="Ogbf9FTEbPg" data-title="BIM Version Control demo video"><img src="img/video-Ogbf9FTEbPg.webp?v=26661192" width="1280" height="720" alt="Play the video: BIM Version Control demo video"></a>
       </div>
       <p class="small" style="margin-top:10px">2-minute silent walkthrough with on-screen notes, cut from the team's demo recording. <a href="https://youtu.be/Ogbf9FTEbPg" rel="noopener">Open on YouTube</a>.</p>
       <ul class="toc" aria-label="On this page">
@@ -90,7 +91,7 @@
         <li><b>Restores an older version</b> as the current model, after a safety backup of the current one.</li>
       </ul>
       <figure>
-        <img src="img/bimvc-workspace.webp?v=90b7221b" width="1674" height="862" alt="The Backup and Restore Workspace: V001 compared with V002, the four counts, the filters, the change list and the detail panel">
+        <a class="zoom" href="img/bimvc-workspace.webp?v=90b7221b"><img src="img/bimvc-workspace.webp?v=90b7221b" width="1674" height="862" alt="The Backup and Restore Workspace: V001 compared with V002, the four counts, the filters, the change list and the detail panel"></a>
         <figcaption>The workspace after comparing V001 with V002: the four counts, the filters, one row per element and the detail panel.</figcaption>
       </figure>
 
@@ -110,12 +111,12 @@
       <h2>Result</h2>
       <p class="muted narrow">In the demo structural model, comparing V001 with V002 gives 14 added, 2 removed, 42 edited or moved and 1,238 unchanged elements. The same camera in the 3D timeline, with the slider at each end:</p>
       <figure>
-        <img src="img/bimvc-3d-compare.webp?v=5805b8d1" width="1872" height="651" loading="lazy" alt="The same 3D view with the slider at V001, removed elements in red, and at V002, added elements in green">
+        <a class="zoom" href="img/bimvc-3d-compare.webp?v=5805b8d1"><img src="img/bimvc-3d-compare.webp?v=5805b8d1" width="1872" height="651" loading="lazy" alt="The same 3D view with the slider at V001, removed elements in red, and at V002, added elements in green"></a>
         <figcaption>Slider at V001 on the left, with removed elements in red. Slider at V002 on the right, with added elements in green. Blue is edited or moved.</figcaption>
       </figure>
       <div class="table-scroll">
         <table class="stack">
-          <thead><tr><th>Comparison</th><th>Added</th><th>Removed</th><th>Edited/Moved</th><th>Unchanged</th></tr></thead>
+          <thead><tr><th scope="col">Comparison</th><th scope="col">Added</th><th scope="col">Removed</th><th scope="col">Edited/Moved</th><th scope="col">Unchanged</th></tr></thead>
           <tbody>
             <tr><td data-label="Comparison">Structural model, V001 → V002</td><td data-label="Added">14</td><td data-label="Removed">2</td><td data-label="Edited/Moved">42</td><td data-label="Unchanged">1,238</td></tr>
             <tr><td data-label="Comparison">Structural model, V001 → V003</td><td data-label="Added">16</td><td data-label="Removed">19</td><td data-label="Edited/Moved">240</td><td data-label="Unchanged">1,023</td></tr>
@@ -131,12 +132,12 @@
       <h2>The four states</h2>
       <div class="table-scroll">
         <table class="stack">
-          <thead><tr><th>State</th><th>Rule</th><th>Colour in 3D</th></tr></thead>
+          <thead><tr><th scope="col">State</th><th scope="col">Rule</th><th scope="col">Color in 3D</th></tr></thead>
           <tbody>
-            <tr><td data-label="State">Added</td><td data-label="Rule">The element exists only in the second version</td><td data-label="Colour in 3D">Green</td></tr>
-            <tr><td data-label="State">Removed</td><td data-label="Rule">The element exists only in the first version</td><td data-label="Colour in 3D">Red</td></tr>
-            <tr><td data-label="State">Edited/Moved</td><td data-label="Rule">In both versions, with a difference in geometry, location, type, level, room, workset or host</td><td data-label="Colour in 3D">Blue</td></tr>
-            <tr><td data-label="State">Unchanged</td><td data-label="Rule">In both versions, with no physical difference</td><td data-label="Colour in 3D">Grey</td></tr>
+            <tr><td data-label="State">Added</td><td data-label="Rule">The element exists only in the second version</td><td data-label="Color in 3D">Green</td></tr>
+            <tr><td data-label="State">Removed</td><td data-label="Rule">The element exists only in the first version</td><td data-label="Color in 3D">Red</td></tr>
+            <tr><td data-label="State">Edited/Moved</td><td data-label="Rule">In both versions, with a difference in geometry, location, type, level, room, workset or host</td><td data-label="Color in 3D">Blue</td></tr>
+            <tr><td data-label="State">Unchanged</td><td data-label="Rule">In both versions, with no physical difference</td><td data-label="Color in 3D">Gray</td></tr>
           </tbody>
         </table>
       </div>
@@ -161,12 +162,12 @@
           </ul>
         </div>
         <figure style="margin-top:0">
-          <img src="img/bimvc-report.webp?v=58b40ad5" width="720" height="497" loading="lazy" alt="The filtered text report: 8 walls added on level L1_43_High, with their element IDs">
+          <a class="zoom" href="img/bimvc-report.webp?v=58b40ad5"><img src="img/bimvc-report.webp?v=58b40ad5" width="720" height="497" loading="lazy" alt="The filtered text report: 8 walls added on level L1_43_High, with their element IDs"></a>
           <figcaption>A report for the 8 walls added on one level.</figcaption>
         </figure>
       </div>
       <figure>
-        <img src="img/bimvc-version-tree.png?v=4986ca47" width="1920" height="1041" loading="lazy" alt="The Backup Version Tree with five versions in the main history">
+        <a class="zoom" href="img/bimvc-version-tree.png?v=4986ca47"><img src="img/bimvc-version-tree.png?v=4986ca47" width="1920" height="1041" loading="lazy" alt="The Backup Version Tree with five versions in the main history"></a>
         <figcaption><code>Open Version Tree</code>: the main history, version details, backup status, and the copies made by a restore (RC01-V004, RC02-V005).</figcaption>
       </figure>
     </div>
@@ -182,21 +183,21 @@
         <li>A picked element shows its category, ID, family, type and level. <code>Select in Revit</code> selects it in the model, and <code>3D Section Box</code> opens a Revit 3D view boxed around it.</li>
       </ul>
       <figure>
-        <img src="img/bimvc-3d-timeline.webp?v=0ef2a3a8" width="1920" height="1042" loading="lazy" alt="The 3D Timeline Viewer comparing V001 and V003: 16 added, 19 removed, 240 edited or moved, 1,023 unchanged">
+        <a class="zoom" href="img/bimvc-3d-timeline.webp?v=0ef2a3a8"><img src="img/bimvc-3d-timeline.webp?v=0ef2a3a8" width="1920" height="1042" loading="lazy" alt="The 3D Timeline Viewer comparing V001 and V003: 16 added, 19 removed, 240 edited or moved, 1,023 unchanged"></a>
         <figcaption>V001 against V003 in the dark theme.</figcaption>
       </figure>
       <div class="split">
         <figure>
-          <img src="img/bimvc-pick-element.webp?v=adb9607a" width="1674" height="862" loading="lazy" alt="A picked wall with its details and a bounding box">
+          <a class="zoom" href="img/bimvc-pick-element.webp?v=adb9607a"><img src="img/bimvc-pick-element.webp?v=adb9607a" width="1674" height="862" loading="lazy" alt="A picked wall with its details and a bounding box"></a>
           <figcaption>A picked wall, framed by <code>Bounding Box</code>.</figcaption>
         </figure>
         <figure>
-          <img src="img/bimvc-section-box.webp?v=a37633e7" width="1674" height="862" loading="lazy" alt="A Revit 3D view with a section box around the picked wall, next to the viewer">
+          <a class="zoom" href="img/bimvc-section-box.webp?v=a37633e7"><img src="img/bimvc-section-box.webp?v=a37633e7" width="1674" height="862" loading="lazy" alt="A Revit 3D view with a section box around the picked wall, next to the viewer"></a>
           <figcaption>The same wall in a Revit 3D section box.</figcaption>
         </figure>
       </div>
       <figure>
-        <img src="img/bimvc-mep.webp?v=072b1b80" width="1674" height="862" loading="lazy" alt="An MEP model in the viewer: 86 added, 85 removed, 29 edited or moved, 2,482 unchanged">
+        <a class="zoom" href="img/bimvc-mep.webp?v=072b1b80"><img src="img/bimvc-mep.webp?v=072b1b80" width="1674" height="862" loading="lazy" alt="An MEP model in the viewer: 86 added, 85 removed, 29 edited or moved, 2,482 unchanged"></a>
         <figcaption>The same viewer on an MEP model.</figcaption>
       </figure>
     </div>
@@ -206,7 +207,7 @@
     <div class="wrap">
       <h2>Guards</h2>
       <figure style="margin-top:0">
-        <img src="img/bimvc-guards.webp?v=054e2fa2" width="1544" height="701" loading="lazy" alt="The save-first message and the six restore steps">
+        <a class="zoom" href="img/bimvc-guards.webp?v=054e2fa2"><img src="img/bimvc-guards.webp?v=054e2fa2" width="1544" height="701" loading="lazy" alt="The save-first message and the six restore steps"></a>
         <figcaption>The two messages a user sees before a version is stored and before a restore.</figcaption>
       </figure>
       <ul class="points narrow">
@@ -222,13 +223,13 @@
     <div class="wrap">
       <h2>How it is built</h2>
       <figure style="margin-top:0">
-        <img src="img/bimvc-architecture.webp?v=5659505e" width="1800" height="1040" loading="lazy" alt="Architecture: Revit, the add-in, the shared contracts, file storage, the background agent and the tests">
+        <a class="zoom" href="img/bimvc-architecture.webp?v=8024f354"><picture><source media="(max-width: 600px)" srcset="img/bimvc-architecture-mobile.webp?v=16e03f0b"><img src="img/bimvc-architecture.webp?v=8024f354" width="1800" height="1040" loading="lazy" alt="Architecture: Revit, the add-in, the shared contracts, file storage, the background agent and the tests"></picture></a>
         <figcaption>Five projects. The add-in talks to Revit; the background agent works outside it; both share contracts and file storage.</figcaption>
       </figure>
       <div class="narrow">
         <div class="table-scroll">
           <table class="stack">
-            <thead><tr><th>Project</th><th>Role</th></tr></thead>
+            <thead><tr><th scope="col">Project</th><th scope="col">Role</th></tr></thead>
             <tbody>
               <tr><td data-label="Project"><code>BimGit.RevitAddin</code></td><td data-label="Role">Ribbon, Revit events, WPF windows, restore and the 3D viewer host</td></tr>
               <tr><td data-label="Project"><code>BimGit.Shared</code></td><td data-label="Role">Contracts: models, enums, the comparison rules and version names</td></tr>
@@ -242,7 +243,7 @@
           <li><b>No database.</b> Everything is stored in a <code>_BIMChangeTracker</code> folder next to the project: JSON for metadata, JSONL for streamed records, RVT for backups and GLB for the 3D cache. Writes are atomic and use file locks.</li>
           <li><b>The RVT file is what a restore uses.</b> The JSON records are the evidence for the comparison, and the GLB files are only for display.</li>
           <li><b>Revit work stays on Revit's thread.</b> The WPF windows reach the Revit API through one <code>ExternalEvent</code> service.</li>
-          <li><b>The background agent</b> runs one instance per project. It watches for jobs and also polls every 5 seconds, up to 25 files per cycle, with 3 retries and a store for failed jobs.</li>
+          <li><b>The background agent</b> runs one instance per project. It watches for new jobs and retries the ones that fail.</li>
           <li><b>The 3D viewer</b> is a local Three.js page inside WebView2. It loads the geometry in chunks and maps every object back to its Revit element.</li>
         </ul>
         <h3 style="margin-top:28px">Revit API used</h3>
@@ -278,7 +279,7 @@
         <a class="btn" href="https://youtu.be/Ogbf9FTEbPg" rel="noopener">Demo on YouTube</a>
         <a class="btn" href="/#revit">All projects</a>
       </div>
-      <p class="small" style="margin-top:14px">The GitHub page holds the documentation and screenshots. Source code is not published. The 3D viewer uses Three.js (MIT licence) and Microsoft Edge WebView2.</p>
+      <p class="small" style="margin-top:14px">The GitHub page holds the documentation and screenshots. Source code is not published. The 3D viewer uses Three.js (MIT license) and Microsoft Edge WebView2.</p>
     </div>
   </section>
 </main>

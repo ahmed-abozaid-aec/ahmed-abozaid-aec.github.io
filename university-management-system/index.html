@@ -17,8 +17,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.svg?v=7668f9b1" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=5c2f7b16">
-  <link rel="stylesheet" href="/assets/layout.css?v=7527f60f">
+  <link rel="stylesheet" href="/assets/site.css?v=f0203dac">
+  <link rel="stylesheet" href="/assets/layout.css?v=e50b7fcd">
+  <script src="/assets/video.js?v=97bdb9fe" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -45,11 +46,11 @@
         <span><b>Interface:</b> English console menus</span>
       </div>
       <figure style="margin:0">
-        <img src="img/university-management-system-demo.gif?v=46eedeab" width="960" height="576" alt="Demo: the university report shows 50 students, 35 passed, 70 % and class C; the college ranking lists Engineering A to Science E; an unassigned student with no grades is assigned to Engineering, and the report changes to 51 students, 68.63 % and class D">
+        <video class="clip" controls muted loop playsinline preload="none" width="960" height="576" poster="img/university-management-system-demo-poster.webp?v=bc9b4688" aria-label="Demo: the university report shows 50 students, 35 passed, 70 % and class C; the college ranking lists Engineering A to Science E; an unassigned student with no grades is assigned to Engineering, and the report changes to 51 students, 68.63 % and class D"><source src="img/university-management-system-demo.mp4?v=504fbc74" type="video/mp4"></video>
         <figcaption>28-second demo with invented sample data: the university report, the college ranking, then one assignment that moves the university from class C to class D.</figcaption>
       </figure>
       <div class="video" style="margin-top:18px">
-        <iframe src="https://www.youtube-nocookie.com/embed/pfasdVWcBSA?rel=0" title="University Management System walkthrough video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <a class="yt" href="https://youtu.be/pfasdVWcBSA" rel="noopener" data-yt="pfasdVWcBSA" data-title="University Management System walkthrough video"><img src="img/video-pfasdVWcBSA.webp?v=ff330419" width="1280" height="720" alt="Play the video: University Management System walkthrough video"></a>
       </div>
       <p class="small" style="margin-top:10px">3-minute silent walkthrough with on-screen notes: menus, input checks, reports and ranking, mark scaling and a safe delete. <a href="https://youtu.be/pfasdVWcBSA" rel="noopener">Open on YouTube</a>.</p>
       <ul class="toc" aria-label="On this page">
@@ -89,7 +90,7 @@
           <p class="muted">The main menu has 11 options and Exit; eight of them open a sub-menu, 37 actions in all.</p>
         </div>
         <figure style="margin-top:0">
-          <img src="img/university-management-system-hierarchy.png?v=45df19d6" width="1010" height="652" alt="Two console lists: the colleges, five assigned to the university and the College of Law unassigned, and the departments with their college, one of them unassigned">
+          <a class="zoom" href="img/university-management-system-hierarchy.png?v=45df19d6"><img src="img/university-management-system-hierarchy.png?v=45df19d6" width="1010" height="652" alt="Two console lists: the colleges, five assigned to the university and the College of Law unassigned, and the departments with their college, one of them unassigned"></a>
           <figcaption>Colleges and departments. Unassigned items are listed as such.</figcaption>
         </figure>
       </div>
@@ -101,7 +102,7 @@
       <h2>The rules</h2>
       <div class="table-scroll">
         <table class="stack">
-          <thead><tr><th>What</th><th>Rule</th></tr></thead>
+          <thead><tr><th scope="col">What</th><th scope="col">Rule</th></tr></thead>
           <tbody>
             <tr><td data-label="What">Grade percentage</td><td data-label="Rule">Mark ÷ subject maximum × 100, kept between 0 and 100</td></tr>
             <tr><td data-label="What">Student average</td><td data-label="Rule">Plain average of the student's grade percentages</td></tr>
@@ -130,7 +131,7 @@
       <p class="muted narrow">Seed Demo Data builds "KAITECH University", an invented sample: five colleges with two departments each, two subjects and five students per department. That is 50 students and 100 grades, plus one unassigned college, department, student and subject. The marks are set so that each class appears once.</p>
       <div class="table-scroll">
         <table class="stack">
-          <thead><tr><th>College</th><th>Students</th><th>Passed</th><th>Success</th><th>Class</th></tr></thead>
+          <thead><tr><th scope="col">College</th><th scope="col">Students</th><th scope="col">Passed</th><th scope="col">Success</th><th scope="col">Class</th></tr></thead>
           <tbody>
             <tr><td data-label="College">Engineering</td><td data-label="Students">10</td><td data-label="Passed">10</td><td data-label="Success">100 %</td><td data-label="Class">A</td></tr>
             <tr><td data-label="College">Medicine</td><td data-label="Students">10</td><td data-label="Passed">8</td><td data-label="Success">80 %</td><td data-label="Class">B</td></tr>
@@ -143,12 +144,12 @@
         </table>
       </div>
       <figure>
-        <img src="img/university-management-system-reports.png?v=f59477ac" width="1010" height="748" loading="lazy" alt="Top: University Details with its report, 50 students, 35 passed, 15 failed, 70 % and class C. Bottom: the college ranking table from Engineering, 100 % A, to Law, 0 % E">
+        <a class="zoom" href="img/university-management-system-reports.png?v=f59477ac"><img src="img/university-management-system-reports.png?v=f59477ac" width="1010" height="748" loading="lazy" alt="Top: University Details with its report, 50 students, 35 passed, 15 failed, 70 % and class C. Bottom: the college ranking table from Engineering, 100 % A, to Law, 0 % E"></a>
         <figcaption>Top: the university and its report. Bottom: the colleges ranked.</figcaption>
       </figure>
       <p class="callout narrow">Assign the unassigned demo student, who has no grades, to Engineering Department 1. The university now has 51 students, still 35 passed, and drops to <b>68.63 %, class D</b>. Engineering goes to 10 of 11, 90.91 %, and stays A.</p>
       <figure class="narrow">
-        <img src="img/university-management-system-student.png?v=64a28660" width="1010" height="362" loading="lazy" alt="Student Details for ENG Student 01: two grades, 88 of 100 and 82 of 100, average 85 % and Passed">
+        <a class="zoom" href="img/university-management-system-student.png?v=64a28660"><img src="img/university-management-system-student.png?v=64a28660" width="1010" height="362" loading="lazy" alt="Student Details for ENG Student 01: two grades, 88 of 100 and 82 of 100, average 85 % and Passed"></a>
         <figcaption>One student in detail: two grades, average 85 %, Passed.</figcaption>
       </figure>
     </div>
@@ -159,7 +160,7 @@
       <h2>Input checks and guards</h2>
       <div class="table-scroll">
         <table class="stack">
-          <thead><tr><th>Case</th><th>What the user sees</th></tr></thead>
+          <thead><tr><th scope="col">Case</th><th scope="col">What the user sees</th></tr></thead>
           <tbody>
             <tr><td data-label="Case">Menu choice or number out of range</td><td data-label="What the user sees"><code>Enter a number between 0 and 11.</code> and the prompt again</td></tr>
             <tr><td data-label="Case">Required text left empty</td><td data-label="What the user sees"><code>Name is required.</code> and the prompt again</td></tr>
@@ -176,11 +177,11 @@
       </div>
       <p class="muted narrow" style="margin-top:18px">When editing, Enter keeps the current value, shown in brackets. Every list is numbered and starts with <code>0. Cancel</code>, and every Yes/No question shows its default.</p>
       <figure>
-        <img src="img/university-management-system-validation.png?v=072acb43" width="1010" height="926" loading="lazy" alt="Three console panels: an empty college name asked again and the code eng refused as a duplicate; age 0 asked again and a used student code refused; a mark of 150 asked again, then 95 saved">
+        <a class="zoom" href="img/university-management-system-validation.png?v=072acb43"><img src="img/university-management-system-validation.png?v=072acb43" width="1010" height="926" loading="lazy" alt="Three console panels: an empty college name asked again and the code eng refused as a duplicate; age 0 asked again and a used student code refused; a mark of 150 asked again, then 95 saved"></a>
         <figcaption>An empty name, a duplicate code, age 0 and a mark of 150.</figcaption>
       </figure>
       <figure>
-        <img src="img/university-management-system-guard-and-assign.png?v=80602520" width="1010" height="732" loading="lazy" alt="Top: deleting a college that has departments, answered No, ends with an error and nothing is deleted. Bottom: after assigning a student with no grades the university report shows 51 students, 68.63 % and class D">
+        <a class="zoom" href="img/university-management-system-guard-and-assign.png?v=80602520"><img src="img/university-management-system-guard-and-assign.png?v=80602520" width="1010" height="732" loading="lazy" alt="Top: deleting a college that has departments, answered No, ends with an error and nothing is deleted. Bottom: after assigning a student with no grades the university report shows 51 students, 68.63 % and class D"></a>
         <figcaption>Top: a guarded delete, answered No. Bottom: the report after assigning a student with no grades.</figcaption>
       </figure>
     </div>
@@ -204,7 +205,7 @@
     <div class="wrap narrow">
       <h2>How it is built</h2>
       <figure>
-        <img src="img/university-management-system-diagram.webp?v=ec43a56a" width="1600" height="564" loading="lazy" alt="Architecture: ConsoleMenu with 11 main options and 37 sub-menu actions calls the services (create, update, delete, assign, evaluation and classification), which call DataStorageService, which saves and repairs ums-data.json. Below: the data hierarchy and the pass and class rules">
+        <a class="zoom" href="img/university-management-system-diagram.webp?v=ec43a56a"><picture><source media="(max-width: 600px)" srcset="img/university-management-system-diagram-mobile.webp?v=4d9e7584"><img src="img/university-management-system-diagram.webp?v=ec43a56a" width="1600" height="564" loading="lazy" alt="Architecture: ConsoleMenu with 11 main options and 37 sub-menu actions calls the services (create, update, delete, assign, evaluation and classification), which call DataStorageService, which saves and repairs ums-data.json. Below: the data hierarchy and the pass and class rules"></picture></a>
         <figcaption>From the menu to the JSON file, with the data and rules underneath.</figcaption>
       </figure>
       <ul class="points">

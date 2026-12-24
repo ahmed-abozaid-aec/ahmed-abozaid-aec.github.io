@@ -17,8 +17,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.svg?v=7668f9b1" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=5c2f7b16">
-  <link rel="stylesheet" href="/assets/layout.css?v=7527f60f">
+  <link rel="stylesheet" href="/assets/site.css?v=f0203dac">
+  <link rel="stylesheet" href="/assets/layout.css?v=e50b7fcd">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -41,7 +41,7 @@
       <div class="facts"><span><b>Role:</b> individual project</span><span><b>Context:</b> ITI Gen AI and Prompt Engineering course, Day 3 lab: "Build your own AI assistant"</span><span><b>Stack:</b> Python, Streamlit, OpenRouter API, tiktoken</span><span><b>Date:</b> April 2026</span></div>
 
       <figure style="margin:0">
-        <img src="img/safety-tot-question.webp?v=75a7f1da" width="1280" height="1024" alt="Construction Safety Advisor in a dark theme: a Tree of Thoughts question about a 15-foot excavation next to an occupied building, and the start of the answer">
+        <a class="zoom" href="img/safety-tot-question.webp?v=75a7f1da"><img src="img/safety-tot-question.webp?v=75a7f1da" width="1280" height="1024" alt="Construction Safety Advisor in a dark theme: a Tree of Thoughts question about a 15-foot excavation next to an occupied building, and the start of the answer"></a>
         <figcaption>A Tree of Thoughts question about a 15-foot excavation next to an occupied building.</figcaption>
       </figure>
 
@@ -69,7 +69,7 @@
           </ul>
         </div>
         <figure style="margin-top:0">
-          <img src="img/safety-tot-branches.png?v=eb7bb204" width="1280" height="1024" loading="lazy" alt="The answer shows Branch 1, a shoring system with utility mapping, and Branch 2, a trench box with a retaining wall, each with its approach and an evaluation of safety, cost and compliance with OSHA references">
+          <a class="zoom" href="img/safety-tot-branches.png?v=eb7bb204"><img src="img/safety-tot-branches.png?v=eb7bb204" width="1280" height="1024" loading="lazy" alt="The answer shows Branch 1, a shoring system with utility mapping, and Branch 2, a trench box with a retaining wall, each with its approach and an evaluation of safety, cost and compliance with OSHA references"></a>
           <figcaption>Two of the three options, each with its own evaluation. Temperature 0.00, 1,110 tokens.</figcaption>
         </figure>
       </div>
@@ -79,7 +79,7 @@
   <section id="built">
     <div class="wrap narrow">
       <h2>How it is built</h2>
-      <figure><picture><source media="(max-width: 600px)" srcset="img/safety-advisor-diagram-mobile.webp?v=4480f1ef"><img src="img/safety-advisor-diagram.webp?v=6eee584d" width="1600" height="566" loading="lazy" alt="Flow of the Safety Advisor: sidebar settings and preset prompts, the SafetyBot system prompt, the OpenRouter call with streaming, then history, token count and export"></picture><figcaption>How a question becomes an answer.</figcaption></figure>
+      <figure><a class="zoom" href="img/safety-advisor-diagram.webp?v=6eee584d"><picture><source media="(max-width: 600px)" srcset="img/safety-advisor-diagram-mobile.webp?v=4480f1ef"><img src="img/safety-advisor-diagram.webp?v=6eee584d" width="1600" height="566" loading="lazy" alt="Flow of the Safety Advisor: sidebar settings and preset prompts, the SafetyBot system prompt, the OpenRouter call with streaming, then history, token count and export"></picture></a><figcaption>How a question becomes an answer.</figcaption></figure>
       <ul class="points">
         <li>One Streamlit file. The API key is typed in the sidebar or read from a local settings file.</li>
         <li>OpenRouter gives access to several models through one address, so the model can be changed from a list.</li>

@@ -17,8 +17,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.svg?v=7668f9b1" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=5c2f7b16">
-  <link rel="stylesheet" href="/assets/layout.css?v=7527f60f">
+  <link rel="stylesheet" href="/assets/site.css?v=f0203dac">
+  <link rel="stylesheet" href="/assets/layout.css?v=e50b7fcd">
+  <script src="/assets/video.js?v=97bdb9fe" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -41,7 +42,7 @@
       <div class="facts"><span><b>Role:</b> individual coursework</span><span><b>Context:</b> ITI BIM Automation Developer program, BIM III (APIs) · Revit API, 3 days</span><span><b>Stack:</b> C#, Revit API, TaskDialog, CSV</span><span><b>Repo:</b> <a href="https://github.com/ahmed-abozaid-aec/revit-api-fundamentals" rel="noopener">revit-api-fundamentals</a> (documentation, no source code)</span></div>
 
       <div class="video">
-        <iframe src="https://www.youtube-nocookie.com/embed/3PRJaifq7bA?rel=0" title="Revit API exercises: all 17 exercises run live in Revit 2024" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <a class="yt" href="https://youtu.be/3PRJaifq7bA" rel="noopener" data-yt="3PRJaifq7bA" data-title="Revit API exercises: all 17 exercises run live in Revit 2024"><img src="img/video-3PRJaifq7bA.webp?v=30e2cb9d" width="1280" height="720" alt="Play the video: Revit API exercises: all 17 exercises run live in Revit 2024"></a>
       </div>
       <p class="small" style="margin-top:10px">2:49 silent walkthrough of all 17 exercises with on-screen notes, recorded in Revit 2024. <a href="https://youtu.be/3PRJaifq7bA" rel="noopener">Open on YouTube</a>.</p>
 
@@ -53,7 +54,7 @@
       <h2>What the course covered</h2>
       <p>Each day builds on the one before. Day 1 reads and counts what is in the model. Day 2 reads parameters, converts units, exports to CSV and starts changing data inside transactions. Day 3 adds user selection, element creation and a combined quality check.</p>
       <div class="table-scroll"><table class="stack">
-        <thead><tr><th>Day</th><th>Theme</th><th>Exercises</th><th>Changes the model?</th></tr></thead>
+        <thead><tr><th scope="col">Day</th><th scope="col">Theme</th><th scope="col">Exercises</th><th scope="col">Changes the model?</th></tr></thead>
         <tbody>
           <tr><td data-label="Day" style="white-space:nowrap">Day 1</td><td data-label="Theme">Read and summarize the model</td><td data-label="Exercises">6</td><td data-label="Changes the model?">No, read only</td></tr>
           <tr><td data-label="Day" style="white-space:nowrap">Day 2</td><td data-label="Theme">Filter, report and update parameters</td><td data-label="Exercises">6</td><td data-label="Changes the model?">2 of 6 write parameters (Comments Stamper, Mark Fixer)</td></tr>
@@ -81,10 +82,10 @@
     <div class="wrap">
       <h2>Day 2 · Filter, report and update parameters</h2>
       <div class="grid mini">
-        <article class="card"><a href="img/07-wall-height-reporter.png?v=cea9fba3"><img src="img/07-wall-height-reporter-card.webp?v=b4cbab61" width="960" height="600" loading="lazy" alt="Result dialog in Revit: wall heights in metres, top of the report"></a><div class="body"><span class="meta">D02 · E01</span><h3>Wall Height Reporter</h3><p>Up to 20 wall heights in metres, with the minimum, maximum and average of all readable unconnected heights.</p><ul class="tags"><li>Read only</li><li>Metric</li></ul></div></article>
+        <article class="card"><a href="img/07-wall-height-reporter.png?v=cea9fba3"><img src="img/07-wall-height-reporter-card.webp?v=b4cbab61" width="960" height="600" loading="lazy" alt="Result dialog in Revit: wall heights in meters, top of the report"></a><div class="body"><span class="meta">D02 · E01</span><h3>Wall Height Reporter</h3><p>Up to 20 wall heights in meters, with the minimum, maximum and average of all readable unconnected heights.</p><ul class="tags"><li>Read only</li><li>Metric</li></ul></div></article>
         <article class="card"><a href="img/08-thick-walls-filter.png?v=455c11c6"><img src="img/08-thick-walls-filter-card.webp?v=3d01f708" width="960" height="600" loading="lazy" alt="Result dialog in Revit: 375 walls thicker than 200 mm, top of the list"></a><div class="body"><span class="meta">D02 · E02</span><h3>Thick Walls Filter</h3><p>Walls whose type width is over 200 mm: ID, type and width, up to 30 rows, with the full count.</p><ul class="tags"><li>Read only</li><li>Type parameters</li></ul></div></article>
         <article class="card"><a href="img/09-comments-stamper.png?v=c2cc92a0"><img src="img/09-comments-stamper-card.png?v=a71eadba" width="960" height="600" loading="lazy" alt="Result dialog in Revit: 1160 walls checked, 1152 stamped, 8 skipped because they already had a comment"></a><div class="body"><span class="meta">D02 · E03</span><h3>Comments Stamper</h3><p>Fills blank wall Comments with a dated review stamp in one transaction. Existing Comments are kept; read-only ones are skipped and counted.</p><ul class="tags"><li>Writes Comments</li><li>Transaction</li></ul></div></article>
-        <article class="card"><a href="img/10-level-summary.png?v=3237a4ce"><img src="img/10-level-summary-card.webp?v=7770b695" width="960" height="600" loading="lazy" alt="Result dialog in Revit: walls per level with their average length"></a><div class="body"><span class="meta">D02 · E04</span><h3>Level Summary</h3><p>Groups walls by base level: count and average length in metres per level, sorted by name.</p><ul class="tags"><li>Read only</li><li>Grouping</li></ul></div></article>
+        <article class="card"><a href="img/10-level-summary.png?v=3237a4ce"><img src="img/10-level-summary-card.webp?v=7770b695" width="960" height="600" loading="lazy" alt="Result dialog in Revit: walls per level with their average length"></a><div class="body"><span class="meta">D02 · E04</span><h3>Level Summary</h3><p>Groups walls by base level: count and average length in meters per level, sorted by name.</p><ul class="tags"><li>Read only</li><li>Grouping</li></ul></div></article>
         <article class="card"><a href="img/11-wall-data-export.png?v=d0adfc1d"><img src="img/11-wall-data-export-card.png?v=88dc169e" width="960" height="600" loading="lazy" alt="Result dialog in Revit: 1160 wall rows written to a CSV file"></a><div class="body"><span class="meta">D02 · E05</span><h3>Wall Data Export</h3><p>Writes a CSV of every wall: ID, type, length, width, area, height, level, Mark and Comments, in metric units.</p><ul class="tags"><li>Read only</li><li>CSV</li></ul></div></article>
         <article class="card"><a href="img/12-mark-fixer.png?v=c0ed7d61"><img src="img/12-mark-fixer-card.png?v=e2ceb9e5" width="960" height="600" loading="lazy" alt="Result dialog in Revit: 1160 walls checked, 1152 missing marks found and fixed"></a><div class="body"><span class="meta">D02 · E06</span><h3>Mark Fixer</h3><p>Numbers walls with a blank Mark, continuing after the highest existing number, ordered by level and ID, and logs every change to CSV.</p><ul class="tags"><li>Writes Mark</li><li>CSV log</li></ul></div></article>
       </div>

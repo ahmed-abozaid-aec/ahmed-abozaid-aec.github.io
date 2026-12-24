@@ -17,8 +17,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.svg?v=7668f9b1" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=5c2f7b16">
-  <link rel="stylesheet" href="/assets/layout.css?v=7527f60f">
+  <link rel="stylesheet" href="/assets/site.css?v=f0203dac">
+  <link rel="stylesheet" href="/assets/layout.css?v=e50b7fcd">
+  <script src="/assets/video.js?v=97bdb9fe" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,14 +38,14 @@
       <p class="crumbs"><a href="/#wpf">Projects</a> / Contact Manager</p>
       <p class="kicker">WPF desktop app · Case study</p>
       <h1>Contact Manager</h1>
-      <p class="lead">A desktop app for managing contacts: a searchable list beside an add and edit form, with field validation and a local JSON file that a failed save cannot damage. Built to practise a clean MVVM structure, then taken further with tests.</p>
+      <p class="lead">A desktop app for managing contacts: a searchable list beside an add and edit form, with field validation and a local JSON file that a failed save cannot damage. Built to practice a clean MVVM structure, then taken further with tests.</p>
       <div class="facts">
         <span><b>Role:</b> individual project</span>
         <span><b>Context:</b> KAITECH BIM Application Development, WPF assignment A08</span>
         <span><b>Stack:</b> C#, .NET Framework 4.8, WPF/MVVM, Material Design in XAML, Newtonsoft.Json, MSTest</span>
       </div>
       <figure style="margin:0">
-        <img src="img/contact-manager-demo.gif?v=995ccbe2" width="960" height="609" alt="Demo: a contact is typed and added, another is selected, its phone edited and updated, the new contact is deleted after a confirmation, a one-letter name shows a validation message, Clear empties the form, then a search for cairo">
+        <video class="clip" controls muted loop playsinline preload="none" width="960" height="610" poster="img/contact-manager-demo-poster.webp?v=c6c80711" aria-label="Demo: a contact is typed and added, another is selected, its phone edited and updated, the new contact is deleted after a confirmation, a one-letter name shows a validation message, Clear empties the form, then a search for cairo"><source src="img/contact-manager-demo.mp4?v=8a593398" type="video/mp4"></video>
         <figcaption>26-second demo with invented sample data: add, edit a copy, update, delete, validation, clear and search.</figcaption>
       </figure>
       <ul class="toc" aria-label="On this page">
@@ -83,7 +84,7 @@
       <h2>Walkthrough</h2>
       <figure style="margin:0">
         <div class="video">
-          <iframe src="https://www.youtube-nocookie.com/embed/Wd2A4E68C3Q?rel=0" title="Contact Manager walkthrough" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <a class="yt" href="https://youtu.be/Wd2A4E68C3Q" rel="noopener" data-yt="Wd2A4E68C3Q" data-title="Contact Manager walkthrough"><img src="img/video-Wd2A4E68C3Q.webp?v=d48498f6" width="1280" height="720" alt="Play the video: Contact Manager walkthrough"></a>
         </div>
         <figcaption>105 seconds, recorded on 16 December 2026 from the current build with sample data: add, edit, the question before unsaved changes are lost, delete, validation, a duplicate email, search and a locked file. No sound; the captions say what happens. <a href="https://youtu.be/Wd2A4E68C3Q">Watch it on YouTube</a> (4K).</figcaption>
       </figure>
@@ -116,7 +117,7 @@
           </ul>
         </div>
         <figure style="margin-top:0">
-          <img src="img/contact-manager-window.png?v=3a8002e3" width="1426" height="853" alt="The Contact Manager window: a grid of six sample contacts on the left and the empty form with Add, Update, Delete and Clear on the right">
+          <a class="zoom" href="img/contact-manager-window.png?v=3a8002e3"><img src="img/contact-manager-window.png?v=3a8002e3" width="1426" height="853" alt="The Contact Manager window: a grid of six sample contacts on the left and the empty form with Add, Update, Delete and Clear on the right"></a>
           <figcaption>The list on the left, the form on the right, with six invented contacts.</figcaption>
         </figure>
       </div>
@@ -137,7 +138,7 @@
       <h2>Edit a copy, not the row</h2>
       <p class="muted narrow">Selecting a row puts a copy of the contact in the form, so a half-finished edit never shows in the list. Update writes the copy back to the contact with the same ID, saves the file and clears the form.</p>
       <figure>
-        <img src="img/contact-manager-edit-copy.webp?v=ccd073b5" width="1476" height="970" loading="lazy" alt="Top: the phone is changed to 0100 000 0099 in the form while the row in the list still shows 0100 000 0012. Bottom: after Update the row shows 0100 000 0099 and the form is empty">
+        <a class="zoom" href="img/contact-manager-edit-copy.webp?v=ccd073b5"><img src="img/contact-manager-edit-copy.webp?v=ccd073b5" width="1476" height="970" loading="lazy" alt="Top: the phone is changed to 0100 000 0099 in the form while the row in the list still shows 0100 000 0012. Bottom: after Update the row shows 0100 000 0099 and the form is empty"></a>
         <figcaption>Top: the phone is changed in the form, the list still shows the old number. Bottom: after Update.</figcaption>
       </figure>
     </div>
@@ -148,7 +149,7 @@
       <h2>Validation</h2>
       <div class="table-scroll">
         <table class="stack">
-          <thead><tr><th>Field</th><th>Rule</th><th>Message on screen</th></tr></thead>
+          <thead><tr><th scope="col">Field</th><th scope="col">Rule</th><th scope="col">Message on screen</th></tr></thead>
           <tbody>
             <tr><td data-label="Field">Name</td><td data-label="Rule">Required, at least 2 characters after trimming</td><td data-label="Message on screen">Name is required · Name must be at least 2 characters</td></tr>
             <tr><td data-label="Field">Email</td><td data-label="Rule">Required, text@text.text with no spaces</td><td data-label="Message on screen">Email is required · Email format is not valid</td></tr>
@@ -159,7 +160,7 @@
       </div>
       <p class="muted narrow" style="margin-top:18px">The messages stay hidden on a fresh or cleared form. They appear as soon as the user types, or presses Add or Update. Add and Update check the whole form first and change nothing if a field is wrong.</p>
       <figure class="narrow">
-        <img src="img/contact-manager-validation.png?v=014c8c94" width="798" height="615" loading="lazy" alt="Left: Add on an empty form shows three required-field messages in red. Right: a one-letter name, a bad email and a short phone show three format messages">
+        <a class="zoom" href="img/contact-manager-validation.png?v=014c8c94"><img src="img/contact-manager-validation.png?v=014c8c94" width="798" height="615" loading="lazy" alt="Left: Add on an empty form shows three required-field messages in red. Right: a one-letter name, a bad email and a short phone show three format messages"></a>
         <figcaption>Left: Add on an empty form. Right: wrong values while typing.</figcaption>
       </figure>
     </div>
@@ -170,16 +171,16 @@
       <h2>Questions before a change</h2>
       <p class="muted narrow">Delete asks first, with the contact's name; Cancel keeps everything. An email or phone that is already in the list also makes the app ask, because it may be the same person. Update asks only about a value that changed. Picking another row while the form holds unsaved changes asks "Discard your changes?", and Cancel keeps the form and the row; closing the window asks too. Clear fields and Esc drop changes on purpose. A row with unsaved changes also stays in the list while a search would hide it, until it is saved or cleared.</p>
       <figure>
-        <img src="img/contact-manager-delete-question.png?v=a590219a" width="1428" height="562" loading="lazy" alt="The question Delete Tarek Mansour? over the list, with Cancel and a red Delete contact button">
+        <a class="zoom" href="img/contact-manager-delete-question.png?v=a590219a"><img src="img/contact-manager-delete-question.png?v=a590219a" width="1428" height="562" loading="lazy" alt="The question Delete Tarek Mansour? over the list, with Cancel and a red Delete contact button"></a>
         <figcaption>Delete asks first. The confirm button is red.</figcaption>
       </figure>
       <div class="split">
         <figure>
-          <img src="img/contact-manager-duplicate-and-locked.png?v=d133b82c" width="922" height="332" loading="lazy" alt="Left: the question Omar Nabil has the same email, with Cancel and Add anyway. Right: the red message Not saved above the buttons while the file is locked">
+          <a class="zoom" href="img/contact-manager-duplicate-and-locked.png?v=d133b82c"><img src="img/contact-manager-duplicate-and-locked.png?v=d133b82c" width="922" height="332" loading="lazy" alt="Left: the question Omar Nabil has the same email, with Cancel and Add anyway. Right: the red message Not saved above the buttons while the file is locked"></a>
           <figcaption>Left: the same email as another contact. Right: the file is locked, so nothing is saved and nothing is lost.</figcaption>
         </figure>
         <figure>
-          <img src="img/contact-manager-search.png?v=f2067ac8" width="1020" height="792" loading="lazy" alt="Search cairo: three of six contacts shown, and the count line says 3 shown">
+          <a class="zoom" href="img/contact-manager-search.png?v=f2067ac8"><img src="img/contact-manager-search.png?v=f2067ac8" width="1020" height="792" loading="lazy" alt="Search cairo: three of six contacts shown, and the count line says 3 shown"></a>
           <figcaption>Search filters as you type; the count says how many are shown.</figcaption>
         </figure>
       </div>
@@ -207,7 +208,7 @@
         <li>A file from the older version, kept beside the program, is copied to the new place once.</li>
       </ul>
       <figure>
-        <img src="img/contact-manager-damaged-file.png?v=511e4e2f" width="1428" height="332" loading="lazy" alt="A red warning above the empty list: the contacts file could not be read and the damaged file was kept as a dated copy">
+        <a class="zoom" href="img/contact-manager-damaged-file.png?v=511e4e2f"><img src="img/contact-manager-damaged-file.png?v=511e4e2f" width="1428" height="332" loading="lazy" alt="A red warning above the empty list: the contacts file could not be read and the damaged file was kept as a dated copy"></a>
         <figcaption>A damaged file: a warning, an empty list, and the old file kept.</figcaption>
       </figure>
     </div>
@@ -217,7 +218,7 @@
     <div class="wrap narrow">
       <h2>How it is built</h2>
       <figure style="margin:0 0 28px">
-        <img src="img/contact-manager-diagram.webp?v=ddc1a969" width="1600" height="618" loading="lazy" style="width:100%;height:auto;border-radius:10px" alt="Architecture diagram: the window with its search box, MainViewModel with ContactRules, the repository that saves through a temporary file, and contacts.json in the user's AppData folder; 74 MSTest cases and 25 checks in the real app">
+        <a class="zoom" href="img/contact-manager-diagram.webp?v=ddc1a969"><picture><source media="(max-width: 600px)" srcset="img/contact-manager-diagram-mobile.webp?v=e25e4d2a"><img src="img/contact-manager-diagram.webp?v=ddc1a969" width="1600" height="618" loading="lazy" style="width:100%;height:auto;border-radius:10px" alt="Architecture diagram: the window with its search box, MainViewModel with ContactRules, the repository that saves through a temporary file, and contacts.json in the user's AppData folder; 74 MSTest cases and 25 checks in the real app"></picture></a>
         <figcaption>The parts of the app and how data moves between them.</figcaption>
       </figure>
       <ul class="points">

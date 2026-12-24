@@ -17,8 +17,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.svg?v=7668f9b1" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=5c2f7b16">
-  <link rel="stylesheet" href="/assets/layout.css?v=7527f60f">
+  <link rel="stylesheet" href="/assets/site.css?v=f0203dac">
+  <link rel="stylesheet" href="/assets/layout.css?v=e50b7fcd">
+  <script src="/assets/video.js?v=97bdb9fe" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,11 +38,11 @@
       <p class="crumbs"><a href="/#revit">Revit API add-ins</a> / Levels Creator</p>
       <p class="kicker">Revit add-in · Case study</p>
       <h1>Levels Creator</h1>
-      <p class="lead">One command creates 100 Levels, 0 to 297 m every 3 m, each with its Floor Plan and a numbered Sheet with the plan in the centre of the title block. It checks for duplicates before changing anything, and the whole run is one Undo step.</p>
+      <p class="lead">One command creates 100 Levels, 0 to 297 m every 3 m, each with its Floor Plan and a numbered Sheet with the plan in the center of the title block. It checks for duplicates before changing anything, and the whole run is one Undo step.</p>
       <div class="facts"><span><b>Role:</b> individual project</span><span><b>Context:</b> KAITECH BIM Application Development, Assignment 9</span><span><b>Stack:</b> C#, Revit API (Revit 2024), TaskDialog</span><span><b>Run time:</b> about 12 s for 100 Levels</span></div>
 
       <div class="video">
-        <iframe src="https://www.youtube-nocookie.com/embed/4YPIcsDxfbY?rel=0" title="Levels Creator demo video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <a class="yt" href="https://youtu.be/4YPIcsDxfbY" rel="noopener" data-yt="4YPIcsDxfbY" data-title="Levels Creator demo video"><img src="img/video-4YPIcsDxfbY.webp?v=e2a889e8" width="1280" height="720" alt="Play the video: Levels Creator demo video"></a>
       </div>
       <p class="small" style="margin-top:10px">2:54 silent walkthrough with on-screen notes, recorded in Revit 2024. <a href="https://youtu.be/4YPIcsDxfbY" rel="noopener">Open on YouTube</a>.</p>
 
@@ -61,7 +62,7 @@
       <ul class="points">
         <li>Creates <b>100 Levels from 0 to 297 m, 3 m apart</b>.</li>
         <li>Creates <b>one Floor Plan per Level</b>, with the same name as the Level.</li>
-        <li>Creates <b>one Sheet per Floor Plan</b>, numbered <code>LVL-1</code> to <code>LVL-100</code>, and places the plan in the centre of the title block.</li>
+        <li>Creates <b>one Sheet per Floor Plan</b>, numbered <code>LVL-1</code> to <code>LVL-100</code>, and places the plan in the center of the title block.</li>
         <li>Checks for existing Levels and Floor Plans with the same names <b>before changing anything</b>, and asks to continue with the missing items or stop.</li>
         <li>Runs as <b>one Undo step</b>. Any error rolls the whole run back.</li>
         <li>Ends with a summary of what was created, skipped and placed.</li>
@@ -86,7 +87,7 @@
       <h2>Names and numbers</h2>
       <p class="muted narrow">Every name carries the height, so the Project Browser reads in order.</p>
       <div class="table-scroll"><table class="stack">
-        <thead><tr><th>Item</th><th>Pattern</th><th>Example (Level 50)</th></tr></thead>
+        <thead><tr><th scope="col">Item</th><th scope="col">Pattern</th><th scope="col">Example (Level 50)</th></tr></thead>
         <tbody>
           <tr><td data-label="Item">Level</td><td data-label="Pattern"><code>Level {n} – Elev {e} m</code></td><td data-label="Example (Level 50)"><code>Level 50 – Elev 147 m</code></td></tr>
           <tr><td data-label="Item">Floor Plan</td><td data-label="Pattern">Same as the Level</td><td data-label="Example (Level 50)"><code>Level 50 – Elev 147 m</code></td></tr>
@@ -94,10 +95,10 @@
           <tr><td data-label="Item">Sheet name</td><td data-label="Pattern"><code>Sheet - {Level name}</code></td><td data-label="Example (Level 50)"><code>Sheet - Level 50 – Elev 147 m</code></td></tr>
         </tbody>
       </table></div>
-      <p class="small">First <code>Level 1 – Elev 0 m</code>, last <code>Level 100 – Elev 297 m</code>. Whole metres print without decimals.</p>
+      <p class="small">First <code>Level 1 – Elev 0 m</code>, last <code>Level 100 – Elev 297 m</code>. Whole meters print without decimals.</p>
       <figure><a href="img/levels-names.webp?v=7f17434d"><picture><source media="(max-width: 600px)" srcset="img/levels-names-mobile.webp?v=58d2d962"><img src="img/levels-names.webp?v=7f17434d" width="1664" height="890" loading="lazy" alt="South elevation with Level 100 – Elev 297 m, Level 99 – Elev 294 m and Level 98 – Elev 291 m, next to the Project Browser listing the Floor Plans Level 1 – Elev 0 m onwards."></picture></a><figcaption>Top Levels in an elevation, and the Floor Plans in the Project Browser.</figcaption></figure>
       <div class="split">
-        <figure><a href="img/levels-sheet.webp?v=60a610ba"><picture><source media="(max-width: 600px)" srcset="img/levels-sheet-mobile.png?v=54aa36d8"><img src="img/levels-sheet.webp?v=60a610ba" width="1664" height="890" loading="lazy" alt="Sheet LVL-50 with the Level 50 floor plan placed in the centre of the title block; the Project Browser lists the Sheets LVL-40 to LVL-73."></picture></a><figcaption>Sheet <code>LVL-50</code>, plan in the centre.</figcaption></figure>
+        <figure><a href="img/levels-sheet.webp?v=60a610ba"><picture><source media="(max-width: 600px)" srcset="img/levels-sheet-mobile.png?v=54aa36d8"><img src="img/levels-sheet.webp?v=60a610ba" width="1664" height="890" loading="lazy" alt="Sheet LVL-50 with the Level 50 floor plan placed in the center of the title block; the Project Browser lists the Sheets LVL-40 to LVL-73."></picture></a><figcaption>Sheet <code>LVL-50</code>, plan in the center.</figcaption></figure>
         <figure><a href="img/levels-titleblock-crop.webp?v=4db06f8d"><img src="img/levels-titleblock-crop.webp?v=4db06f8d" width="749" height="375" loading="lazy" alt="Title block of sheet LVL-50 with the sheet name Sheet - Level 50 – Elev 147 m and the number LVL-50; in the Project Browser, LVL-50 holds Floor Plan: Level 50 – Elev 147 m."></a><figcaption>The sheet name and number in the title block.</figcaption></figure>
       </div>
     </div>
@@ -108,7 +109,7 @@
       <h2>Running it again</h2>
       <p class="muted narrow">The second run in the video deletes Levels 49 to 51 and their Sheets first, then runs the command again.</p>
       <div class="table-scroll"><table class="stack">
-        <thead><tr><th>Choice</th><th>Result</th></tr></thead>
+        <thead><tr><th scope="col">Choice</th><th scope="col">Result</th></tr></thead>
         <tbody>
           <tr><td data-label="Choice"><b>Continue creating missing items</b> (default)</td><td data-label="Result">Only the missing items are created: 3 Levels, 3 Floor Plans, 3 Sheets, 3 views placed. 97 of each are skipped</td></tr>
           <tr><td data-label="Choice"><b>Stop without creating anything</b>, or Cancel</td><td data-label="Result">One message: "Operation cancelled before any creation because duplicates were found." Nothing is created</td></tr>
@@ -130,26 +131,26 @@
       <h2>How it is built</h2>
     </div>
     <div class="wrap">
-      <figure><a href="img/levels-creator-diagram-wide.webp?v=ce0577c1"><picture><source media="(max-width: 600px)" srcset="img/levels-creator-diagram-mobile.webp?v=e7a53031"><img src="img/levels-creator-diagram-wide.webp?v=ce0577c1" width="1600" height="770" loading="lazy" alt="Flow of the Levels Creator: check names first, then 100 Levels, their Floor Plans, numbered Sheets and centred viewports, all in one Transaction inside one TransactionGroup, so one Undo removes the whole run"></picture></a><figcaption>Check names first, then Levels, Floor Plans, Sheets and viewports in one Transaction inside one TransactionGroup.</figcaption></figure>
+      <figure><a href="img/levels-creator-diagram-wide.webp?v=ce0577c1"><picture><source media="(max-width: 600px)" srcset="img/levels-creator-diagram-mobile.webp?v=e7a53031"><img src="img/levels-creator-diagram-wide.webp?v=ce0577c1" width="1600" height="770" loading="lazy" alt="Flow of the Levels Creator: check names first, then 100 Levels, their Floor Plans, numbered Sheets and centered viewports, all in one Transaction inside one TransactionGroup, so one Undo removes the whole run"></picture></a><figcaption>Check names first, then Levels, Floor Plans, Sheets and viewports in one Transaction inside one TransactionGroup.</figcaption></figure>
     </div>
     <div class="wrap narrow">
       <ul class="points">
         <li>One <code>IExternalCommand</code>, started from <b>Add-Ins › External Tools</b>. All messages are TaskDialogs; there is no form and no input.</li>
         <li><b>Duplicate check first:</b> existing Level names and non-template Floor Plan names are collected and compared exactly (case-sensitive) before the first transaction starts.</li>
         <li><b>Floor Plans</b> use the first Floor Plan view type in the project. <b>Sheets</b> use the first title block type, which is activated first if needed.</li>
-        <li><b>Centring:</b> the viewport goes to the centre of the title block's bounding box on the sheet, or the centre of the sheet outline when there is no title block.</li>
-        <li><b>Units:</b> heights are set in metres and converted to Revit's internal units.</li>
+        <li><b>Centering:</b> the viewport goes to the center of the title block's bounding box on the sheet, or the center of the sheet outline when there is no title block.</li>
+        <li><b>Units:</b> heights are set in meters and converted to Revit's internal units.</li>
         <li><b>One Undo:</b> all Levels, Floor Plans, Sheets and viewports are created inside one <code>TransactionGroup</code> that is merged with <code>Assimilate</code>, so Revit's Undo list shows a single entry.</li>
       </ul>
       <h3 style="margin-top:28px">Guards</h3>
       <div class="table-scroll"><table class="stack">
-        <thead><tr><th>Case</th><th>What happens</th></tr></thead>
+        <thead><tr><th scope="col">Case</th><th scope="col">What happens</th></tr></thead>
         <tbody>
           <tr><td data-label="Case">No project is open</td><td data-label="What happens">It stops with "No active Revit document is available."</td></tr>
           <tr><td data-label="Case">The project has no Floor Plan type</td><td data-label="What happens">It stops with a message. Nothing is created</td></tr>
           <tr><td data-label="Case">Levels or Floor Plans with the same names exist</td><td data-label="What happens">The duplicate dialog, before any change</td></tr>
           <tr><td data-label="Case">A sheet number already exists</td><td data-label="What happens">That sheet is skipped and counted. Sheet numbers are never duplicated</td></tr>
-          <tr><td data-label="Case">No title block is loaded</td><td data-label="What happens">Sheets are created without one, the plan is centred on the sheet, and the summary says so</td></tr>
+          <tr><td data-label="Case">No title block is loaded</td><td data-label="What happens">Sheets are created without one, the plan is centered on the sheet, and the summary says so</td></tr>
           <tr><td data-label="Case">Any error during the run</td><td data-label="What happens">The message is shown and the whole run is rolled back</td></tr>
         </tbody>
       </table></div>

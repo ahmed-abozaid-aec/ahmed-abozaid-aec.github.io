@@ -17,8 +17,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.svg?v=7668f9b1" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=5c2f7b16">
-  <link rel="stylesheet" href="/assets/layout.css?v=7527f60f">
+  <link rel="stylesheet" href="/assets/site.css?v=f0203dac">
+  <link rel="stylesheet" href="/assets/layout.css?v=e50b7fcd">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -53,7 +53,7 @@
   <section id="how">
     <div class="wrap narrow">
       <h2>What one run does</h2>
-      <figure><picture><source media="(max-width: 600px)" srcset="img/automation-diagram-mobile.webp?v=29ab273a"><img src="img/automation-diagram.webp?v=05c3fe6e" width="1600" height="538" loading="lazy" alt="Four steps of one run: machine logs, sensor files with a read-back check, an Excel workbook with four sheets, and JSON and PDF reports"></picture><figcaption>From the logs to the finished reports.</figcaption></figure>
+      <figure><a class="zoom" href="img/automation-diagram.webp?v=05c3fe6e"><picture><source media="(max-width: 600px)" srcset="img/automation-diagram-mobile.webp?v=29ab273a"><img src="img/automation-diagram.webp?v=05c3fe6e" width="1600" height="538" loading="lazy" alt="Four steps of one run: machine logs, sensor files with a read-back check, an Excel workbook with four sheets, and JSON and PDF reports"></picture></a><figcaption>From the logs to the finished reports.</figcaption></figure>
     </div>
   </section>
 
@@ -61,7 +61,7 @@
     <div class="wrap">
       <h2>What it produced</h2>
       <div class="split">
-        <figure style="margin-top:0"><img src="img/report-pdf-page1.webp?v=7fce7b20" width="1105" height="1430" loading="lazy" alt="Page 1 of the PDF report: raw sensor data, summary statistics, high-stress sensors, latest reading per sensor and machine operations"><figcaption>Page 1 of the PDF.</figcaption></figure>
+        <figure style="margin-top:0"><a class="zoom" href="img/report-pdf-page1.webp?v=7fce7b20"><img src="img/report-pdf-page1.webp?v=7fce7b20" width="1105" height="1430" loading="lazy" alt="Page 1 of the PDF report: raw sensor data, summary statistics, high-stress sensors, latest reading per sensor and machine operations"></a><figcaption>Page 1 of the PDF.</figcaption></figure>
         <div style="min-width:0">
           <ul class="points">
             <li><b>Machines:</b> M1, M2 and M3, with 3 starts and 2 stops.</li>
@@ -72,9 +72,9 @@
 Total STOP  operations : 2
 Unique machine IDs     : M1, M2, M3
 [verify] CSV round-trip ✓ VERIFIED  (5 rows)</pre>
-          <figure><img src="img/excel-analysis.png?v=b92161fb" width="1314" height="312" loading="lazy" alt="Analysis sheet of the workbook: the high-stress sensor S2 in red and the latest reading of each sensor in green"><figcaption>Excel, Analysis sheet.</figcaption></figure>
-          <figure><img src="img/excel-organised.png?v=8b0f2216" width="1314" height="419" loading="lazy" alt="Organised Data sheet of the workbook: the readings grouped under S1, S2 and S3"><figcaption>Excel, Organised Data sheet.</figcaption></figure>
-          <figure><img src="img/excel-statistics.png?v=b0a905b4" width="1169" height="173" loading="lazy" alt="Statistics sheet of the workbook: maximum, minimum and average temperature and maximum displacement for each sensor"><figcaption>Excel, Statistics sheet.</figcaption></figure>
+          <figure><a class="zoom" href="img/excel-analysis.png?v=b92161fb"><img src="img/excel-analysis.png?v=b92161fb" width="1314" height="312" loading="lazy" alt="Analysis sheet of the workbook: the high-stress sensor S2 in red and the latest reading of each sensor in green"></a><figcaption>Excel, Analysis sheet.</figcaption></figure>
+          <figure><a class="zoom" href="img/excel-organised.png?v=8b0f2216"><img src="img/excel-organised.png?v=8b0f2216" width="1314" height="419" loading="lazy" alt="Organised Data sheet of the workbook: the readings grouped under S1, S2 and S3"></a><figcaption>Excel, Organised Data sheet.</figcaption></figure>
+          <figure><a class="zoom" href="img/excel-statistics.png?v=b0a905b4"><img src="img/excel-statistics.png?v=b0a905b4" width="1169" height="173" loading="lazy" alt="Statistics sheet of the workbook: maximum, minimum and average temperature and maximum displacement for each sensor"></a><figcaption>Excel, Statistics sheet.</figcaption></figure>
         </div>
       </div>
     </div>
@@ -85,7 +85,7 @@ Unique machine IDs     : M1, M2, M3
       <h2>How it is built</h2>
       <ul class="points">
         <li>One file with a function for each job: process, save, check, append, report.</li>
-        <li><code>openpyxl</code> formats the workbook: headers, column widths, borders and warning colours.</li>
+        <li><code>openpyxl</code> formats the workbook: headers, column widths, borders and warning colors.</li>
         <li>ReportLab builds the PDF from tables and styled paragraphs.</li>
         <li>File errors are caught and printed, so a missing or broken CSV does not crash the run.</li>
         <li>Run folders older than seven days are removed at the start.</li>

@@ -15,7 +15,7 @@
     .mini .card h3 { font-size: 16.5px; }
     .mini .card p { font-size: 14px; }
     .subhead { margin: 40px 0 0; font-size: 18px; color: var(--muted); }
-    .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
+    .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-top: 24px; }
     .skills div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
     .skills b { display: block; margin-bottom: 8px; }
 .kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; font-size: 15px; }
@@ -60,6 +60,7 @@ figure > a { display: block; }
 @media (min-width: 601px) { .shots.two { grid-template-columns: repeat(2, 1fr); } .shots.pair { grid-template-columns: minmax(0, 437px) minmax(0, 440px); } }
 @media (max-width: 600px) { .shots.two, .shots.pair { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { section li code, section td code, p code, figcaption code { white-space: normal; overflow-wrap: anywhere; } }
+.list .points li { padding: 0; border: 0; color: var(--muted); font-size: 15.5px; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 56px; align-items: center; }
 .portrait { width: 280px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; border: 1px solid var(--line); box-shadow: 14px 14px 0 -1px var(--bg-2), 14px 14px 0 0 var(--accent); }
 @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; gap: 28px; } .portrait { width: 148px; order: -1; box-shadow: 8px 8px 0 -1px var(--bg-2), 8px 8px 0 0 var(--accent); } }

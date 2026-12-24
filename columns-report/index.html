@@ -17,8 +17,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.svg?v=7668f9b1" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=5c2f7b16">
-  <link rel="stylesheet" href="/assets/layout.css?v=7527f60f">
+  <link rel="stylesheet" href="/assets/site.css?v=f0203dac">
+  <link rel="stylesheet" href="/assets/layout.css?v=e50b7fcd">
+  <script src="/assets/video.js?v=97bdb9fe" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -45,7 +46,7 @@
         <span><b>Revit:</b> shown in 2024</span>
       </div>
       <div class="video">
-        <iframe src="https://www.youtube-nocookie.com/embed/WMfJdvUZ5S4?rel=0" title="Columns Report demo video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <a class="yt" href="https://youtu.be/WMfJdvUZ5S4" rel="noopener" data-yt="WMfJdvUZ5S4" data-title="Columns Report demo video"><img src="img/video-WMfJdvUZ5S4.webp?v=fad0e7af" width="1280" height="720" alt="Play the video: Columns Report demo video"></a>
       </div>
       <p class="small" style="margin-top:10px">42-second silent walkthrough with on-screen notes. <a href="https://youtu.be/WMfJdvUZ5S4" rel="noopener">Open on YouTube</a>.</p>
       <ul class="toc" aria-label="On this page">
@@ -75,15 +76,15 @@
           <ul class="points">
             <li>Collects every structural column in the active project, sorted by element ID.</li>
             <li>Writes one row per column with 11 values: family, type, ID, Easting, Northing, base and top level, base and top offset, height and volume.</li>
-            <li>Converts feet to metres (× 0.3048) and cubic feet to cubic metres (× 0.028316846592), shown with 3 decimals.</li>
-            <li>Formats the sheet: bold header with a grey fill, frozen header row, filter on every column, landscape page.</li>
+            <li>Converts feet to meters (× 0.3048) and cubic feet to cubic meters (× 0.028316846592), shown with 3 decimals.</li>
+            <li>Formats the sheet: bold header with a gray fill, frozen header row, filter on every column, landscape page.</li>
             <li>Writes the <code>.xlsx</code> file directly, so Excel is not needed to create it, then opens it.</li>
             <li>Never overwrites a file: the name carries the model name and a time stamp, and a number is added if it already exists.</li>
             <li>Reads the model only. It starts no transaction and changes nothing.</li>
           </ul>
         </div>
         <figure style="margin-top:0">
-          <img src="img/columns-window.webp?v=2ec59a19" width="1300" height="980" alt="Columns Report window with the saving path, Browse, Export and the status line">
+          <a class="zoom" href="img/columns-window.webp?v=2ec59a19"><img src="img/columns-window.webp?v=2ec59a19" width="1300" height="980" alt="Columns Report window with the saving path, Browse, Export and the status line"></a>
           <figcaption>One window: choose the folder, press Export. The status line says what happened.</figcaption>
         </figure>
       </div>
@@ -104,16 +105,16 @@
       <h2>Result</h2>
       <p class="muted narrow">In the demo model one click exported 86 structural columns from 2 families: 43 steel UC356x368x129 columns and 43 concrete 900×900 mm columns.</p>
       <figure>
-        <img src="img/columns-model.webp?v=00871473" width="1400" height="1000" loading="lazy" alt="3D view of the structural demo model with steel and concrete columns">
+        <a class="zoom" href="img/columns-model.webp?v=00871473"><img src="img/columns-model.webp?v=00871473" width="1400" height="1000" loading="lazy" alt="3D view of the structural demo model with steel and concrete columns"></a>
         <figcaption>The demo model in Revit 2024.</figcaption>
       </figure>
       <div class="split">
         <figure>
-          <img src="img/columns-excel.webp?v=7b0404a3" width="1310" height="1052" loading="lazy" alt="The Excel report with the 11 headers and the first rows">
+          <a class="zoom" href="img/columns-excel.webp?v=7b0404a3"><picture><source type="image/avif" srcset="img/columns-excel.avif?v=7b0404a3"><img src="img/columns-excel.webp?v=7b0404a3" width="1310" height="1052" loading="lazy" alt="The Excel report with the 11 headers and the first rows"></picture></a>
           <figcaption>The report opens with the header frozen and a filter on every column.</figcaption>
         </figure>
         <figure>
-          <img src="img/columns-excel-end.webp?v=e9b88dec" width="1310" height="1352" loading="lazy" alt="The end of the report at row 87, the 86th column">
+          <a class="zoom" href="img/columns-excel-end.webp?v=e9b88dec"><picture><source type="image/avif" srcset="img/columns-excel-end.avif?v=e9b88dec"><img src="img/columns-excel-end.webp?v=e9b88dec" width="1310" height="1352" loading="lazy" alt="The end of the report at row 87, the 86th column"></picture></a>
           <figcaption>Row 87 is the 86th column. The header stays in place while scrolling.</figcaption>
         </figure>
       </div>
@@ -125,7 +126,7 @@
       <h2>The report</h2>
       <div class="table-scroll">
         <table class="stack">
-          <thead><tr><th>#</th><th>Header</th><th>Value</th></tr></thead>
+          <thead><tr><th scope="col">#</th><th scope="col">Header</th><th scope="col">Value</th></tr></thead>
           <tbody>
             <tr><td data-label="#">A</td><td data-label="Header">Family</td><td data-label="Value">Family name</td></tr>
             <tr><td data-label="#">B</td><td data-label="Header">Type</td><td data-label="Value">Type name</td></tr>
@@ -161,9 +162,9 @@
 
   <section id="diagram">
     <div class="wrap">
-      <h2>How it works</h2>
+      <h2>The full flow in one diagram</h2>
       <figure style="margin-top:0">
-        <img src="img/columns-report-diagram.webp?v=5c22268a" width="1600" height="618" loading="lazy" alt="How it works in four steps: collect the structural columns, read 11 values, convert to metric, write the xlsx file">
+        <a class="zoom" href="img/columns-report-diagram.webp?v=9a68fe81"><picture><source media="(max-width: 600px)" srcset="img/columns-report-diagram-mobile.webp?v=843136ab"><img src="img/columns-report-diagram.webp?v=9a68fe81" width="1600" height="618" loading="lazy" alt="How it works in four steps: collect the structural columns, read 11 values, convert to metric, write the xlsx file"></picture></a>
         <figcaption>The four steps of one export. The model is only read.</figcaption>
       </figure>
     </div>

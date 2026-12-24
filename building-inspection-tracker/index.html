@@ -17,8 +17,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.svg?v=7668f9b1" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=5c2f7b16">
-  <link rel="stylesheet" href="/assets/layout.css?v=7527f60f">
+  <link rel="stylesheet" href="/assets/site.css?v=f0203dac">
+  <link rel="stylesheet" href="/assets/layout.css?v=e50b7fcd">
+  <script src="/assets/video.js?v=97bdb9fe" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -44,7 +45,7 @@
         <span><b>Stack:</b> C#, .NET 10, WPF/MVVM, no NuGet packages</span>
       </div>
       <figure style="margin:0">
-        <img src="img/bit-demo.gif?v=1726466c" width="960" height="617" alt="Demo: choosing Structural fills a ready-made checklist, a failed item is added and the rate drops to 75%, the inspection is submitted, then the history is opened, Tower B is selected, the list is filtered to Failed, searched for villa, and one inspection is deleted">
+        <video class="clip" controls muted loop playsinline preload="none" width="960" height="618" poster="img/bit-demo-poster.webp?v=1d3cba84" aria-label="Demo: choosing Structural fills a ready-made checklist, a failed item is added and the rate drops to 75%, the inspection is submitted, then the history is opened, Tower B is selected, the list is filtered to Failed, searched for villa, and one inspection is deleted"><source src="img/bit-demo.mp4?v=4ee74088" type="video/mp4"></video>
         <figcaption>30-second demo with sample data: ready-made checklist, a failed item, submit, history, filter, search and delete.</figcaption>
       </figure>
       <ul class="toc" aria-label="On this page">
@@ -76,14 +77,14 @@
           <h2>What it does</h2>
           <ul class="points">
             <li>Records the project, inspector, one of five inspection types and a date.</li>
-            <li>Adds checklist items with a status and notes, and removes them. Pass shows green, Fail red, N/A grey.</li>
+            <li>Adds checklist items with a status and notes, and removes them. Pass shows green, Fail red, N/A gray.</li>
             <li>Shows live counts under the list: items, Pass, Fail, N/A and the pass rate.</li>
             <li>Keeps Add Item disabled until the item has a name, and Submit disabled until the header is filled in and there is at least one item.</li>
             <li>Submit adds the inspection to the history and clears the form.</li>
           </ul>
         </div>
         <figure style="margin-top:0">
-          <picture><source media="(max-width: 560px)" srcset="img/bit-new-inspection-mobile.png?v=a1bcf4e6"><img src="img/bit-new-inspection.webp?v=29b49a8e" width="1600" height="1029" alt="The New Inspection tab with five items: three Pass, one Fail with the note 5 mm low, one N/A. The counts show Rate 75.0% and Submit Inspection is enabled"></picture>
+          <a class="zoom" href="img/bit-new-inspection.webp?v=29b49a8e"><picture><source media="(max-width: 560px)" srcset="img/bit-new-inspection-mobile.png?v=a1bcf4e6"><img src="img/bit-new-inspection.webp?v=29b49a8e" width="1600" height="1029" alt="The New Inspection tab with five items: three Pass, one Fail with the note 5 mm low, one N/A. The counts show Rate 75.0% and Submit Inspection is enabled"></picture></a>
           <figcaption>An inspection ready to submit: 3 Pass, 1 Fail, 1 N/A, rate 75.0%.</figcaption>
         </figure>
       </div>
@@ -107,7 +108,7 @@
       <h3>Worked example: Tower B (Structural)</h3>
       <div class="table-scroll">
         <table class="stack">
-          <thead><tr><th>Item</th><th>Status</th><th>Counts as</th></tr></thead>
+          <thead><tr><th scope="col">Item</th><th scope="col">Status</th><th scope="col">Counts as</th></tr></thead>
           <tbody>
             <tr><td data-label="Item">Foundation depth</td><td data-label="Status">Pass</td><td data-label="Counts as">1 of 3</td></tr>
             <tr><td data-label="Item">Column alignment</td><td data-label="Status">Fail</td><td data-label="Counts as">1 of 3</td></tr>
@@ -125,7 +126,7 @@
       <h2>Ready-made checklists</h2>
       <p class="muted narrow">Choosing a type while the checklist is empty adds its usual items, all set to Pass, so the inspector only changes what failed. Structural adds Foundation, Columns and Beams; MEP adds HVAC Ducts and Water Pipes; Safety adds Fire Exits and Extinguishers. Finishing and Electrical add nothing.</p>
       <figure class="narrow">
-        <picture><source media="(max-width: 560px)" srcset="img/bit-ready-made-checklists-mobile.webp?v=f0add2ec"><img src="img/bit-ready-made-checklists.webp?v=e638199f" width="1600" height="1948" loading="lazy" alt="Three crops of the New Inspection tab after choosing Structural, MEP and Safety on an empty form, each showing its ready-made items marked Pass"></picture>
+        <a class="zoom" href="img/bit-ready-made-checklists.webp?v=e638199f"><picture><source media="(max-width: 560px)" srcset="img/bit-ready-made-checklists-mobile.webp?v=f0add2ec"><img src="img/bit-ready-made-checklists.webp?v=e638199f" width="1600" height="1948" loading="lazy" alt="Three crops of the New Inspection tab after choosing Structural, MEP and Safety on an empty form, each showing its ready-made items marked Pass"></picture></a>
         <figcaption>The checklist after choosing Structural, MEP and Safety.</figcaption>
       </figure>
     </div>
@@ -142,12 +143,12 @@
           <li>A summary of the rows on screen: the number of inspections and their average pass rate.</li>
         </ul>
         <figure style="margin-top:0">
-          <picture><source media="(max-width: 560px)" srcset="img/bit-history-mobile.webp?v=c67d513c"><img src="img/bit-history.webp?v=45a4c8bb" width="1600" height="1029" loading="lazy" alt="The Inspection History tab with Tower B selected: four inspections in the list, Tower B's four items in the details panel, average pass rate 72.9%"></picture>
+          <a class="zoom" href="img/bit-history.webp?v=45a4c8bb"><picture><source media="(max-width: 560px)" srcset="img/bit-history-mobile.webp?v=c67d513c"><img src="img/bit-history.webp?v=45a4c8bb" width="1600" height="1029" loading="lazy" alt="The Inspection History tab with Tower B selected: four inspections in the list, Tower B's four items in the details panel, average pass rate 72.9%"></picture></a>
           <figcaption>Tower B selected: its items in the details panel. Four inspections, average 72.9%.</figcaption>
         </figure>
       </div>
       <figure>
-        <picture><source media="(max-width: 560px)" srcset="img/bit-filter-search-mobile.webp?v=1107259c"><img src="img/bit-filter-search.webp?v=1c103193" width="1600" height="592" loading="lazy" alt="Left: Filter by Result set to Failed shows three inspections, average 63.9%. Right: searching tower shows one inspection, average 66.7%"></picture>
+        <a class="zoom" href="img/bit-filter-search.webp?v=1c103193"><picture><source media="(max-width: 560px)" srcset="img/bit-filter-search-mobile.webp?v=1107259c"><img src="img/bit-filter-search.webp?v=1c103193" width="1600" height="592" loading="lazy" alt="Left: Filter by Result set to Failed shows three inspections, average 63.9%. Right: searching tower shows one inspection, average 66.7%"></picture></a>
         <figcaption>Only failed inspections: average 63.9%. Search "tower": average 66.7%.</figcaption>
       </figure>
       <h3 style="margin-top:32px">Text report</h3>
@@ -172,7 +173,7 @@ Final Result: Failed (75.0%)
       <h2>Walkthrough</h2>
       <figure style="margin:0">
         <div class="video">
-          <iframe src="https://www.youtube-nocookie.com/embed/sOHVyjohOjE?rel=0" title="Building Inspection Tracker walkthrough" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <a class="yt" href="https://youtu.be/sOHVyjohOjE" rel="noopener" data-yt="sOHVyjohOjE" data-title="Building Inspection Tracker walkthrough"><img src="img/video-sOHVyjohOjE.webp?v=20aa3956" width="1280" height="720" alt="Play the video: Building Inspection Tracker walkthrough"></a>
         </div>
         <figcaption>The whole app in 71 seconds, recorded on 14 December 2026 with sample data. No sound; the captions say what happens. <a href="https://youtu.be/sOHVyjohOjE">Watch it on YouTube</a> (4K).</figcaption>
       </figure>
@@ -183,7 +184,7 @@ Final Result: Failed (75.0%)
     <div class="wrap narrow">
       <h2>How it fits together</h2>
       <figure style="margin:0">
-        <picture><source media="(max-width: 560px)" srcset="img/building-inspection-tracker-diagram-mobile.webp?v=b1ad300e"><img src="img/building-inspection-tracker-diagram.webp?v=026653d5" width="1600" height="618" loading="lazy" style="width:100%;height:auto;border-radius:10px" alt="Architecture diagram: the window binds to two view models, they work on the Inspection and InspectionItem models, and both tabs share one in-memory collection with export to a text report"></picture>
+        <a class="zoom" href="img/building-inspection-tracker-diagram.webp?v=026653d5"><picture><source media="(max-width: 560px)" srcset="img/building-inspection-tracker-diagram-mobile.webp?v=b1ad300e"><img src="img/building-inspection-tracker-diagram.webp?v=026653d5" width="1600" height="618" loading="lazy" style="width:100%;height:auto;border-radius:10px" alt="Architecture diagram: the window binds to two view models, they work on the Inspection and InspectionItem models, and both tabs share one in-memory collection with export to a text report"></picture></a>
         <figcaption>One window, two view models, one shared list.</figcaption>
       </figure>
     </div>
@@ -207,7 +208,7 @@ Final Result: Failed (75.0%)
       <h2>How it is checked</h2>
       <ul class="points">
         <li>Builds with 0 errors and 0 warnings, with nullable reference checking on.</li>
-        <li>A small test program built against the app calls the real models and view models: 45 checks, all passing. They cover the sample data, the rate rule, the rate colours, the date format, every filter and the search, Add Item, the ready-made lists, the live counts, Submit and its guards, Clear All, Remove, Delete, the export guard and a failed export.</li>
+        <li>A small test program built against the app calls the real models and view models: 45 checks, all passing. They cover the sample data, the rate rule, the rate colors, the date format, every filter and the search, Add Item, the ready-made lists, the live counts, Submit and its guards, Clear All, Remove, Delete, the export guard and a failed export.</li>
         <li>An on-screen run drives the real window through UI Automation, from an empty form through Submit, the filters, Export and Delete, and every number on screen was checked against the expected one.</li>
         <li>Every screenshot on this page was captured from the running app. The three sample inspections are the examples printed in the assignment; <code>Sample Site</code> and <code>Inspector A</code> are invented.</li>
       </ul>

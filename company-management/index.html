@@ -17,8 +17,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.svg?v=7668f9b1" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=5c2f7b16">
-  <link rel="stylesheet" href="/assets/layout.css?v=7527f60f">
+  <link rel="stylesheet" href="/assets/site.css?v=f0203dac">
+  <link rel="stylesheet" href="/assets/layout.css?v=e50b7fcd">
+  <script src="/assets/video.js?v=97bdb9fe" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -44,7 +45,7 @@
         <span><b>Stack:</b> C#, .NET 10, Entity Framework Core 10.0.3, SQLite</span>
       </div>
       <figure style="margin:0">
-        <img src="img/company-management-demo.gif?v=f62ec3d7" width="960" height="499" alt="Demo in a Windows console: an employee is added after age 17 is refused, the employee list is shown, employee 3 is assigned to project 2, the project list shows the counts, and deleting project 1 is refused">
+        <video class="clip" controls muted loop playsinline preload="none" width="960" height="500" poster="img/company-management-demo-poster.webp?v=6a311ab9" aria-label="Demo in a Windows console: an employee is added after age 17 is refused, the employee list is shown, employee 3 is assigned to project 2, the project list shows the counts, and deleting project 1 is refused"><source src="img/company-management-demo.mp4?v=327fab0e" type="video/mp4"></video>
         <figcaption>30-second demo with invented sample data: add an employee, list, assign, project counts and a refused delete.</figcaption>
       </figure>
       <ul class="toc" aria-label="On this page">
@@ -80,12 +81,12 @@
           </ul>
         </div>
         <figure style="margin-top:0">
-          <picture><source media="(max-width: 640px)" srcset="img/company-management-menu-mobile.png?v=b5024580" width="836" height="329"><img src="img/company-management-menu.png?v=f20cfbd0" width="1600" height="329" alt="The main menu: 1 Employees, 2 Departments, 3 Projects, 4 Assign Employee To Project, 0 Exit"></picture>
+          <a class="zoom" href="img/company-management-menu.png?v=f20cfbd0"><picture><source media="(max-width: 640px)" srcset="img/company-management-menu-mobile.png?v=b5024580" width="836" height="329"><img src="img/company-management-menu.png?v=f20cfbd0" width="1600" height="329" alt="The main menu: 1 Employees, 2 Departments, 3 Projects, 4 Assign Employee To Project, 0 Exit"></picture></a>
           <figcaption>The main menu. Each entity has its own menu: Add, Update, Delete, Display All, Back.</figcaption>
         </figure>
       </div>
       <figure>
-        <picture><source media="(max-width: 640px)" srcset="img/company-management-employees-mobile.png?v=6e86b7fa" width="1328" height="329"><img src="img/company-management-employees.png?v=e688ee2a" width="1600" height="329" loading="lazy" alt="The employee list: four sample employees with age, salary and department name"></picture>
+        <a class="zoom" href="img/company-management-employees.png?v=e688ee2a"><picture><source media="(max-width: 640px)" srcset="img/company-management-employees-mobile.png?v=6e86b7fa" width="1328" height="329"><img src="img/company-management-employees.png?v=e688ee2a" width="1600" height="329" loading="lazy" alt="The employee list: four sample employees with age, salary and department name"></picture></a>
         <figcaption>The employee list, joined with the department names.</figcaption>
       </figure>
     </div>
@@ -95,7 +96,7 @@
     <div class="wrap narrow">
       <h2>Walkthrough</h2>
       <div class="video">
-        <iframe src="https://www.youtube-nocookie.com/embed/V_9lp_D6Sbs?rel=0" title="Company Management System walkthrough video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <a class="yt" href="https://youtu.be/V_9lp_D6Sbs" rel="noopener" data-yt="V_9lp_D6Sbs" data-title="Company Management System walkthrough video"><img src="img/video-V_9lp_D6Sbs.webp?v=7ca0d653" width="1280" height="720" alt="Play the video: Company Management System walkthrough video"></a>
       </div>
       <p class="small" style="margin-top:10px">1 minute 21 seconds, recorded on 11 December 2026 from the current build, with sample data. No sound; the captions say what happens. <a href="https://youtu.be/V_9lp_D6Sbs" rel="noopener">Open on YouTube</a>.</p>
     </div>
@@ -104,7 +105,7 @@
   <section id="diagram">
     <div class="wrap narrow">
       <h2>How it fits together</h2>
-      <figure style="margin:0"><img src="img/company-management-diagram.webp?v=0b6afbcc" width="1600" height="592" loading="lazy" style="width:100%;height:auto;border-radius:10px" alt="Diagram: console menus, then input checks, then AppDbContext with EF Core, then company.db in SQLite; below, the delete rules and the many-to-many join">
+      <figure style="margin:0"><a class="zoom" href="img/company-management-diagram.webp?v=0b6afbcc"><picture><source media="(max-width: 600px)" srcset="img/company-management-diagram-mobile.webp?v=bc803e0c"><img src="img/company-management-diagram.webp?v=0b6afbcc" width="1600" height="592" loading="lazy" style="width:100%;height:auto;border-radius:10px" alt="Diagram: console menus, then input checks, then AppDbContext with EF Core, then company.db in SQLite; below, the delete rules and the many-to-many join"></picture></a>
         <figcaption>The menus call the input readers, then EF Core saves each change to <code>company.db</code> next to the program.</figcaption></figure>
     </div>
   </section>
@@ -115,7 +116,7 @@
       <p class="muted narrow">Four tables, created by one EF Core migration. The schema is set in <code>OnModelCreating</code> with the Fluent API: required fields, maximum lengths, keys, relationships and delete behavior.</p>
       <div class="table-scroll">
         <table class="stack">
-          <thead><tr><th>Table</th><th>Columns</th><th>Keys and relationships</th></tr></thead>
+          <thead><tr><th scope="col">Table</th><th scope="col">Columns</th><th scope="col">Keys and relationships</th></tr></thead>
           <tbody>
             <tr><td data-label="Table"><code>Departments</code></td><td data-label="Columns">Id, Name (required, max 100)</td><td data-label="Keys and relationships">Primary key Id. One department has many employees</td></tr>
             <tr><td data-label="Table"><code>Employees</code></td><td data-label="Columns">Id, FullName (required, max 150), Age, Salary (decimal stored as TEXT), DepartmentId</td><td data-label="Keys and relationships">Foreign key to Departments, <b>Restrict</b> on delete</td></tr>
@@ -139,7 +140,7 @@
       <p class="muted narrow">Every prompt asks again until the value is valid, so a typing mistake never stops the app.</p>
       <div class="table-scroll">
         <table class="stack">
-          <thead><tr><th>Field</th><th>Rule</th><th>Message on screen</th></tr></thead>
+          <thead><tr><th scope="col">Field</th><th scope="col">Rule</th><th scope="col">Message on screen</th></tr></thead>
           <tbody>
             <tr><td data-label="Field">Employee name</td><td data-label="Rule">2–150 characters</td><td data-label="Message on screen"><code>Invalid length. Must be between 2 and 150.</code></td></tr>
             <tr><td data-label="Field">Age</td><td data-label="Rule">Whole number, 18–60</td><td data-label="Message on screen"><code>Invalid number.</code> · <code>Out of range (18..60).</code></td></tr>
@@ -152,7 +153,7 @@
         </table>
       </div>
       <figure class="narrow">
-        <picture><source media="(max-width: 640px)" srcset="img/company-management-validation-mobile.png?v=67ec7d22" width="718" height="689"><img src="img/company-management-validation.png?v=41c6ef44" width="1600" height="689" loading="lazy" alt="Adding an employee: age 17 is out of range, the salary abc is not a number, and department 9 does not exist"></picture>
+        <a class="zoom" href="img/company-management-validation.png?v=41c6ef44"><picture><source media="(max-width: 640px)" srcset="img/company-management-validation-mobile.png?v=67ec7d22" width="718" height="689"><img src="img/company-management-validation.png?v=41c6ef44" width="1600" height="689" loading="lazy" alt="Adding an employee: age 17 is out of range, the salary abc is not a number, and department 9 does not exist"></picture></a>
         <figcaption>Adding an employee: age 17, the salary "abc" and department 9 are refused.</figcaption>
       </figure>
     </div>
@@ -164,7 +165,7 @@
       <p class="muted narrow">Errors are caught around every menu action and shown as <code>Error: …</code>. The user stays in the menu and can continue.</p>
       <div class="table-scroll">
         <table class="stack">
-          <thead><tr><th>Rule</th><th>Message</th></tr></thead>
+          <thead><tr><th scope="col">Rule</th><th scope="col">Message</th></tr></thead>
           <tbody>
             <tr><td data-label="Rule">An employee's department must exist</td><td data-label="Message"><code>Error: DepartmentId does not exist.</code></td></tr>
             <tr><td data-label="Rule">A department with employees cannot be deleted</td><td data-label="Message"><code>Error: Cannot delete department that has employees (DeleteBehavior.Restrict).</code></td></tr>
@@ -177,11 +178,11 @@
       </div>
       <div class="split" style="margin-top:28px">
         <figure style="margin-top:0">
-          <picture><source media="(max-width: 640px)" srcset="img/company-management-assign-mobile.png?v=b570c916" width="932" height="823"><img src="img/company-management-assign.png?v=311e9949" width="1600" height="823" loading="lazy" alt="An assignment succeeds, the same pair is refused with Already assigned, and the project list shows 2, 1 and 0 assigned employees"></picture>
+          <a class="zoom" href="img/company-management-assign.png?v=311e9949"><picture><source media="(max-width: 640px)" srcset="img/company-management-assign-mobile.png?v=b570c916" width="932" height="823"><img src="img/company-management-assign.png?v=311e9949" width="1600" height="823" loading="lazy" alt="An assignment succeeds, the same pair is refused with Already assigned, and the project list shows 2, 1 and 0 assigned employees"></picture></a>
           <figcaption>Assigning, the same pair refused, and the counts per project.</figcaption>
         </figure>
         <figure style="margin-top:0">
-          <picture><source media="(max-width: 640px)" srcset="img/company-management-delete-rules-mobile.png?v=fdf6396e" width="1516" height="703"><img src="img/company-management-delete-rules.png?v=302ed9fa" width="1600" height="703" loading="lazy" alt="Deleting project 1 and department 1 is refused; after employee 3 is deleted, Mall Fit-out shows 0 assigned employees"></picture>
+          <a class="zoom" href="img/company-management-delete-rules.png?v=302ed9fa"><picture><source media="(max-width: 640px)" srcset="img/company-management-delete-rules-mobile.png?v=fdf6396e" width="1516" height="703"><img src="img/company-management-delete-rules.png?v=302ed9fa" width="1600" height="703" loading="lazy" alt="Deleting project 1 and department 1 is refused; after employee 3 is deleted, Mall Fit-out shows 0 assigned employees"></picture></a>
           <figcaption>Refused deletes, and the cascade: after an employee is deleted, the project's count drops to 0.</figcaption>
         </figure>
       </div>

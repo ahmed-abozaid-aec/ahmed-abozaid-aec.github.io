@@ -17,8 +17,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.svg?v=7668f9b1" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=5c2f7b16">
-  <link rel="stylesheet" href="/assets/layout.css?v=7527f60f">
+  <link rel="stylesheet" href="/assets/site.css?v=f0203dac">
+  <link rel="stylesheet" href="/assets/layout.css?v=e50b7fcd">
+  <script src="/assets/video.js?v=97bdb9fe" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -69,15 +70,15 @@
   <section id="how">
     <div class="wrap narrow">
       <h2>How the program works</h2>
-      <figure><img src="img/qr-diagram.webp?v=8e8eb179" width="1600" height="819" loading="lazy" alt="Flow of the QR program: check the input, factor with Householder reflections, multiply back, test convergence, then check residuals, trace and determinant"><figcaption>From the input matrix to the checked eigenvalues.</figcaption></figure>
+      <figure><a class="zoom" href="img/qr-diagram.webp?v=8e8eb179"><picture><source media="(max-width: 600px)" srcset="img/qr-diagram-mobile.webp?v=5ce8ece4"><img src="img/qr-diagram.webp?v=8e8eb179" width="1600" height="819" loading="lazy" alt="Flow of the QR program: check the input, factor with Householder reflections, multiply back, test convergence, then check residuals, trace and determinant"></picture></a><figcaption>From the input matrix to the checked eigenvalues.</figcaption></figure>
     </div>
   </section>
 
   <section id="walkthrough">
     <div class="wrap narrow">
       <h2>Walkthrough</h2>
-      <figure style="margin:0"><video controls preload="metadata" width="960" style="width:100%;height:auto;border-radius:10px" poster="img/walkthrough-poster.webp?v=77c0bd7c"><source src="img/walkthrough.mp4?v=94d1af30" type="video/mp4"></video>
-        <figcaption>Forty seconds: the method, then the three checked cases from a real run on 11 December 2026. No sound; the captions say what happens.</figcaption></figure>
+      <figure style="margin:0"><div class="video"><a class="yt" href="https://youtu.be/zm4wcAPe220" rel="noopener" data-yt="zm4wcAPe220" data-title="QR eigenvalues walkthrough"><img src="img/video-zm4wcAPe220.webp?v=f717af48" width="1280" height="720" alt="Play the video: QR eigenvalues walkthrough"></a></div>
+        <figcaption>Forty seconds: the method, then the three checked cases from a real run on 11 December 2026. No sound; the captions say what happens. <a href="https://youtu.be/zm4wcAPe220" rel="noopener">Open on YouTube</a>.</figcaption></figure>
     </div>
   </section>
 
@@ -85,7 +86,7 @@
     <div class="wrap">
       <h2>Results</h2>
       <div class="table-scroll"><table class="stack">
-        <thead><tr><th>Case</th><th>Matrix</th><th>Iterations</th><th>Eigenvalues</th><th>Largest residual</th><th>Status</th></tr></thead>
+        <thead><tr><th scope="col">Case</th><th scope="col">Matrix</th><th scope="col">Iterations</th><th scope="col">Eigenvalues</th><th scope="col">Largest residual</th><th scope="col">Status</th></tr></thead>
         <tbody>
           <tr><td data-label="Case">White box 1: diagonal</td><td data-label="Matrix"><code>diag(2, 5, 9)</code></td><td data-label="Iterations">0</td><td data-label="Eigenvalues">9, 5, 2 (expected 9, 5, 2)</td><td data-label="Largest residual">0</td><td data-label="Status">PASS</td></tr>
           <tr><td data-label="Case">White box 2: known 2 × 2 block</td><td data-label="Matrix"><code>[2 1 0; 1 2 0; 0 0 4]</code></td><td data-label="Iterations">22</td><td data-label="Eigenvalues">4, 3, 1 (expected 4, 3, 1)</td><td data-label="Largest residual">6.4 × 10⁻¹¹</td><td data-label="Status">PASS</td></tr>
@@ -93,7 +94,7 @@
         </tbody>
       </table></div>
       <p class="small">For the black-box case the trace is 10 and the determinant is 9, and both match the eigenvalues.</p>
-      <figure style="margin:0"><img src="img/qr-console-run.gif?v=3898261f" width="720" height="816" loading="lazy" style="width:100%;max-width:720px;height:auto" alt="Real run in Windows Terminal: the program is started, prints the three cases with their checks and ends with FINAL STATUS: PASS"><figcaption>A real run, recorded on 11 December 2026 (the release build, started from the terminal).</figcaption></figure>
+      <figure style="margin:0"><video class="clip" controls muted loop playsinline preload="none" width="720" height="816" poster="img/qr-console-run-poster.webp?v=8ed2c8d1" aria-label="Real run in Windows Terminal: the program is started, prints the three cases with their checks and ends with FINAL STATUS: PASS" style="max-width:720px"><source src="img/qr-console-run.mp4?v=5eb9c251" type="video/mp4"></video><figcaption>A real run, recorded on 11 December 2026 (the release build, started from the terminal).</figcaption></figure>
       <details><summary>The black-box case as text</summary>
       <pre class="code">Black-box problem: dense symmetric matrix
 Converged              : True
@@ -108,7 +109,7 @@ Case status            : PASS
 FINAL STATUS: PASS - all numerical checks are within tolerance.</pre>
       </details>
       <p class="small">Run again on 11 December 2026 with <code>dotnet run -c Release</code>: the output is identical to the saved <code>sample_output.txt</code>.</p>
-      <div class="split"><figure><img src="img/qr-report-cover.png?v=4c03873a" width="932" height="1308" loading="lazy" alt="Cover page of the 13-page PDF report: Solving Eigenvalue Problems, QR algorithm implemented in C#"><figcaption>Report cover (13 pages).</figcaption></figure><figure><img src="img/qr-report-results.png?v=b0b8a7b1" width="932" height="1308" loading="lazy" alt="Verification results page of the report: three cases, the computed eigenvalues, the largest residual and PASS for each"><figcaption>The results page of the report.</figcaption></figure></div>
+      <div class="split"><figure><a class="zoom" href="img/qr-report-cover.png?v=4c03873a"><img src="img/qr-report-cover.png?v=4c03873a" width="932" height="1308" loading="lazy" alt="Cover page of the 13-page PDF report: Solving Eigenvalue Problems, QR algorithm implemented in C#"></a><figcaption>Report cover (13 pages).</figcaption></figure><figure><a class="zoom" href="img/qr-report-results.png?v=b0b8a7b1"><img src="img/qr-report-results.png?v=b0b8a7b1" width="932" height="1308" loading="lazy" alt="Verification results page of the report: three cases, the computed eigenvalues, the largest residual and PASS for each"></a><figcaption>The results page of the report.</figcaption></figure></div>
     </div>
   </section>
 

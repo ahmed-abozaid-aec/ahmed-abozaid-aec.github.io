@@ -17,8 +17,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.svg?v=7668f9b1" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=5c2f7b16">
-  <link rel="stylesheet" href="/assets/layout.css?v=7527f60f">
+  <link rel="stylesheet" href="/assets/site.css?v=f0203dac">
+  <link rel="stylesheet" href="/assets/layout.css?v=e50b7fcd">
+  <script src="/assets/video.js?v=97bdb9fe" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,7 +41,7 @@
       <p class="lead">The practice work behind the C# applications: 21 days of ITI C#, data structures, SQL Server labs, unit tests, and KAITECH assignments A01 to A06, including the Revit Backup Cleaner tool.</p>
       <div class="facts"><span><b>Role:</b> individual coursework</span><span><b>Context:</b> ITI BIM Automation Developer program (C#, DSA, Database II, Software Testing) · KAITECH BIM Application Development (A01–A06)</span><span><b>Stack:</b> C#, .NET, SQL Server, MSTest, LINQ</span></div>
 
-      <figure style="margin:0"><a href="img/csharp-overview.webp?v=bcd27704"><img src="img/csharp-overview.webp?v=bcd27704" width="1920" height="1200" alt="C# exercises: KAITECH assignments A01 to A06 (fundamentals, strings, arrays, files, automation tools, LINQ) and ITI labs (21 days of C#, data structures, 22 SQL Server scripts, MSTest unit tests)."></a><figcaption>Overview of the exercises on this page.</figcaption></figure>
+      <figure style="margin:0"><a href="img/csharp-overview.webp?v=bcd27704"><picture><source media="(max-width: 600px)" srcset="img/csharp-overview-mobile.webp?v=3d747cbe"><img src="img/csharp-overview.webp?v=bcd27704" width="1920" height="1200" alt="C# exercises: KAITECH assignments A01 to A06 (fundamentals, strings, arrays, files, automation tools, LINQ) and ITI labs (21 days of C#, data structures, 22 SQL Server scripts, MSTest unit tests)."></picture></a><figcaption>Overview of the exercises on this page.</figcaption></figure>
 
       <ul class="toc" aria-label="On this page"><li><a href="#walkthrough">Walkthrough</a></li><li><a href="#kaitech">KAITECH assignments A01–A06</a></li><li><a href="#iti">ITI courses</a></li><li><a href="#checked">How it is checked</a></li><li><a href="#limits">Limits</a></li><li><a href="#apps">Where this led</a></li></ul>
     </div>
@@ -48,8 +49,8 @@
   <section id="walkthrough">
     <div class="wrap narrow">
       <h2>Walkthrough</h2>
-      <figure style="margin:0"><video controls preload="metadata" width="960" style="width:100%;height:auto;border-radius:10px" poster="img/walkthrough-poster.webp?v=bbccb62b"><source src="img/walkthrough.mp4?v=d3f7c4b7" type="video/mp4"></video>
-        <figcaption>Real console runs, captured on 14 December 2026: Revit Backup Cleaner on a sample folder, strings, arrays, LINQ, the course manager and the unit tests. No sound; the captions say what happens.</figcaption></figure>
+      <figure style="margin:0"><div class="video"><a class="yt" href="https://youtu.be/eemgmE7kV3U" rel="noopener" data-yt="eemgmE7kV3U" data-title="C# exercises walkthrough"><img src="img/video-eemgmE7kV3U.webp?v=1e570e55" width="1280" height="720" alt="Play the video: C# exercises walkthrough"></a></div>
+        <figcaption>Real console runs, captured on 14 December 2026: Revit Backup Cleaner on a sample folder, strings, arrays, LINQ, the course manager and the unit tests. No sound; the captions say what happens. <a href="https://youtu.be/eemgmE7kV3U" rel="noopener">Open on YouTube</a>.</figcaption></figure>
     </div>
   </section>
 
@@ -59,7 +60,7 @@
       <p class="muted narrow">The first six assignments of the BIM Application Development diploma, before WPF and the Revit API. Each is a console program.</p>
       <div class="grid mini">
         <article class="card"><a href="img/a01-fundamentals.png?v=4ed11ca6"><img width="879" height="715" src="img/a01-fundamentals.png?v=4ed11ca6" loading="lazy" alt="Output of A01 tasks 5 and 7: the four operations on 12.5 and 4, and a triangle check with three 60 degree angles"></a><div class="body"><span class="meta">A01</span><h3>C# Fundamentals</h3><p>10 tasks: equal or not, even or odd, voting age, the four operations, sum and average with a loop, triangle angles, multiplication table, grade to text, swap two numbers.</p></div></article>
-        <article class="card"><a href="img/a02-strings.png?v=86642f00"><img width="1188" height="376" src="img/a02-strings.png?v=86642f00" loading="lazy" alt="Output of the most frequent character task: e appears 5 times"></a><div class="body"><span class="meta">A02</span><h3>Strings</h3><p>10 tasks: vowel counts, word count, replace words, word search, substring without <code>Substring()</code>, capitalise each word, first index of a character, reverse by characters or words, most frequent character.</p></div></article>
+        <article class="card"><a href="img/a02-strings.png?v=86642f00"><img width="1188" height="376" src="img/a02-strings.png?v=86642f00" loading="lazy" alt="Output of the most frequent character task: e appears 5 times"></a><div class="body"><span class="meta">A02</span><h3>Strings</h3><p>10 tasks: vowel counts, word count, replace words, word search, substring without <code>Substring()</code>, capitalize each word, first index of a character, reverse by characters or words, most frequent character.</p></div></article>
         <article class="card"><a href="img/a03-arrays.png?v=947525d7"><img width="828" height="726" src="img/a03-arrays.png?v=947525d7" loading="lazy" alt="Output of the matrix task: the product of two 2 by 2 matrices"></a><div class="body"><span class="meta">A03</span><h3>Arrays</h3><p>Sum and average without <code>Sum()</code>, reverse and deep copy without library calls, odd and even split into a 2D array, second smallest, duplicates, unique items, descending sort, matrix addition and diagonal sum.</p></div></article>
         <article class="card"><a href="img/a04-files.png?v=32e11f9e"><img width="828" height="540" src="img/a04-files.png?v=32e11f9e" loading="lazy" alt="Output of A04 tasks 6 and 8 on a sample folder: 14.12 MB, 3 Revit projects and 4 Revit families"></a><div class="body"><span class="meta">A04</span><h3>Files and folders</h3><p>Create and open a text file, hidden file, rename, delete and copy a folder tree, folder size in MB, last-modified times, and count the Revit projects and families in a folder.</p></div></article>
         <article class="card"><a href="img/a05-revit-backup-cleaner.png?v=f97503a8"><img width="1218" height="1006" src="img/a05-revit-backup-cleaner.png?v=f97503a8" loading="lazy" alt="Revit Backup Cleaner on a sample folder: 5 backup files found, confirmed and deleted, 15.44 MB"></a><div class="body"><span class="meta">A05</span><h3>Automation tool</h3><p>Three console tools with Windows notifications: Temp Cleaner, Backup Generator (paths from a text file on the desktop, dated backup names) and <b>Revit Backup Cleaner</b> (deletes Revit backup files in a folder and reports their number and size). Run from Task Scheduler.</p></div></article>
