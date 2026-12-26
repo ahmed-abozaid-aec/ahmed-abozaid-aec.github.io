@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aluminum vehicle wheel: design and casting simulation · Mechanical engineering graduation project · Helwan University · 2022 · Ahmed Abozaid</title>
+  <meta name="description" content="Helwan University graduation project, team of nine: an aluminum car wheel and its die, with my casting simulation in ProCAST and strength analysis in ANSYS.">
+  <link rel="canonical" href="https://ahmed-abozaid-aec.github.io/mechanical-graduation-project/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Aluminum vehicle wheel · Ahmed Abozaid">
+  <meta property="og:description" content="Helwan University graduation project, team of nine: an aluminum car wheel and its die, with my casting simulation in ProCAST and strength analysis in ANSYS.">
+  <meta property="og:url" content="https://ahmed-abozaid-aec.github.io/mechanical-graduation-project/">
+  <meta property="og:image" content="https://ahmed-abozaid-aec.github.io/mechanical-graduation-project/img/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aluminum vehicle wheel: solidification time in the casting simulation next to four short points about the project">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg?v=7668f9b1" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css?v=f0203dac">
+  <link rel="stylesheet" href="/assets/layout.css?v=e50b7fcd">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Ahmed Abozaid <span>· BIM Developer</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#revit">Revit</a><a href="/#wpf">WPF</a><a href="/#csharp">C#</a><a href="/#apis">Dynamo and AI</a><a href="/#python">Python</a><a href="/#bim">BIM</a><a href="/#mep">MEP</a><a href="/#background">Background</a><a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" style="padding-bottom:40px">
+    <div class="wrap">
+      <p class="crumbs"><a href="/#mep">MEP and mechanical work</a> / Aluminum vehicle wheel: design and casting simulation</p>
+      <p class="kicker">Mechanical engineering graduation project · Helwan University · 2022</p>
+      <h1>Aluminum vehicle wheel: design and casting simulation</h1>
+      <p class="lead">A cast aluminum car wheel and its die, taken from the 3D model to the casting simulation and the strength analysis. I led the team and did the gravity casting simulation and the strength analysis.</p>
+      <div class="facts"><span><b>Team:</b> nine students, Mechanical Engineering Department, Faculty of Engineering at Helwan</span><span><b>Result:</b> grade Excellent; first place at the faculty and second at Helwan University among the 2022 graduation projects</span><span><b>Tools:</b> SOLIDWORKS, ProCAST, ANSYS 2021 R2</span><span><b>Stage:</b> design and simulation; nothing was manufactured</span></div>
+
+      <figure style="margin:0"><a class="zoom" href="img/wheel-models.jpg?v=62994a8d"><picture><source media="(max-width: 600px)" srcset="img/wheel-models-mobile.jpg?v=7feeaf9f"><img src="img/wheel-models.jpg?v=62994a8d" width="1712" height="470" alt="Three wheel models in SOLIDWORKS: the reverse-engineered wheel, new design 3 and new design 5"></picture></a><figcaption>SOLIDWORKS models: the wheel measured from a real sample, and two of the new designs.</figcaption></figure>
+
+      <ul class="toc" aria-label="On this page"><li><a href="#problem">The problem</a></li><li><a href="#my-part">My part and the team's part</a></li><li><a href="#casting">Casting simulation</a></li><li><a href="#strength">Strength analysis</a></li><li><a href="#die">The die, by the team</a></li><li><a href="#limits">Limits</a></li></ul>
+    </div>
+  </section>
+  <section id="problem">
+    <div class="wrap narrow">
+      <h2>The problem</h2>
+      <p>Two things can go wrong with a cast wheel: the metal can leave holes while it cools, and the finished shape can be too weak for the load. Both are expensive to find after a die is made. The project checked them on the computer first.</p>
+    </div>
+  </section>
+
+  <section id="my-part">
+    <div class="wrap narrow">
+      <h2>My part and the team's part</h2>
+      <div class="split">
+        <div>
+          <h3>My part</h3>
+          <ul class="points"><li>Led the team: gave out the tasks, followed them up and joined the results.</li><li>Gravity casting simulation in ProCAST.</li><li>Strength analysis in ANSYS.</li></ul>
+        </div>
+        <div>
+          <h3>Team work</h3>
+          <ul class="points"><li>Reverse engineering of an existing 13-inch wheel, and new wheel designs.</li><li>Low-pressure casting simulation.</li><li>Die design, and a SOLIDWORKS macro that resizes the wheel and its dies.</li><li>Laboratory tests on samples cut from an existing wheel.</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="casting">
+    <div class="wrap narrow">
+      <h2>Casting simulation</h2>
+      <p>I meshed the mold and the wheel, with eight risers on the rim and a sprue in the middle, then simulated the filling and the cooling. The first setups were not good enough, so I changed the setup and ran it again.</p>
+      <figure><a class="zoom" href="img/wheel-mesh.jpg?v=41addfc2"><picture><source media="(max-width: 600px)" srcset="img/wheel-mesh-mobile.jpg?v=75c0c4fd"><img src="img/wheel-mesh.jpg?v=41addfc2" width="1712" height="440" loading="lazy" alt="Three steps: the CAD model with eight risers and a central sprue, the meshed mold and the meshed casting"></picture></a><figcaption>From the CAD model to the mesh of the mold and the casting.</figcaption></figure>
+      <div class="table-scroll"><table class="stack">
+        <thead><tr><th scope="col">Final run</th><th scope="col">Value</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Final run">Mesh</td><td data-label="Value">4.03 million tetrahedral elements</td></tr>
+          <tr><td data-label="Final run">Filling time</td><td data-label="Value">20 s</td></tr>
+          <tr><td data-label="Final run">Last metal solid at</td><td data-label="Value">958 s, with the risers and the sprue</td></tr>
+          <tr><td data-label="Final run">Highest metal speed</td><td data-label="Value">2.16 m/s</td></tr>
+          <tr><td data-label="Final run">Shrinkage porosity in the wheel</td><td data-label="Value">none shown</td></tr>
+        </tbody>
+      </table></div>
+      <figure><a class="zoom" href="img/wheel-casting.jpg?v=69543646"><picture><source media="(max-width: 600px)" srcset="img/wheel-casting-mobile.jpg?v=4f327601"><img src="img/wheel-casting.jpg?v=69543646" width="1952" height="500" loading="lazy" alt="Three ProCAST results: metal temperature at the end of filling, solidification time, and total shrinkage porosity"></picture></a><figcaption>The final run in ProCAST. The hub and the sprue solidify last, and the risers feed the metal while it shrinks.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="strength">
+    <div class="wrap narrow">
+      <h2>Strength analysis</h2>
+      <p>I checked three wheels in ANSYS under tire pressure, vertical load and side forces from cornering, then looked at fatigue and vibration.</p>
+      <figure><a class="zoom" href="img/wheel-strength.jpg?v=a0337e1e"><picture><source media="(max-width: 600px)" srcset="img/wheel-strength-mobile.jpg?v=36ff6670"><img src="img/wheel-strength.jpg?v=a0337e1e" width="1712" height="510" loading="lazy" alt="Three ANSYS pictures of a new wheel: the loads, the total deformation and the von Mises stress"></picture></a><figcaption>Loads, total deformation and von Mises stress on new wheel 1.</figcaption></figure>
+      <div class="table-scroll"><table class="stack">
+        <thead><tr><th scope="col">Wheel</th><th scope="col">Deformation</th><th scope="col">Von Mises stress</th><th scope="col">Fatigue safety factor</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Wheel">New wheel 1</td><td data-label="Deformation">0.341 mm</td><td data-label="Von Mises stress">54.7 MPa</td><td data-label="Fatigue safety factor">1.51</td></tr>
+          <tr><td data-label="Wheel">New wheel 2</td><td data-label="Deformation">0.327 mm</td><td data-label="Von Mises stress">42.7 MPa</td><td data-label="Fatigue safety factor">1.94</td></tr>
+          <tr><td data-label="Wheel">Reverse-engineered wheel</td><td data-label="Deformation">0.270 mm</td><td data-label="Von Mises stress">53.9 MPa</td><td data-label="Fatigue safety factor">1.54</td></tr>
+        </tbody>
+      </table></div>
+      <p>The highest principal stress in the three wheels was 68.8 MPa, 42% of the 165 MPa yield strength of the A356-T6 alloy.</p>
+    </div>
+  </section>
+
+  <section id="die">
+    <div class="wrap narrow">
+      <h2>The die, by the team</h2>
+      <p>The die opens in four directions: a top die, a bottom die and two side dies. The team also compared five new wheel designs. Designs 3 and 5 gave the best mix of low mass and safety factor: 13.77 kg and 5.07, and 13.92 kg and 5.46, in a separate static study.</p>
+      <figure><a class="zoom" href="img/wheel-die.jpg?v=adae495b"><picture><source media="(max-width: 600px)" srcset="img/wheel-die-mobile.jpg?v=13129cfa"><img src="img/wheel-die.jpg?v=adae495b" width="1136" height="460" loading="lazy" alt="Two die sets in SOLIDWORKS: one exploded, and the set for wheel design 3"></picture></a><figcaption>Die sets modeled in SOLIDWORKS.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap narrow">
+      <h2>Limits</h2>
+      <ul class="points">
+        <li>The project stopped at design and simulation. No wheel and no die was manufactured, although the official title of the project is "Design and Manufacturing of Aluminum Vehicle Wheels".</li>
+        <li>The simulation results were not compared with a real casting.</li>
+        <li>The laboratory tests were on samples from an existing wheel, not on our designs.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot-site">
+  <div class="wrap">
+    <span>© 2026 Ahmed Abozaid · <a href="mailto:ahmed20abozaid24@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/ahmed-abozaid-aec/" rel="noopener">LinkedIn</a> · <a href="https://github.com/ahmed-abozaid-aec" rel="noopener">GitHub</a></span>
+    <span>Project documentation only. Source code is not published.</span>
+  </div>
+</footer>
+</body>
+</html>

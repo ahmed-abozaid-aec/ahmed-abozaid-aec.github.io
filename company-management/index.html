@@ -193,8 +193,8 @@
     <div class="wrap narrow">
       <h2>How it is checked</h2>
       <ul class="points">
-        <li>Builds with 0 errors (.NET 10, Debug). The 2 warnings are the same NuGet advisory (NU1903) for a SQLite package that EF Core 10.0.3 brings in.</li>
-        <li>Scripted runs on the real app, each with a fresh database, covered all 13 operations, every validation and error message above, the "not found" cases and the cascade after deleting an employee.</li>
+        <li>Builds with 0 errors and 0 warnings (.NET 10, Debug, 26 December 2026). EF Core brings in a SQLite package with a known security advisory, so the project now uses the patched version of that package.</li>
+        <li>Scripted runs on the real app, each with a fresh database, covered all 13 operations, every validation and error message above, the "not found" cases and the cascade after deleting an employee. They were repeated after the package update, with the same output.</li>
         <li>A second start on the same database showed that the data is still there.</li>
         <li>Every image on this page was captured from the running app in a Windows console window, with invented sample data.</li>
       </ul>
